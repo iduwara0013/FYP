@@ -26,6 +26,1994 @@
         "hash": "9816678818497977585"
       },
       {
+        "file": ".thesis_work/artifact.md",
+        "hash": "13370754432848409559"
+      },
+      {
+        "file": ".thesis_work/build_complete.py",
+        "hash": "15247551977027015685"
+      },
+      {
+        "file": ".thesis_work/build_thesis.py",
+        "hash": "4387777681819454995"
+      },
+      {
+        "file": ".thesis_work/complete/add_existing_systems.py",
+        "hash": "7277451248173917184"
+      },
+      {
+        "file": ".thesis_work/complete/add_screenshot_matrix.py",
+        "hash": "4507227920610934779"
+      },
+      {
+        "file": ".thesis_work/complete/alternative_er_model_1.png",
+        "hash": "16657946786203828278"
+      },
+      {
+        "file": ".thesis_work/complete/alternative_er_model_2.png",
+        "hash": "7143169934810315141"
+      },
+      {
+        "file": ".thesis_work/complete/alternative_er_model_3.png",
+        "hash": "8604608193503230262"
+      },
+      {
+        "file": ".thesis_work/complete/alternative_er_model_4.png",
+        "hash": "9130977219823680755"
+      },
+      {
+        "file": ".thesis_work/complete/class_model_1.png",
+        "hash": "4367204727580582675"
+      },
+      {
+        "file": ".thesis_work/complete/class_model_2.png",
+        "hash": "10503230655760125278"
+      },
+      {
+        "file": ".thesis_work/complete/class_model_3.png",
+        "hash": "16502838691586721532"
+      },
+      {
+        "file": ".thesis_work/complete/class_model_4.png",
+        "hash": "12651412738714770029"
+      },
+      {
+        "file": ".thesis_work/complete/comparison_matrix_preview.pdf",
+        "hash": "15524554646617496891"
+      },
+      {
+        "file": ".thesis_work/complete/existing_systems_audit.json",
+        "hash": "17084695203254812841"
+      },
+      {
+        "file": ".thesis_work/complete/existing_systems_preview.pdf",
+        "hash": "1956697301063946208"
+      },
+      {
+        "file": ".thesis_work/complete/natural_rewrite_audit.json",
+        "hash": "18068019363908706891"
+      },
+      {
+        "file": ".thesis_work/complete/natural_rewrites.txt",
+        "hash": "1739679671864139338"
+      },
+      {
+        "file": ".thesis_work/complete/reference/page-1.png",
+        "hash": "2226972869007762606"
+      },
+      {
+        "file": ".thesis_work/complete/reference/page-12.png",
+        "hash": "10345800930864563577"
+      },
+      {
+        "file": ".thesis_work/complete/reference/page-5.png",
+        "hash": "8385611758046728809"
+      },
+      {
+        "file": ".thesis_work/complete/reference/page-67.png",
+        "hash": "7311944044316706596"
+      },
+      {
+        "file": ".thesis_work/complete/relational_er_model_1.png",
+        "hash": "1955897307574959981"
+      },
+      {
+        "file": ".thesis_work/complete/relational_er_model_2.png",
+        "hash": "16700248053041349903"
+      },
+      {
+        "file": ".thesis_work/complete/relational_er_model_3.png",
+        "hash": "16538929732533810666"
+      },
+      {
+        "file": ".thesis_work/complete/relational_er_model_4.png",
+        "hash": "5296555911904791553"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-01.jpg",
+        "hash": "17173429698198835803"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-02.jpg",
+        "hash": "10119691038432533030"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-03.jpg",
+        "hash": "2666492363660987026"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-04.jpg",
+        "hash": "3531039858900825130"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-05.jpg",
+        "hash": "17786503613945181275"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-06.jpg",
+        "hash": "8416752196587272948"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-07.jpg",
+        "hash": "2353557460641152492"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-08.jpg",
+        "hash": "3170853659657006823"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-09.jpg",
+        "hash": "3455954492414408966"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-10.jpg",
+        "hash": "6006548331635453722"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-11.jpg",
+        "hash": "2083343300743316706"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-12.jpg",
+        "hash": "1821439808629456774"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-13.jpg",
+        "hash": "6509142285966581536"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-14.jpg",
+        "hash": "11471267405902479113"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-15.jpg",
+        "hash": "6699971887410178659"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-16.jpg",
+        "hash": "11022587218944860206"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-17.jpg",
+        "hash": "4621032818681556234"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/contact-18.jpg",
+        "hash": "12931905825903311219"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-001.png",
+        "hash": "6041413357277979226"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-002.png",
+        "hash": "6920312854113970418"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-003.png",
+        "hash": "11738043255091877139"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-004.png",
+        "hash": "8185322603971795891"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-005.png",
+        "hash": "7263413102331055463"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-006.png",
+        "hash": "14208948504034040962"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-007.png",
+        "hash": "15327292121980393196"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-008.png",
+        "hash": "8959287374422340643"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-009.png",
+        "hash": "14458336877149675772"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-010.png",
+        "hash": "8200305843627691163"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-011.png",
+        "hash": "15922755924357040858"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-012.png",
+        "hash": "241942584416227466"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-013.png",
+        "hash": "4423109192806378060"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-014.png",
+        "hash": "8699101970361066501"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-015.png",
+        "hash": "6533691757742593427"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-016.png",
+        "hash": "17031326822488515180"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-017.png",
+        "hash": "8367177034017594164"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-018.png",
+        "hash": "8439426830870304669"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-019.png",
+        "hash": "1598293302915002173"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-020.png",
+        "hash": "4749276180439511178"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-021.png",
+        "hash": "14341476457514902597"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-022.png",
+        "hash": "16890768351574318120"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-023.png",
+        "hash": "6812232175485637207"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-024.png",
+        "hash": "10206123617694588398"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-025.png",
+        "hash": "10132870581158474085"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-026.png",
+        "hash": "12058112880697257973"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-027.png",
+        "hash": "5685059009905306573"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-028.png",
+        "hash": "9987582939124742373"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-029.png",
+        "hash": "14888288911347322872"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-030.png",
+        "hash": "9823209899370188915"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-031.png",
+        "hash": "15055227303271914490"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-032.png",
+        "hash": "17031366288776742067"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-033.png",
+        "hash": "486657610055979072"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-034.png",
+        "hash": "8118856988887436654"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-035.png",
+        "hash": "1889963219676844680"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-036.png",
+        "hash": "4907962456425875160"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-037.png",
+        "hash": "1192565207883654704"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-038.png",
+        "hash": "7448191629748278700"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-039.png",
+        "hash": "12642305128359782630"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-040.png",
+        "hash": "4441383675116301684"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-041.png",
+        "hash": "9478010188021096369"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-042.png",
+        "hash": "9341049736224522497"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-043.png",
+        "hash": "1599827798962602989"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-044.png",
+        "hash": "13564676759335496642"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-045.png",
+        "hash": "12006555959648953650"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-046.png",
+        "hash": "5079118343375526038"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-047.png",
+        "hash": "13882934472316740261"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-048.png",
+        "hash": "6196819814867110655"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-049.png",
+        "hash": "4905867881306526666"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-050.png",
+        "hash": "4787119638521293103"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-051.png",
+        "hash": "3587085469766222320"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-052.png",
+        "hash": "16109384357808429880"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-053.png",
+        "hash": "4668270976083902520"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-054.png",
+        "hash": "6024670011504796301"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-055.png",
+        "hash": "15791409037452101107"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-056.png",
+        "hash": "13345339387631482481"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-057.png",
+        "hash": "5883556368514398314"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-058.png",
+        "hash": "3915952442928466322"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-059.png",
+        "hash": "3004784181542707682"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-060.png",
+        "hash": "7283224600505192763"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-061.png",
+        "hash": "1496501379275217515"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-062.png",
+        "hash": "9062124087185698615"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-063.png",
+        "hash": "6823827749614228970"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-064.png",
+        "hash": "14072219320616731142"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-065.png",
+        "hash": "3485917992421197268"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-066.png",
+        "hash": "12288825623759072624"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-067.png",
+        "hash": "16787337670840294206"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-068.png",
+        "hash": "8710425864844927417"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-069.png",
+        "hash": "15737990190393447460"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-070.png",
+        "hash": "5052950163858410191"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-071.png",
+        "hash": "13402410668949070365"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-072.png",
+        "hash": "17385948612497432114"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-073.png",
+        "hash": "12669160503811453299"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-074.png",
+        "hash": "15432362704245962701"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-075.png",
+        "hash": "6663546796043598729"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-076.png",
+        "hash": "14040902657677317372"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-077.png",
+        "hash": "17632430976224886034"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-078.png",
+        "hash": "17514240879219673795"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-079.png",
+        "hash": "4978696071400608705"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-080.png",
+        "hash": "9570415393880506018"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-081.png",
+        "hash": "5090866627013900446"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-082.png",
+        "hash": "16409811936459450157"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-083.png",
+        "hash": "10465463380524752053"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-084.png",
+        "hash": "4506666604418784812"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-085.png",
+        "hash": "6702349507071403997"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-086.png",
+        "hash": "6339014204693121146"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-087.png",
+        "hash": "15677172377804992841"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-088.png",
+        "hash": "6711769399130293457"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-089.png",
+        "hash": "16747271775780407485"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-090.png",
+        "hash": "4455768707852196570"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-091.png",
+        "hash": "13622745335057215225"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-092.png",
+        "hash": "3762774151863747353"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-093.png",
+        "hash": "11843008012807570234"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-094.png",
+        "hash": "6395617628565252766"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-095.png",
+        "hash": "692849013548739938"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-096.png",
+        "hash": "9620510751365772072"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-097.png",
+        "hash": "941053926676288293"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-098.png",
+        "hash": "7847997729187065782"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-099.png",
+        "hash": "11102962192540904820"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-100.png",
+        "hash": "14842644824877743957"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-101.png",
+        "hash": "10752047159182320495"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-102.png",
+        "hash": "5304343247227635079"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/page-103.png",
+        "hash": "8041538921835258416"
+      },
+      {
+        "file": ".thesis_work/complete/render-existing/pages.json",
+        "hash": "18072472787968782980"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/final-28.png",
+        "hash": "13416325675762757895"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/final-29.png",
+        "hash": "14865749357241926275"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/final-30.png",
+        "hash": "4182363442032482519"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/final-31.png",
+        "hash": "1569033339631454556"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-27.png",
+        "hash": "13731416027751732750"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-28.png",
+        "hash": "7846411016229791672"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-29.png",
+        "hash": "901517916081160399"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-30.png",
+        "hash": "17498973809262448512"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-31.png",
+        "hash": "16617988918413074970"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-32.png",
+        "hash": "1774260065813198387"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-33.png",
+        "hash": "5167554573865790137"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-5.png",
+        "hash": "5425525168618697418"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-70.png",
+        "hash": "16470413409875620185"
+      },
+      {
+        "file": ".thesis_work/complete/render-matrix/page-9.png",
+        "hash": "6141206918309217215"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-01.jpg",
+        "hash": "2845738932883451365"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-02.jpg",
+        "hash": "7264588910613867460"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-03.jpg",
+        "hash": "1868533466585358034"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-04.jpg",
+        "hash": "8197491733597125211"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-05.jpg",
+        "hash": "17501815995913709503"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-06.jpg",
+        "hash": "4959859210735156104"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-07.jpg",
+        "hash": "16927490391152243488"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-08.jpg",
+        "hash": "1091278117353784138"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-09.jpg",
+        "hash": "228204936558886555"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-10.jpg",
+        "hash": "9563129126609880784"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-11.jpg",
+        "hash": "17604731172567879077"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-12.jpg",
+        "hash": "13464069341478413476"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-13.jpg",
+        "hash": "4339266342351320558"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-14.jpg",
+        "hash": "1982216561964887559"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-15.jpg",
+        "hash": "11446857723640612935"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-16.jpg",
+        "hash": "13775253125754533409"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/contact-17.jpg",
+        "hash": "13762748830236781797"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-001.png",
+        "hash": "6041413357277979226"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-002.png",
+        "hash": "6920312854113970418"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-003.png",
+        "hash": "11738043255091877139"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-004.png",
+        "hash": "8185322603971795891"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-005.png",
+        "hash": "6379890703752833492"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-006.png",
+        "hash": "10225669504244422099"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-007.png",
+        "hash": "3846016339089583126"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-008.png",
+        "hash": "9213565352424729325"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-009.png",
+        "hash": "17894243503674970064"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-010.png",
+        "hash": "15888775925036510707"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-011.png",
+        "hash": "14363618505235828136"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-012.png",
+        "hash": "2829003956910850419"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-013.png",
+        "hash": "3823747970683690917"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-014.png",
+        "hash": "16141641398430395356"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-015.png",
+        "hash": "6474902617496808895"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-016.png",
+        "hash": "119244655142096181"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-017.png",
+        "hash": "1619585416272177982"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-018.png",
+        "hash": "1172147807824428374"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-019.png",
+        "hash": "8421993286169655798"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-020.png",
+        "hash": "9305674083442840467"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-021.png",
+        "hash": "12759338140573449068"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-022.png",
+        "hash": "12207808609734433990"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-023.png",
+        "hash": "5705256318846635280"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-024.png",
+        "hash": "7861639151182402105"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-025.png",
+        "hash": "7246056534177224888"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-026.png",
+        "hash": "13706107930402577021"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-027.png",
+        "hash": "5250490239809421505"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-028.png",
+        "hash": "4935892669475211482"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-029.png",
+        "hash": "7553100937596284779"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-030.png",
+        "hash": "15423847254185008934"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-031.png",
+        "hash": "16377078445486457562"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-032.png",
+        "hash": "1579330186233824928"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-033.png",
+        "hash": "6167137980947150473"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-034.png",
+        "hash": "12043738568762855366"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-035.png",
+        "hash": "487829971806610559"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-036.png",
+        "hash": "1826810813621787599"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-037.png",
+        "hash": "8291688688376380539"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-038.png",
+        "hash": "11522451134202949298"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-039.png",
+        "hash": "2906912712827560256"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-040.png",
+        "hash": "11245437693710110929"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-041.png",
+        "hash": "17896344395708030522"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-042.png",
+        "hash": "5568654625084180430"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-043.png",
+        "hash": "8055504507277403626"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-044.png",
+        "hash": "7304121529196379565"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-045.png",
+        "hash": "13533367801089054708"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-046.png",
+        "hash": "130769668004667588"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-047.png",
+        "hash": "13870219491530869165"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-048.png",
+        "hash": "15502578298685871639"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-049.png",
+        "hash": "6607904715393194119"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-050.png",
+        "hash": "4599127457606820613"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-051.png",
+        "hash": "14120882286786108733"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-052.png",
+        "hash": "4308444712565265152"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-053.png",
+        "hash": "9798384266366261953"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-054.png",
+        "hash": "9859735063034787199"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-055.png",
+        "hash": "3428599729620950288"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-056.png",
+        "hash": "13781592022375047353"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-057.png",
+        "hash": "10250950819049127609"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-058.png",
+        "hash": "18306348987273187015"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-059.png",
+        "hash": "13318522889861265823"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-060.png",
+        "hash": "2883030987867647209"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-061.png",
+        "hash": "5308634097139099881"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-062.png",
+        "hash": "7983959613169944395"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-063.png",
+        "hash": "4899035283749834863"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-064.png",
+        "hash": "11236060797976737580"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-065.png",
+        "hash": "13599387670463864114"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-066.png",
+        "hash": "18064075748604855680"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-067.png",
+        "hash": "17632180174510215283"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-068.png",
+        "hash": "4846354653676331275"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-069.png",
+        "hash": "3574164569150910254"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-070.png",
+        "hash": "15239380748984940004"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-071.png",
+        "hash": "9842725810625575720"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-072.png",
+        "hash": "15648255633051781444"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-073.png",
+        "hash": "13050713164354346245"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-074.png",
+        "hash": "9082230634519005328"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-075.png",
+        "hash": "9700863365586429019"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-076.png",
+        "hash": "885254387588677905"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-077.png",
+        "hash": "4317955839268640968"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-078.png",
+        "hash": "9709086265529372061"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-079.png",
+        "hash": "11182030496821659131"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-080.png",
+        "hash": "5715662126526404275"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-081.png",
+        "hash": "14223312637167263760"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-082.png",
+        "hash": "17730348489434742698"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-083.png",
+        "hash": "1411180752448209540"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-084.png",
+        "hash": "12526286023602237997"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-085.png",
+        "hash": "6797391705388991036"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-086.png",
+        "hash": "15452187489835956053"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-087.png",
+        "hash": "9902796694826410077"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-088.png",
+        "hash": "17031152291214580410"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-089.png",
+        "hash": "7128529750628103628"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-090.png",
+        "hash": "9351505889650426521"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-091.png",
+        "hash": "7994363551463237086"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-092.png",
+        "hash": "17581227784265510498"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-093.png",
+        "hash": "11461196191497956731"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-094.png",
+        "hash": "15050654777873826814"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-095.png",
+        "hash": "17533347327261345596"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-096.png",
+        "hash": "16875529175884897836"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/page-097.png",
+        "hash": "173812820735747355"
+      },
+      {
+        "file": ".thesis_work/complete/render-natural/pages.json",
+        "hash": "13909550461859076443"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-01.jpg",
+        "hash": "11375573290136547548"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-02.jpg",
+        "hash": "2823786672134457083"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-03.jpg",
+        "hash": "16105762483504147799"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-04.jpg",
+        "hash": "12837558666860177584"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-05.jpg",
+        "hash": "12115192165508763200"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-06.jpg",
+        "hash": "12966790405001711139"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-07.jpg",
+        "hash": "6924709398784787765"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-08.jpg",
+        "hash": "10352987437584741070"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-09.jpg",
+        "hash": "16184124225050909728"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-10.jpg",
+        "hash": "10722504623692471232"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-11.jpg",
+        "hash": "8861984038577919295"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-12.jpg",
+        "hash": "12586835374349089777"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-13.jpg",
+        "hash": "16829366635631473905"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-14.jpg",
+        "hash": "15433458960609793947"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-15.jpg",
+        "hash": "12219152311240987425"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-16.jpg",
+        "hash": "13858292607247780785"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-17.jpg",
+        "hash": "8420969151904087320"
+      },
+      {
+        "file": ".thesis_work/complete/render/contact-18.jpg",
+        "hash": "4936181102108165118"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-001.png",
+        "hash": "6041413357277979226"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-002.png",
+        "hash": "6081699985200431879"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-003.png",
+        "hash": "4523666717785727517"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-004.png",
+        "hash": "13957738125293171487"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-005.png",
+        "hash": "4720020648328640456"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-006.png",
+        "hash": "15333236476655915036"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-007.png",
+        "hash": "15747623395443533411"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-008.png",
+        "hash": "17604932434994698103"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-009.png",
+        "hash": "17894243503674970064"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-010.png",
+        "hash": "15888775925036510707"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-011.png",
+        "hash": "14363618505235828136"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-012.png",
+        "hash": "2829003956910850419"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-013.png",
+        "hash": "5741076626680395806"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-014.png",
+        "hash": "8471961721762887669"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-015.png",
+        "hash": "15192667562724448782"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-016.png",
+        "hash": "18203287452904813863"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-017.png",
+        "hash": "7611687683995799848"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-018.png",
+        "hash": "10625669080198612835"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-019.png",
+        "hash": "17369432835932314190"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-020.png",
+        "hash": "7719975073337658931"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-021.png",
+        "hash": "8560018271627818583"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-022.png",
+        "hash": "5524419504949486483"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-023.png",
+        "hash": "9426109254981505095"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-024.png",
+        "hash": "7766256487877792333"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-025.png",
+        "hash": "14397164844401811013"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-026.png",
+        "hash": "1778828455065745397"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-027.png",
+        "hash": "16490103223671725078"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-028.png",
+        "hash": "12066376726752061456"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-029.png",
+        "hash": "14067467548688217629"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-030.png",
+        "hash": "9793848324772738439"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-031.png",
+        "hash": "8991962274517163982"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-032.png",
+        "hash": "16679394932719371563"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-033.png",
+        "hash": "10955629635151152808"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-034.png",
+        "hash": "15918233837082876412"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-035.png",
+        "hash": "6762390845266282607"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-036.png",
+        "hash": "16564873917616888294"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-037.png",
+        "hash": "14084771850805931267"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-038.png",
+        "hash": "10680586784230384878"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-039.png",
+        "hash": "3119033247891434454"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-040.png",
+        "hash": "10736594057382970710"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-041.png",
+        "hash": "5906577442125186988"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-042.png",
+        "hash": "16724969396162817955"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-043.png",
+        "hash": "5364399993151390274"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-044.png",
+        "hash": "2793681586338006893"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-045.png",
+        "hash": "14491895541576538714"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-046.png",
+        "hash": "7143941758670699397"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-047.png",
+        "hash": "6326154962880355806"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-048.png",
+        "hash": "829356484103014046"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-049.png",
+        "hash": "18020349811007949637"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-050.png",
+        "hash": "1228954224659557304"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-051.png",
+        "hash": "17972308358510019487"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-052.png",
+        "hash": "2059961198355986950"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-053.png",
+        "hash": "10911070842339536155"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-054.png",
+        "hash": "13012054836970274286"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-055.png",
+        "hash": "1549402814968737330"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-056.png",
+        "hash": "11938647178983042122"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-057.png",
+        "hash": "525295049524016085"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-058.png",
+        "hash": "16946752800185887747"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-059.png",
+        "hash": "1559747407828417613"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-060.png",
+        "hash": "13709604144524272661"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-061.png",
+        "hash": "8461000039848525544"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-062.png",
+        "hash": "9119421929610485676"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-063.png",
+        "hash": "12818267290053600122"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-064.png",
+        "hash": "10639927282910593351"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-065.png",
+        "hash": "12451820806313932335"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-066.png",
+        "hash": "4210205139343831051"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-067.png",
+        "hash": "4228232831560119497"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-068.png",
+        "hash": "2174665757720122220"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-069.png",
+        "hash": "9085947126436833765"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-070.png",
+        "hash": "8193872607788499581"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-071.png",
+        "hash": "14962047274101527090"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-072.png",
+        "hash": "16976138402763801807"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-073.png",
+        "hash": "9867794843128811265"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-074.png",
+        "hash": "8848058306226614754"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-075.png",
+        "hash": "7605709552987633854"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-076.png",
+        "hash": "2370260474531772657"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-077.png",
+        "hash": "3188122446615592852"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-078.png",
+        "hash": "15308755570738744909"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-079.png",
+        "hash": "14183234767043373941"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-080.png",
+        "hash": "13134746976666297103"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-081.png",
+        "hash": "8701475769221143724"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-082.png",
+        "hash": "12897839008108570011"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-083.png",
+        "hash": "9628469769144019420"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-084.png",
+        "hash": "17997790407262102874"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-085.png",
+        "hash": "4543809420590984274"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-086.png",
+        "hash": "3673098526069719265"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-087.png",
+        "hash": "2866341800865419787"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-088.png",
+        "hash": "8627835261724462676"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-089.png",
+        "hash": "10169811226211381993"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-090.png",
+        "hash": "2723669719101660649"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-091.png",
+        "hash": "15988570730798944131"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-092.png",
+        "hash": "358170316182501112"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-093.png",
+        "hash": "17729032971620575085"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-094.png",
+        "hash": "8440190961054766313"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-095.png",
+        "hash": "4374885150703599489"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-096.png",
+        "hash": "12999590134203442219"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-097.png",
+        "hash": "11530372561026384671"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-098.png",
+        "hash": "6404220906703741490"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-099.png",
+        "hash": "9014802503403100283"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-100.png",
+        "hash": "1369824923051510987"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-101.png",
+        "hash": "3250141076569412884"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-102.png",
+        "hash": "16634116954371798519"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-103.png",
+        "hash": "18327535595532941560"
+      },
+      {
+        "file": ".thesis_work/complete/render/page-104.png",
+        "hash": "2437658108564273340"
+      },
+      {
+        "file": ".thesis_work/complete/render/pages.json",
+        "hash": "16786175831720195147"
+      },
+      {
+        "file": ".thesis_work/complete/render_complete.ps1",
+        "hash": "7101689464476785769"
+      },
+      {
+        "file": ".thesis_work/complete/render_existing.ps1",
+        "hash": "188754421322672299"
+      },
+      {
+        "file": ".thesis_work/complete/render_matrix.ps1",
+        "hash": "11834239840359095445"
+      },
+      {
+        "file": ".thesis_work/complete/render_natural.ps1",
+        "hash": "6490787675644489150"
+      },
+      {
+        "file": ".thesis_work/complete/review_pdf.py",
+        "hash": "4168843707301596440"
+      },
+      {
+        "file": ".thesis_work/complete/rewrite_natural.py",
+        "hash": "14089545274950580007"
+      },
+      {
+        "file": ".thesis_work/complete/source_hashes.json",
+        "hash": "4316088098446248713"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-01.jpg",
+        "hash": "2675689669743602689"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-02.jpg",
+        "hash": "12034110748564571540"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-03.jpg",
+        "hash": "15186848677325999247"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-04.jpg",
+        "hash": "14539621231553314131"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-05.jpg",
+        "hash": "6516723706886891067"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-06.jpg",
+        "hash": "3239879673717410006"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-07.jpg",
+        "hash": "7101347919981323837"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-08.jpg",
+        "hash": "12702495525147696360"
+      },
+      {
+        "file": ".thesis_work/contact-sheets/contact-09.jpg",
+        "hash": "14286499362392768219"
+      },
+      {
+        "file": ".thesis_work/dissanyaka.txt",
+        "hash": "2695635678160154887"
+      },
+      {
+        "file": ".thesis_work/evaluate_models.py",
+        "hash": "8299067529049070755"
+      },
+      {
+        "file": ".thesis_work/extract_pdf.py",
+        "hash": "14843672389854592568"
+      },
+      {
+        "file": ".thesis_work/figures/buyer_interfaces.jpg",
+        "hash": "4268017776893245060"
+      },
+      {
+        "file": ".thesis_work/figures/farmer_interfaces.jpg",
+        "hash": "14839570978891666332"
+      },
+      {
+        "file": ".thesis_work/figures/market_interfaces.jpg",
+        "hash": "15891699701038073036"
+      },
+      {
+        "file": ".thesis_work/final-render.pdf",
+        "hash": "15858027741739433847"
+      },
+      {
+        "file": ".thesis_work/final-render/page-01.png",
+        "hash": "2135227610402391120"
+      },
+      {
+        "file": ".thesis_work/final-render/page-02.png",
+        "hash": "40150925483685176"
+      },
+      {
+        "file": ".thesis_work/final-render/page-03.png",
+        "hash": "6434466906173106037"
+      },
+      {
+        "file": ".thesis_work/final-render/page-04.png",
+        "hash": "1443011032838145396"
+      },
+      {
+        "file": ".thesis_work/final-render/page-05.png",
+        "hash": "14533508606245265712"
+      },
+      {
+        "file": ".thesis_work/final-render/page-06.png",
+        "hash": "10828526223044914087"
+      },
+      {
+        "file": ".thesis_work/final-render/page-07.png",
+        "hash": "7686283318413293698"
+      },
+      {
+        "file": ".thesis_work/final-render/page-08.png",
+        "hash": "4793780061298691521"
+      },
+      {
+        "file": ".thesis_work/final-render/page-09.png",
+        "hash": "14915749844357602139"
+      },
+      {
+        "file": ".thesis_work/final-render/page-10.png",
+        "hash": "15909988400251499450"
+      },
+      {
+        "file": ".thesis_work/final-render/page-11.png",
+        "hash": "4088598036032938617"
+      },
+      {
+        "file": ".thesis_work/final-render/page-12.png",
+        "hash": "9366877473086146191"
+      },
+      {
+        "file": ".thesis_work/final-render/page-13.png",
+        "hash": "14047015194366279804"
+      },
+      {
+        "file": ".thesis_work/final-render/page-14.png",
+        "hash": "5232184853369425729"
+      },
+      {
+        "file": ".thesis_work/final-render/page-15.png",
+        "hash": "12065097818007307534"
+      },
+      {
+        "file": ".thesis_work/final-render/page-16.png",
+        "hash": "5741426271217163306"
+      },
+      {
+        "file": ".thesis_work/final-render/page-17.png",
+        "hash": "15661214912543285742"
+      },
+      {
+        "file": ".thesis_work/final-render/page-18.png",
+        "hash": "6719508586613880044"
+      },
+      {
+        "file": ".thesis_work/final-render/page-19.png",
+        "hash": "18181539687244068079"
+      },
+      {
+        "file": ".thesis_work/final-render/page-20.png",
+        "hash": "13088390945417765348"
+      },
+      {
+        "file": ".thesis_work/final-render/page-21.png",
+        "hash": "502796572788938905"
+      },
+      {
+        "file": ".thesis_work/final-render/page-22.png",
+        "hash": "2158393461683077591"
+      },
+      {
+        "file": ".thesis_work/final-render/page-23.png",
+        "hash": "2908086268411250544"
+      },
+      {
+        "file": ".thesis_work/final-render/page-24.png",
+        "hash": "8397218425244511603"
+      },
+      {
+        "file": ".thesis_work/final-render/page-25.png",
+        "hash": "9043112502255766004"
+      },
+      {
+        "file": ".thesis_work/final-render/page-26.png",
+        "hash": "18369866135370333550"
+      },
+      {
+        "file": ".thesis_work/final-render/page-27.png",
+        "hash": "7142142257529430639"
+      },
+      {
+        "file": ".thesis_work/final-render/page-28.png",
+        "hash": "15035089070084602919"
+      },
+      {
+        "file": ".thesis_work/final-render/page-29.png",
+        "hash": "17742025530309668430"
+      },
+      {
+        "file": ".thesis_work/final-render/page-30.png",
+        "hash": "8312874714918871233"
+      },
+      {
+        "file": ".thesis_work/final-render/page-31.png",
+        "hash": "3708578120332369929"
+      },
+      {
+        "file": ".thesis_work/final-render/page-32.png",
+        "hash": "9819359925075496381"
+      },
+      {
+        "file": ".thesis_work/final-render/page-33.png",
+        "hash": "1365895577927146626"
+      },
+      {
+        "file": ".thesis_work/final-render/page-34.png",
+        "hash": "12353140637924571234"
+      },
+      {
+        "file": ".thesis_work/make_contacts.py",
+        "hash": "4280008860419646590"
+      },
+      {
+        "file": ".thesis_work/make_figure_plates.py",
+        "hash": "12602279669067559762"
+      },
+      {
+        "file": ".thesis_work/model_metrics.json",
+        "hash": "13538977563827513627"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-01.png",
+        "hash": "8406014380714597523"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-02.png",
+        "hash": "11714344915330911475"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-03.png",
+        "hash": "16755766204174507402"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-04.png",
+        "hash": "14304840280958974397"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-05.png",
+        "hash": "2917852494595958850"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-06.png",
+        "hash": "1641735422789592283"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-07.png",
+        "hash": "14346263834215319933"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-08.png",
+        "hash": "10282067262349286129"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-09.png",
+        "hash": "3296566155378399547"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-10.png",
+        "hash": "2127027636773533675"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-11.png",
+        "hash": "9495690096905910118"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-12.png",
+        "hash": "3270886225947729571"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-13.png",
+        "hash": "9940491642945919662"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-14.png",
+        "hash": "2661548155279004273"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-15.png",
+        "hash": "12483534227671197649"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-16.png",
+        "hash": "11736818477752473116"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-17.png",
+        "hash": "5479894475159302505"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-18.png",
+        "hash": "16077444755028800705"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-19.png",
+        "hash": "472748650205155191"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-20.png",
+        "hash": "967971917351018942"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-21.png",
+        "hash": "3161470665101911793"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-22.png",
+        "hash": "13477534967432189940"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-23.png",
+        "hash": "10767677456665262326"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-24.png",
+        "hash": "1329645825076296606"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-25.png",
+        "hash": "15815880529242829970"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-26.png",
+        "hash": "3613058530910773069"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-27.png",
+        "hash": "8632683497012969966"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-28.png",
+        "hash": "16608541159114542059"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-29.png",
+        "hash": "15254568613863650891"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-30.png",
+        "hash": "2980878106787059411"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-31.png",
+        "hash": "11186453044280275580"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-32.png",
+        "hash": "11846762789878835129"
+      },
+      {
+        "file": ".thesis_work/reference-render/page-33.png",
+        "hash": "197338941746715216"
+      },
+      {
+        "file": ".thesis_work/reference-render/reference.pdf",
+        "hash": "5945347882913054259"
+      },
+      {
+        "file": ".thesis_work/render_pdf.py",
+        "hash": "6184263754884475469"
+      },
+      {
+        "file": ".thesis_work/render_word.ps1",
+        "hash": "17719103538178724927"
+      },
+      {
+        "file": ".thesis_work/template-style-evidence.json",
+        "hash": "1956058240689938617"
+      },
+      {
         "file": ".vscode/extensions.json",
         "hash": "16455825213515344365"
       },
@@ -50,6 +2038,10 @@
         "hash": "17477682806607470478"
       },
       {
+        "file": "docs/AgriLanka_Thesis_Chapters_1_2_3.docx",
+        "hash": "16102575329616699897"
+      },
+      {
         "file": "docs/Architecture_and_Design.md",
         "hash": "15770944522189885853"
       },
@@ -60,6 +2052,10 @@
       {
         "file": "docs/Code_Repository_Evidence.md",
         "hash": "17164791948354669738"
+      },
+      {
+        "file": "docs/Cultivation_Workflow.md",
+        "hash": "2042979486412495133"
       },
       {
         "file": "docs/Ethical_Social_Security_Update.md",
@@ -82,6 +2078,10 @@
         "hash": "11078656416116058576"
       },
       {
+        "file": "docs/Premium_UI.md",
+        "hash": "15547225002392913060"
+      },
+      {
         "file": "docs/Project_Plan_Update.md",
         "hash": "7780123148870018219"
       },
@@ -90,12 +2090,128 @@
         "hash": "5724672591903253609"
       },
       {
+        "file": "docs/Smart_Crop_Forecasting_Complete_Thesis.docx",
+        "hash": "16300039237315730102"
+      },
+      {
+        "file": "docs/Smart_Crop_Forecasting_Complete_Thesis.pdf",
+        "hash": "11565726385873160541"
+      },
+      {
+        "file": "docs/Smart_Crop_Forecasting_Thesis_Comparison_Matrix.docx",
+        "hash": "8825121975855937831"
+      },
+      {
+        "file": "docs/Smart_Crop_Forecasting_Thesis_Existing_Systems.docx",
+        "hash": "3423377587920664604"
+      },
+      {
+        "file": "docs/Smart_Crop_Forecasting_Thesis_Natural_Language.docx",
+        "hash": "3115261982684428476"
+      },
+      {
+        "file": "docs/Smart_Crop_Forecasting_Thesis_Natural_Language.pdf",
+        "hash": "14024380296828087532"
+      },
+      {
         "file": "docs/Testing_Evidence.md",
         "hash": "12713995999727551068"
       },
       {
+        "file": "docs/Thesis_Author_Notes.md",
+        "hash": "4554233222477637499"
+      },
+      {
         "file": "docs/Working_System_Demonstration.md",
         "hash": "15772329262853438883"
+      },
+      {
+        "file": "docs/ui-preview/admin-dark.png",
+        "hash": "16186179012944527798"
+      },
+      {
+        "file": "docs/ui-preview/admin-desktop.png",
+        "hash": "13525148190364279825"
+      },
+      {
+        "file": "docs/ui-preview/admin-mobile.png",
+        "hash": "3553525843634836757"
+      },
+      {
+        "file": "docs/ui-preview/buyer-mobile.png",
+        "hash": "17382042027682823773"
+      },
+      {
+        "file": "docs/ui-preview/complete-profile-mobile.png",
+        "hash": "5117359923950528225"
+      },
+      {
+        "file": "docs/ui-preview/cultivation-dark.png",
+        "hash": "15655398539247009584"
+      },
+      {
+        "file": "docs/ui-preview/cultivation-mobile.png",
+        "hash": "14093995344378254586"
+      },
+      {
+        "file": "docs/ui-preview/home-dark.png",
+        "hash": "6225175767580920026"
+      },
+      {
+        "file": "docs/ui-preview/home-desktop.png",
+        "hash": "13850195066133845961"
+      },
+      {
+        "file": "docs/ui-preview/home-mobile.png",
+        "hash": "7219621032875884049"
+      },
+      {
+        "file": "docs/ui-preview/login-desktop.png",
+        "hash": "17299195547135443960"
+      },
+      {
+        "file": "docs/ui-preview/login-mobile.png",
+        "hash": "16554135334829157906"
+      },
+      {
+        "file": "docs/ui-preview/market-mobile.png",
+        "hash": "8839425293572308707"
+      },
+      {
+        "file": "docs/ui-preview/plans-mobile.png",
+        "hash": "15377277277966769929"
+      },
+      {
+        "file": "docs/ui-preview/prediction-mobile.png",
+        "hash": "5427278786187819088"
+      },
+      {
+        "file": "docs/ui-preview/profile-dark.png",
+        "hash": "12661061011770441955"
+      },
+      {
+        "file": "docs/ui-preview/profile-mobile.png",
+        "hash": "13030140743584118754"
+      },
+      {
+        "file": "docs/ui-preview/settings-mobile.png",
+        "hash": "8997674985022276375"
+      },
+      {
+        "file": "docs/ui-preview/toolkit-dark.png",
+        "hash": "499457194007198645"
+      },
+      {
+        "file": "docs/ui-preview/toolkit-mobile.png",
+        "hash": "3670232712596816626"
+      },
+      {
+        "file": "docs/ui-preview/trade-mobile.png",
+        "hash": "5179687732550831556"
+      },
+      {
+        "file": "docs/ui-preview/weather-mobile.png",
+        "hash": "9953520963415167360"
       },
       {
         "file": "eas.json",
@@ -139,7 +2255,19 @@
       },
       {
         "file": "package.json",
-        "hash": "15184866638630736313"
+        "hash": "10956675136089884626"
+      },
+      {
+        "file": "scripts/check-cultivation-ui.cjs",
+        "hash": "13943931634995433259"
+      },
+      {
+        "file": "scripts/check-cultivation.cjs",
+        "hash": "10411925318873137071"
+      },
+      {
+        "file": "scripts/check-form-translations.cjs",
+        "hash": "6655385542144263421"
       },
       {
         "file": "scripts/reset-project.js",
@@ -155,6 +2283,1440 @@
       }
     ],
     "projectFileMap": {
+      "Spring_Backend": [
+        {
+          "file": "apps/Backend/Spring_Backend/.env.example",
+          "hash": "8116631054716222847"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/README.md",
+          "hash": "9516702609146823089"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/pom.xml",
+          "hash": "3496731276686513278"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/project.json",
+          "hash": "961354198880391273"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/run-local.ps1",
+          "hash": "2555929457929054494"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/SpringBackendApplication.java",
+          "hash": "17926158014422145577"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/config/CorsConfig.java",
+          "hash": "14283426316086793592"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/config/FirebaseConfig.java",
+          "hash": "622368291317962151"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/BuyerController.java",
+          "hash": "16245783424879154700"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/CropController.java",
+          "hash": "3098179351594104695"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/CultivationController.java",
+          "hash": "8040922270172540765"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/DemandRecordController.java",
+          "hash": "11916327352666241517"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/FarmerController.java",
+          "hash": "10662324127535007009"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/FirestoreCollectionController.java",
+          "hash": "9938178231982070142"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/HarvestPredictionController.java",
+          "hash": "17749101343594835620"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/HealthController.java",
+          "hash": "17854721082472543851"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/LandPlotController.java",
+          "hash": "15884071905077697895"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/MarketPriceController.java",
+          "hash": "9849858815366626941"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/MessageController.java",
+          "hash": "10389258258762440800"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/NotificationController.java",
+          "hash": "16359353495725264904"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/TradeDealController.java",
+          "hash": "6692606495670738769"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/WeatherDataController.java",
+          "hash": "2933444907747874693"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/YieldPredictionController.java",
+          "hash": "564236854212214626"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/YieldPredictionSaveController.java",
+          "hash": "5000086634598061292"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/BuyerRequest.java",
+          "hash": "8621890748576291817"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/CropRequest.java",
+          "hash": "10108096496308216814"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/DemandRecordRequest.java",
+          "hash": "9764005922459495913"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/FarmerRequest.java",
+          "hash": "15935753623120091128"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/HarvestPredictionRequest.java",
+          "hash": "12296457831136433447"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/LandPlotRequest.java",
+          "hash": "9228149126590018504"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/MarketPriceRequest.java",
+          "hash": "8181050248226408214"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/MessageRequest.java",
+          "hash": "13418909630027264459"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/NotificationRequest.java",
+          "hash": "11558438162035916509"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/WeatherDataRequest.java",
+          "hash": "3006118537397824158"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/YieldPredictionRequest.java",
+          "hash": "5823998686632103573"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/YieldPredictionSaveRequest.java",
+          "hash": "13445147901227310935"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/BuyerService.java",
+          "hash": "18154469407679543150"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/CultivationReminderService.java",
+          "hash": "6198279250225471730"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/CultivationSchedule.java",
+          "hash": "13152518873978099899"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/FarmerService.java",
+          "hash": "13494034337593626385"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/FirestoreCollectionService.java",
+          "hash": "7762584071371423942"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/HartiPriceService.java",
+          "hash": "17706296252689814200"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/MarketPriceAutomationService.java",
+          "hash": "18247491553482057183"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/TradeDealService.java",
+          "hash": "13702537996628004268"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/YieldPredictionSaveService.java",
+          "hash": "7607623926691862493"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/YieldPredictionService.java",
+          "hash": "10390219318712097794"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/main/resources/application.properties",
+          "hash": "5201834678688895027"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/controller/BuyerControllerTest.java",
+          "hash": "1312222874612202247"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/controller/FarmerControllerTest.java",
+          "hash": "3848253876141048466"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/controller/FirestoreCollectionControllerTest.java",
+          "hash": "10584283883803569622"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/service/BuyerServiceTest.java",
+          "hash": "5293852099079057444"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/service/CultivationScheduleTest.java",
+          "hash": "9716142444650797037"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/service/FarmerServiceTest.java",
+          "hash": "5758772722836073062"
+        },
+        {
+          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/service/FirestoreCollectionServiceTest.java",
+          "hash": "3666608065183424289"
+        }
+      ],
+      "frontend": [
+        {
+          "file": "apps/frontend/.env.example",
+          "hash": "5049354807323476915"
+        },
+        {
+          "file": "apps/frontend/.gitignore",
+          "hash": "1316414564126377975"
+        },
+        {
+          "file": "apps/frontend/EntryScreen.tsx",
+          "hash": "6338099842616436991"
+        },
+        {
+          "file": "apps/frontend/ai/AIRecommendationEngine.ts",
+          "hash": "5157168170256901114"
+        },
+        {
+          "file": "apps/frontend/ai/CropScoringEngine.ts",
+          "hash": "10331667041649018400"
+        },
+        {
+          "file": "apps/frontend/ai/DemandModel.ts",
+          "hash": "4589541773178709329"
+        },
+        {
+          "file": "apps/frontend/ai/RecommendationExplanation.ts",
+          "hash": "18269714203050945761"
+        },
+        {
+          "file": "apps/frontend/ai/RevenueCalculator.ts",
+          "hash": "5934674507728012516"
+        },
+        {
+          "file": "apps/frontend/ai/SupplyModel.ts",
+          "hash": "4112631973279313345"
+        },
+        {
+          "file": "apps/frontend/ai/WhatIfSimulator.ts",
+          "hash": "11832536080965094675"
+        },
+        {
+          "file": "apps/frontend/ai/config.ts",
+          "hash": "883377004219510089"
+        },
+        {
+          "file": "apps/frontend/ai/types.ts",
+          "hash": "13760405320687557213"
+        },
+        {
+          "file": "apps/frontend/app.json",
+          "hash": "2959820783471431952"
+        },
+        {
+          "file": "apps/frontend/app/(tabs)/_layout.tsx",
+          "hash": "8543605135166621015",
+          "deps": [
+            "npm:expo-router",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/frontend/app/(tabs)/explore.tsx",
+          "hash": "3114117556691560049",
+          "deps": [
+            "npm:expo-image",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/app/(tabs)/index.tsx",
+          "hash": "4851358962377969731",
+          "deps": [
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/frontend/app/_layout.tsx",
+          "hash": "12742171028058819389",
+          "deps": [
+            "npm:@react-navigation/native",
+            "npm:expo-router",
+            "npm:expo-status-bar",
+            "npm:react-native-reanimated"
+          ]
+        },
+        {
+          "file": "apps/frontend/app/index.tsx",
+          "hash": "16092666707480158186",
+          "deps": [
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/app/modal.tsx",
+          "hash": "15818614733108035475",
+          "deps": [
+            "npm:expo-router",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/assets/images/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/frontend/assets/images/agrilanka-logo.png",
+          "hash": "7167774228258832197"
+        },
+        {
+          "file": "apps/frontend/assets/images/android-icon-background.png",
+          "hash": "10994153683116332424"
+        },
+        {
+          "file": "apps/frontend/assets/images/android-icon-foreground.png",
+          "hash": "15383051144788430570"
+        },
+        {
+          "file": "apps/frontend/assets/images/android-icon-monochrome.png",
+          "hash": "3343180278029361732"
+        },
+        {
+          "file": "apps/frontend/assets/images/favicon.png",
+          "hash": "17921061654045018263"
+        },
+        {
+          "file": "apps/frontend/assets/images/icon.png",
+          "hash": "11872069641359971350"
+        },
+        {
+          "file": "apps/frontend/assets/images/partial-react-logo.png",
+          "hash": "17138856618252336249"
+        },
+        {
+          "file": "apps/frontend/assets/images/react-logo.png",
+          "hash": "12800764183471362565"
+        },
+        {
+          "file": "apps/frontend/assets/images/react-logo@2x.png",
+          "hash": "10620144842436275618"
+        },
+        {
+          "file": "apps/frontend/assets/images/react-logo@3x.png",
+          "hash": "12902748134652534090"
+        },
+        {
+          "file": "apps/frontend/assets/images/splash-icon.png",
+          "hash": "16102135492459408350"
+        },
+        {
+          "file": "apps/frontend/babel.config.js",
+          "hash": "15171899872433303675"
+        },
+        {
+          "file": "apps/frontend/components/buyer/BuyerComponents.tsx",
+          "hash": "12378949938928553342",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-linear-gradient",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/buyer/theme.ts",
+          "hash": "12818760756691850916"
+        },
+        {
+          "file": "apps/frontend/components/chat/ChatBot.tsx",
+          "hash": "8454746392953702612",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/AIInsightCard.tsx",
+          "hash": "4762467892709046545",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/DashboardHeader.tsx",
+          "hash": "11110534686747388808",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/FloatingBottomNav.tsx",
+          "hash": "8489435415279226786",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/InfoCards.tsx",
+          "hash": "8107336535173276766",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/PredictionCarousel.tsx",
+          "hash": "4549714218402533365",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/ProfileCard.tsx",
+          "hash": "82437483012409756",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/QuickActionGrid.tsx",
+          "hash": "1838673393710989350",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/WeatherCard.tsx",
+          "hash": "11728554390902210705",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/dashboard/theme.ts",
+          "hash": "15844196835778204763"
+        },
+        {
+          "file": "apps/frontend/components/external-link.tsx",
+          "hash": "619642052675123640",
+          "deps": [
+            "npm:expo-router",
+            "npm:expo-web-browser",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/haptic-tab.tsx",
+          "hash": "15489109379723390544",
+          "deps": [
+            "npm:@react-navigation/bottom-tabs",
+            "npm:@react-navigation/elements",
+            "npm:expo-haptics"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/hello-wave.tsx",
+          "hash": "6704219318348234889",
+          "deps": [
+            "npm:react-native-reanimated"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/CategoryAccordion.tsx",
+          "hash": "5378405809377708467",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/EmptyState.tsx",
+          "hash": "5534478643734936111",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/LoadingSkeleton.tsx",
+          "hash": "1139562222132177852",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/MarketHeader.tsx",
+          "hash": "7940372660650960177",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/MarketSelector.tsx",
+          "hash": "9998091894249925168",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/MarketSummaryCard.tsx",
+          "hash": "2600127188969139106",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/ProductBottomSheet.tsx",
+          "hash": "7862502474839948346",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/SearchBar.tsx",
+          "hash": "7282117209616472892",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/reportGroups.ts",
+          "hash": "9886136194801181673",
+          "deps": [
+            "npm:@expo/vector-icons"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/market/theme.ts",
+          "hash": "4793804250242251086"
+        },
+        {
+          "file": "apps/frontend/components/market/types.ts",
+          "hash": "5022076119900309420",
+          "deps": [
+            "npm:@expo/vector-icons"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/notifications/NotificationComponents.tsx",
+          "hash": "7691758364866984761",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/notifications/PremiumNotificationCards.tsx",
+          "hash": "4580733552189514555",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/notifications/theme.ts",
+          "hash": "14492952657641114152"
+        },
+        {
+          "file": "apps/frontend/components/parallax-scroll-view.tsx",
+          "hash": "16356322951994015026",
+          "deps": [
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-reanimated"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/prediction/FarmSummaryCard.tsx",
+          "hash": "4255134095606161477",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/prediction/InputSection.tsx",
+          "hash": "8409021356525225705",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/prediction/LoadingSkeleton.tsx",
+          "hash": "13635126898526735349",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/prediction/PredictionButton.tsx",
+          "hash": "10762231950070255361",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-linear-gradient",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/prediction/PredictionHeader.tsx",
+          "hash": "4331566606940777647",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-linear-gradient",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/prediction/ResultCard.tsx",
+          "hash": "6798424895129583530",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/prediction/Selectors.tsx",
+          "hash": "7270349093065997529",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/prediction/theme.ts",
+          "hash": "8871936531542070200"
+        },
+        {
+          "file": "apps/frontend/components/screens/AgenticRecommendationScreen.tsx",
+          "hash": "8312564798029414044",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/BuyerHomeScreen.tsx",
+          "hash": "18300755252485909692",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/BuyerOfflineScreen.tsx",
+          "hash": "8961441273045083581",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/BuyersScreen.tsx",
+          "hash": "15133924658371252376",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/CropPlanScreen.tsx",
+          "hash": "8924660051927664231",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/FarmToolkitScreen.tsx",
+          "hash": "1558008661000853457",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-image-picker",
+            "npm:expo-notifications",
+            "npm:expo-speech",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/ForgotPasswordScreen.tsx",
+          "hash": "16075361468203595183",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/GrowingPlansScreen.tsx",
+          "hash": "1974507513287160644",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/HomeScreen.tsx",
+          "hash": "9000470212366282410",
+          "deps": [
+            "npm:react",
+            "npm:expo-location",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/LoadingScreen.tsx",
+          "hash": "1169236611240545469",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-linear-gradient",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/LoginScreen.tsx",
+          "hash": "14939952536244694161",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-linear-gradient",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context",
+            "npm:firebase"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/MarketPricesScreen.tsx",
+          "hash": "1436056705466893133",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/NotificationScreen.tsx",
+          "hash": "3185721672603018774",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/ProfileCompletionScreen.tsx",
+          "hash": "4607755653718315935",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/ProfileViewScreen.tsx",
+          "hash": "17891005331412073642",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/SettingsScreen.tsx",
+          "hash": "16809713893381492456",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:firebase"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/SignUpScreen.tsx",
+          "hash": "11522361075771337825",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-linear-gradient",
+            "npm:react",
+            "npm:react-native",
+            "npm:firebase"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/SmartCultivationPlanScreen.tsx",
+          "hash": "11754978021619737153",
+          "deps": [
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/TradeDealScreen.tsx",
+          "hash": "3793557115054912965",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/TradeHubScreen.tsx",
+          "hash": "7566186601169035288",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/WeatherScreen.tsx",
+          "hash": "3688677769529716958",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-location",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/YieldPredictionScreen.tsx",
+          "hash": "8478417726711159369",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native",
+            "npm:react-native-safe-area-context"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/screens/profile-types.ts",
+          "hash": "12814536907947931978"
+        },
+        {
+          "file": "apps/frontend/components/settings/LanguageSelector.tsx",
+          "hash": "17079060413922990544",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/settings/SettingsRow.tsx",
+          "hash": "10731590256942456494",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/settings/SettingsSection.tsx",
+          "hash": "1263879531849076488",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/settings/ThemeSelector.tsx",
+          "hash": "14747307875519460882",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/themed-text.tsx",
+          "hash": "11662339006423983308",
+          "deps": [
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/themed-view.tsx",
+          "hash": "2284721163480632327",
+          "deps": [
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/AppCard.tsx",
+          "hash": "17694447796957998118",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/MetricCard.tsx",
+          "hash": "10582446784334635508",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/ScoreIndicator.tsx",
+          "hash": "4300787699317414089",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/ScreenHeader.tsx",
+          "hash": "9598017902692625075",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/SectionHeader.tsx",
+          "hash": "12270807925230483221",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/StatusBadge.tsx",
+          "hash": "1176571735682126748",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/collapsible.tsx",
+          "hash": "13629320146951777149",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/icon-symbol.ios.tsx",
+          "hash": "5129615090540378573",
+          "deps": [
+            "npm:expo-symbols",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/components/ui/icon-symbol.tsx",
+          "hash": "4383805248047041955",
+          "deps": [
+            "npm:@expo/vector-icons",
+            "npm:expo-symbols",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/constants/theme.ts",
+          "hash": "3329527712808591819",
+          "deps": [
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/context/ThemeContext.tsx",
+          "hash": "2806942610438923803",
+          "deps": [
+            "npm:@react-native-async-storage/async-storage",
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/hooks/use-color-scheme.ts",
+          "hash": "13957152307728180184",
+          "deps": [
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/hooks/use-color-scheme.web.ts",
+          "hash": "13231496458987236811",
+          "deps": [
+            "npm:react",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/hooks/use-theme-color.ts",
+          "hash": "2742386001990436387"
+        },
+        {
+          "file": "apps/frontend/hooks/useNotifications.ts",
+          "hash": "9541970372702681477",
+          "deps": [
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/frontend/i18n/index.tsx",
+          "hash": "6043911117721963400",
+          "deps": [
+            "npm:@react-native-async-storage/async-storage",
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/frontend/i18n/translations/en.ts",
+          "hash": "5856115781339042914"
+        },
+        {
+          "file": "apps/frontend/i18n/translations/forms.ts",
+          "hash": "7589429786887443825"
+        },
+        {
+          "file": "apps/frontend/i18n/translations/si.ts",
+          "hash": "384435134395340632"
+        },
+        {
+          "file": "apps/frontend/i18n/useFormI18n.ts",
+          "hash": "11779845839914484555",
+          "deps": [
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/frontend/index.js",
+          "hash": "14343180379406773961",
+          "deps": [
+            "npm:expo"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/agent-api.ts",
+          "hash": "9278040344519542513"
+        },
+        {
+          "file": "apps/frontend/lib/aiService.ts",
+          "hash": "5458282169766559729"
+        },
+        {
+          "file": "apps/frontend/lib/cropConverters.ts",
+          "hash": "9259806249785929810"
+        },
+        {
+          "file": "apps/frontend/lib/cropPlanBuilder.ts",
+          "hash": "5612377403941193816"
+        },
+        {
+          "file": "apps/frontend/lib/cultivation.ts",
+          "hash": "6777644471463180678"
+        },
+        {
+          "file": "apps/frontend/lib/cultivationService.ts",
+          "hash": "9067660573021258778",
+          "deps": [
+            "npm:@react-native-async-storage/async-storage",
+            "npm:expo-notifications",
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/firebase-config.ts",
+          "hash": "14557009797031244651"
+        },
+        {
+          "file": "apps/frontend/lib/firebase.native.ts",
+          "hash": "4468106253732108645",
+          "deps": [
+            "npm:firebase"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/firebase.ts",
+          "hash": "4438707986869980826",
+          "deps": [
+            "npm:firebase"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/firebase.web.ts",
+          "hash": "1699381036206815627",
+          "deps": [
+            "npm:firebase"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/notifications/DailyTipsService.ts",
+          "hash": "9424021121493558548",
+          "deps": [
+            "npm:@react-native-async-storage/async-storage"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/notifications/MarketNotificationService.ts",
+          "hash": "10653404768308128236",
+          "deps": [
+            "npm:@react-native-async-storage/async-storage"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/notifications/NotificationPreferences.ts",
+          "hash": "8928825726821937925"
+        },
+        {
+          "file": "apps/frontend/lib/notifications/NotificationService.ts",
+          "hash": "2850724275448979535",
+          "deps": [
+            "npm:@react-native-async-storage/async-storage",
+            "npm:expo-notifications",
+            "npm:react-native",
+            "npm:expo-constants"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/notifications/NotificationTest.ts",
+          "hash": "10485327235452325849"
+        },
+        {
+          "file": "apps/frontend/lib/notifications/WeatherNotificationService.ts",
+          "hash": "2708895107408956792",
+          "deps": [
+            "npm:@react-native-async-storage/async-storage"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/notifications/index.ts",
+          "hash": "12276207819704292430"
+        },
+        {
+          "file": "apps/frontend/lib/notifications/types.ts",
+          "hash": "14541476128664902411",
+          "deps": [
+            "npm:@expo/vector-icons"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/offline-store.ts",
+          "hash": "3399447109567850859",
+          "deps": [
+            "npm:@react-native-async-storage/async-storage"
+          ]
+        },
+        {
+          "file": "apps/frontend/lib/plan-types.ts",
+          "hash": "8711895538204010963"
+        },
+        {
+          "file": "apps/frontend/lib/prediction-api.ts",
+          "hash": "2247975751560977144"
+        },
+        {
+          "file": "apps/frontend/lib/spring-api.ts",
+          "hash": "18343628528612370205"
+        },
+        {
+          "file": "apps/frontend/lib/trade-api.ts",
+          "hash": "9612612313517612859"
+        },
+        {
+          "file": "apps/frontend/lib/weather.ts",
+          "hash": "232587105261868616"
+        },
+        {
+          "file": "apps/frontend/npm-install.log",
+          "hash": "5596720377885444827"
+        },
+        {
+          "file": "apps/frontend/package-lock.json",
+          "hash": "7185473007938828423"
+        },
+        {
+          "file": "apps/frontend/package.json",
+          "hash": "8435005687394438362",
+          "deps": [
+            "npm:react-native",
+            "npm:babel-plugin-module-resolver"
+          ]
+        },
+        {
+          "file": "apps/frontend/project.json",
+          "hash": "13192672493923208681"
+        },
+        {
+          "file": "apps/frontend/theme/premium.ts",
+          "hash": "7371991706973272247",
+          "deps": [
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/theme/theme.ts",
+          "hash": "5585506685689596171",
+          "deps": [
+            "npm:react-native"
+          ]
+        },
+        {
+          "file": "apps/frontend/tsconfig.json",
+          "hash": "12819778645931212833"
+        }
+      ],
+      "admin-dashboard": [
+        {
+          "file": "apps/admin-dashboard/.gitignore",
+          "hash": "6005778883111850257"
+        },
+        {
+          "file": "apps/admin-dashboard/.openai/hosting.json",
+          "hash": "7498558157167816709"
+        },
+        {
+          "file": "apps/admin-dashboard/README.md",
+          "hash": "8293371126647022812"
+        },
+        {
+          "file": "apps/admin-dashboard/app/AdminDashboard.tsx",
+          "hash": "10468040773216400229",
+          "deps": [
+            "npm:react"
+          ]
+        },
+        {
+          "file": "apps/admin-dashboard/app/chatgpt-auth.ts",
+          "hash": "7733159584132016526"
+        },
+        {
+          "file": "apps/admin-dashboard/app/globals-new.css",
+          "hash": "13688218028647215315"
+        },
+        {
+          "file": "apps/admin-dashboard/app/layout.tsx",
+          "hash": "11563861031126992966"
+        },
+        {
+          "file": "apps/admin-dashboard/app/page.tsx",
+          "hash": "9498166361445742980"
+        },
+        {
+          "file": "apps/admin-dashboard/app/premium.css",
+          "hash": "16627315599907753355"
+        },
+        {
+          "file": "apps/admin-dashboard/db/index.ts",
+          "hash": "2446196019663794281"
+        },
+        {
+          "file": "apps/admin-dashboard/db/schema.ts",
+          "hash": "1683882916762504558"
+        },
+        {
+          "file": "apps/admin-dashboard/drizzle.config.ts",
+          "hash": "3061143146512427019"
+        },
+        {
+          "file": "apps/admin-dashboard/drizzle/meta/_journal.json",
+          "hash": "752108365313758928"
+        },
+        {
+          "file": "apps/admin-dashboard/eslint.config.mjs",
+          "hash": "16894861565339580269",
+          "deps": [
+            "npm:eslint",
+            "npm:@eslint/js",
+            "npm:eslint-plugin-react",
+            "npm:eslint-plugin-react-hooks",
+            "npm:globals"
+          ]
+        },
+        {
+          "file": "apps/admin-dashboard/examples/d1/app/api/notes/route.ts",
+          "hash": "17503161086091258001"
+        },
+        {
+          "file": "apps/admin-dashboard/examples/d1/db/schema.ts",
+          "hash": "8657678341649865514"
+        },
+        {
+          "file": "apps/admin-dashboard/lib/api.ts",
+          "hash": "14690537983098442302"
+        },
+        {
+          "file": "apps/admin-dashboard/next-env.d.ts",
+          "hash": "8589519802857150145"
+        },
+        {
+          "file": "apps/admin-dashboard/next.config.ts",
+          "hash": "5307796689141320326"
+        },
+        {
+          "file": "apps/admin-dashboard/package-lock.json",
+          "hash": "10206272538586531349"
+        },
+        {
+          "file": "apps/admin-dashboard/package.json",
+          "hash": "13330110023296351924",
+          "deps": [
+            "npm:@eslint/js",
+            "npm:@types/node",
+            "npm:@types/react",
+            "npm:eslint",
+            "npm:eslint-plugin-react",
+            "npm:eslint-plugin-react-hooks",
+            "npm:globals",
+            "npm:typescript",
+            "npm:vite",
+            "npm:react",
+            "npm:react-dom"
+          ]
+        },
+        {
+          "file": "apps/admin-dashboard/postcss.config.mjs",
+          "hash": "16325831446291273164"
+        },
+        {
+          "file": "apps/admin-dashboard/project.json",
+          "hash": "13540206813472761853"
+        },
+        {
+          "file": "apps/admin-dashboard/public/agrilanka-logo.png",
+          "hash": "7167774228258832197"
+        },
+        {
+          "file": "apps/admin-dashboard/public/favicon.svg",
+          "hash": "2320630770270097098"
+        },
+        {
+          "file": "apps/admin-dashboard/public/file.svg",
+          "hash": "6893148357092430962"
+        },
+        {
+          "file": "apps/admin-dashboard/public/globe.svg",
+          "hash": "1127530120210481645"
+        },
+        {
+          "file": "apps/admin-dashboard/public/window.svg",
+          "hash": "5624331005960580322"
+        },
+        {
+          "file": "apps/admin-dashboard/tsconfig.json",
+          "hash": "8011190704114375072"
+        },
+        {
+          "file": "apps/admin-dashboard/vite.config.ts",
+          "hash": "12162671045294898233",
+          "deps": [
+            "npm:vite"
+          ]
+        },
+        {
+          "file": "apps/admin-dashboard/worker/index.ts",
+          "hash": "2942545213936963619"
+        }
+      ],
       "python_backend": [
         {
           "file": "apps/Backend/python_backend/.env.example",
@@ -286,7 +3848,7 @@
         },
         {
           "file": "apps/Backend/python_backend/src/services/crop_plan_service.py",
-          "hash": "8386651388131514186"
+          "hash": "16291580948542790282"
         },
         {
           "file": "apps/Backend/python_backend/src/services/data_providers.py",
@@ -329,6 +3891,10 @@
           "hash": "18031876379881647833"
         },
         {
+          "file": "apps/Backend/python_backend/tests/test_crop_plan_supply.py",
+          "hash": "1356375185116498287"
+        },
+        {
           "file": "apps/Backend/python_backend/tests/test_data_providers.py",
           "hash": "2091272068862194862"
         },
@@ -351,1378 +3917,6 @@
         {
           "file": "apps/Backend/python_backend/tests/test_simulation.py",
           "hash": "8877153695916538219"
-        }
-      ],
-      "Spring_Backend": [
-        {
-          "file": "apps/Backend/Spring_Backend/.env.example",
-          "hash": "8116631054716222847"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/README.md",
-          "hash": "9516702609146823089"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/pom.xml",
-          "hash": "3496731276686513278"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/project.json",
-          "hash": "961354198880391273"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/run-local.ps1",
-          "hash": "2555929457929054494"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/SpringBackendApplication.java",
-          "hash": "17926158014422145577"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/config/CorsConfig.java",
-          "hash": "14283426316086793592"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/config/FirebaseConfig.java",
-          "hash": "622368291317962151"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/BuyerController.java",
-          "hash": "16245783424879154700"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/CropController.java",
-          "hash": "3098179351594104695"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/DemandRecordController.java",
-          "hash": "11916327352666241517"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/FarmerController.java",
-          "hash": "10662324127535007009"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/FirestoreCollectionController.java",
-          "hash": "9938178231982070142"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/HarvestPredictionController.java",
-          "hash": "17749101343594835620"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/HealthController.java",
-          "hash": "17854721082472543851"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/LandPlotController.java",
-          "hash": "15884071905077697895"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/MarketPriceController.java",
-          "hash": "9849858815366626941"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/MessageController.java",
-          "hash": "10389258258762440800"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/NotificationController.java",
-          "hash": "16359353495725264904"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/TradeDealController.java",
-          "hash": "6692606495670738769"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/WeatherDataController.java",
-          "hash": "2933444907747874693"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/YieldPredictionController.java",
-          "hash": "564236854212214626"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/controller/YieldPredictionSaveController.java",
-          "hash": "5000086634598061292"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/BuyerRequest.java",
-          "hash": "8621890748576291817"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/CropRequest.java",
-          "hash": "10108096496308216814"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/DemandRecordRequest.java",
-          "hash": "9764005922459495913"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/FarmerRequest.java",
-          "hash": "15935753623120091128"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/HarvestPredictionRequest.java",
-          "hash": "12296457831136433447"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/LandPlotRequest.java",
-          "hash": "9228149126590018504"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/MarketPriceRequest.java",
-          "hash": "8181050248226408214"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/MessageRequest.java",
-          "hash": "13418909630027264459"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/NotificationRequest.java",
-          "hash": "11558438162035916509"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/WeatherDataRequest.java",
-          "hash": "3006118537397824158"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/YieldPredictionRequest.java",
-          "hash": "5823998686632103573"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/dto/YieldPredictionSaveRequest.java",
-          "hash": "13445147901227310935"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/BuyerService.java",
-          "hash": "18154469407679543150"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/FarmerService.java",
-          "hash": "13494034337593626385"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/FirestoreCollectionService.java",
-          "hash": "7762584071371423942"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/HartiPriceService.java",
-          "hash": "17706296252689814200"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/MarketPriceAutomationService.java",
-          "hash": "18247491553482057183"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/TradeDealService.java",
-          "hash": "13702537996628004268"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/YieldPredictionSaveService.java",
-          "hash": "7607623926691862493"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/YieldPredictionService.java",
-          "hash": "10390219318712097794"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/main/resources/application.properties",
-          "hash": "9598134866179903414"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/controller/BuyerControllerTest.java",
-          "hash": "1312222874612202247"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/controller/FarmerControllerTest.java",
-          "hash": "3848253876141048466"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/controller/FirestoreCollectionControllerTest.java",
-          "hash": "10584283883803569622"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/service/BuyerServiceTest.java",
-          "hash": "5293852099079057444"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/service/FarmerServiceTest.java",
-          "hash": "5758772722836073062"
-        },
-        {
-          "file": "apps/Backend/Spring_Backend/src/test/java/com/smartcrop/backend/service/FirestoreCollectionServiceTest.java",
-          "hash": "3666608065183424289"
-        }
-      ],
-      "frontend": [
-        {
-          "file": "apps/frontend/.env.example",
-          "hash": "5049354807323476915"
-        },
-        {
-          "file": "apps/frontend/.gitignore",
-          "hash": "1316414564126377975"
-        },
-        {
-          "file": "apps/frontend/EntryScreen.tsx",
-          "hash": "10038989017925984752",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/ai/AIRecommendationEngine.ts",
-          "hash": "5157168170256901114"
-        },
-        {
-          "file": "apps/frontend/ai/CropScoringEngine.ts",
-          "hash": "10331667041649018400"
-        },
-        {
-          "file": "apps/frontend/ai/DemandModel.ts",
-          "hash": "4589541773178709329"
-        },
-        {
-          "file": "apps/frontend/ai/RecommendationExplanation.ts",
-          "hash": "18269714203050945761"
-        },
-        {
-          "file": "apps/frontend/ai/RevenueCalculator.ts",
-          "hash": "5934674507728012516"
-        },
-        {
-          "file": "apps/frontend/ai/SupplyModel.ts",
-          "hash": "4112631973279313345"
-        },
-        {
-          "file": "apps/frontend/ai/WhatIfSimulator.ts",
-          "hash": "11832536080965094675"
-        },
-        {
-          "file": "apps/frontend/ai/config.ts",
-          "hash": "883377004219510089"
-        },
-        {
-          "file": "apps/frontend/ai/types.ts",
-          "hash": "13760405320687557213"
-        },
-        {
-          "file": "apps/frontend/app.json",
-          "hash": "2959820783471431952"
-        },
-        {
-          "file": "apps/frontend/app/(tabs)/_layout.tsx",
-          "hash": "8543605135166621015",
-          "deps": [
-            "npm:expo-router",
-            "npm:react"
-          ]
-        },
-        {
-          "file": "apps/frontend/app/(tabs)/explore.tsx",
-          "hash": "3114117556691560049",
-          "deps": [
-            "npm:expo-image",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/app/(tabs)/index.tsx",
-          "hash": "4851358962377969731",
-          "deps": [
-            "npm:react"
-          ]
-        },
-        {
-          "file": "apps/frontend/app/_layout.tsx",
-          "hash": "12742171028058819389",
-          "deps": [
-            "npm:@react-navigation/native",
-            "npm:expo-router",
-            "npm:expo-status-bar",
-            "npm:react-native-reanimated"
-          ]
-        },
-        {
-          "file": "apps/frontend/app/index.tsx",
-          "hash": "8692476832187880539",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/app/modal.tsx",
-          "hash": "15818614733108035475",
-          "deps": [
-            "npm:expo-router",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/assets/images/.gitkeep",
-          "hash": "3244421341483603138"
-        },
-        {
-          "file": "apps/frontend/assets/images/agrilanka-logo.png",
-          "hash": "7167774228258832197"
-        },
-        {
-          "file": "apps/frontend/assets/images/android-icon-background.png",
-          "hash": "10994153683116332424"
-        },
-        {
-          "file": "apps/frontend/assets/images/android-icon-foreground.png",
-          "hash": "15383051144788430570"
-        },
-        {
-          "file": "apps/frontend/assets/images/android-icon-monochrome.png",
-          "hash": "3343180278029361732"
-        },
-        {
-          "file": "apps/frontend/assets/images/favicon.png",
-          "hash": "17921061654045018263"
-        },
-        {
-          "file": "apps/frontend/assets/images/icon.png",
-          "hash": "11872069641359971350"
-        },
-        {
-          "file": "apps/frontend/assets/images/partial-react-logo.png",
-          "hash": "17138856618252336249"
-        },
-        {
-          "file": "apps/frontend/assets/images/react-logo.png",
-          "hash": "12800764183471362565"
-        },
-        {
-          "file": "apps/frontend/assets/images/react-logo@2x.png",
-          "hash": "10620144842436275618"
-        },
-        {
-          "file": "apps/frontend/assets/images/react-logo@3x.png",
-          "hash": "12902748134652534090"
-        },
-        {
-          "file": "apps/frontend/assets/images/splash-icon.png",
-          "hash": "16102135492459408350"
-        },
-        {
-          "file": "apps/frontend/babel.config.js",
-          "hash": "15171899872433303675"
-        },
-        {
-          "file": "apps/frontend/components/buyer/BuyerComponents.tsx",
-          "hash": "860222190038717971",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-linear-gradient",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/buyer/theme.ts",
-          "hash": "15335561940955997734"
-        },
-        {
-          "file": "apps/frontend/components/chat/ChatBot.tsx",
-          "hash": "13527816460586608834",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/AIInsightCard.tsx",
-          "hash": "4018937781363172030",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/DashboardHeader.tsx",
-          "hash": "11062354368003511543",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/FloatingBottomNav.tsx",
-          "hash": "7624418232227835263",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/InfoCards.tsx",
-          "hash": "3143830300244229784",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/PredictionCarousel.tsx",
-          "hash": "9660122296699957086",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/ProfileCard.tsx",
-          "hash": "11800180015651849266",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/QuickActionGrid.tsx",
-          "hash": "15902824071448246479",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/WeatherCard.tsx",
-          "hash": "12576742878652505633",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/dashboard/theme.ts",
-          "hash": "16297618384757008017"
-        },
-        {
-          "file": "apps/frontend/components/external-link.tsx",
-          "hash": "619642052675123640",
-          "deps": [
-            "npm:expo-router",
-            "npm:expo-web-browser",
-            "npm:react"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/haptic-tab.tsx",
-          "hash": "15489109379723390544",
-          "deps": [
-            "npm:@react-navigation/bottom-tabs",
-            "npm:@react-navigation/elements",
-            "npm:expo-haptics"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/hello-wave.tsx",
-          "hash": "6704219318348234889",
-          "deps": [
-            "npm:react-native-reanimated"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/CategoryAccordion.tsx",
-          "hash": "15308115081710551990",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/EmptyState.tsx",
-          "hash": "2260349825268631517",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/LoadingSkeleton.tsx",
-          "hash": "6189691193908655302",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/MarketHeader.tsx",
-          "hash": "13868212972964894224",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/MarketSelector.tsx",
-          "hash": "12207033025017674655",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/MarketSummaryCard.tsx",
-          "hash": "1341417474550716726",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/ProductBottomSheet.tsx",
-          "hash": "8107229599168599850",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/SearchBar.tsx",
-          "hash": "2415326935450858058",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/reportGroups.ts",
-          "hash": "9886136194801181673",
-          "deps": [
-            "npm:@expo/vector-icons"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/market/theme.ts",
-          "hash": "4163225759648198178"
-        },
-        {
-          "file": "apps/frontend/components/market/types.ts",
-          "hash": "5022076119900309420",
-          "deps": [
-            "npm:@expo/vector-icons"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/notifications/NotificationComponents.tsx",
-          "hash": "12448001751404717186",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/notifications/PremiumNotificationCards.tsx",
-          "hash": "11794591100278073383",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/notifications/theme.ts",
-          "hash": "10087626246419672326"
-        },
-        {
-          "file": "apps/frontend/components/parallax-scroll-view.tsx",
-          "hash": "14653674748704193518",
-          "deps": [
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-reanimated"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/prediction/FarmSummaryCard.tsx",
-          "hash": "764626771972654316",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/prediction/InputSection.tsx",
-          "hash": "3165778777977928776",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/prediction/LoadingSkeleton.tsx",
-          "hash": "17212431692437376153",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/prediction/PredictionButton.tsx",
-          "hash": "10721008777475787884",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-linear-gradient",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/prediction/PredictionHeader.tsx",
-          "hash": "4568610049870982149",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-linear-gradient",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/prediction/ResultCard.tsx",
-          "hash": "9445105415324199279",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/prediction/Selectors.tsx",
-          "hash": "14793998978807711001",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/prediction/theme.ts",
-          "hash": "5229377563908615998"
-        },
-        {
-          "file": "apps/frontend/components/screens/AgenticRecommendationScreen.tsx",
-          "hash": "5249129813443282293",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/BuyerHomeScreen.tsx",
-          "hash": "3142257351721016531",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/BuyerOfflineScreen.tsx",
-          "hash": "15414272442522739051",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/BuyersScreen.tsx",
-          "hash": "1764069649159778316",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/CropPlanScreen.tsx",
-          "hash": "8660284312091013196",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/FarmToolkitScreen.tsx",
-          "hash": "14485044326342187791",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-image-picker",
-            "npm:expo-notifications",
-            "npm:expo-speech",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/ForgotPasswordScreen.tsx",
-          "hash": "7682482939840381818",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/GrowingPlansScreen.tsx",
-          "hash": "4022220983457323433",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/HomeScreen.tsx",
-          "hash": "4568717336297416911",
-          "deps": [
-            "npm:react",
-            "npm:expo-location",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/LoadingScreen.tsx",
-          "hash": "1231865743784627707",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-linear-gradient",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/LoginScreen.tsx",
-          "hash": "5547388267899696831",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-linear-gradient",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context",
-            "npm:firebase"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/MarketPricesScreen.tsx",
-          "hash": "16940945859090690795",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/NotificationScreen.tsx",
-          "hash": "12815234429381222391",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/ProfileCompletionScreen.tsx",
-          "hash": "5839514696100865966",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/ProfileViewScreen.tsx",
-          "hash": "3474157562177747918",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/SettingsScreen.tsx",
-          "hash": "11668357491815354535",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:firebase"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/SignUpScreen.tsx",
-          "hash": "12375504429282880191",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-linear-gradient",
-            "npm:react",
-            "npm:react-native",
-            "npm:firebase"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/TradeDealScreen.tsx",
-          "hash": "2630484845493981306",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/TradeHubScreen.tsx",
-          "hash": "16657984256261752492",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/WeatherScreen.tsx",
-          "hash": "8459388676644767394",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-location",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/YieldPredictionScreen.tsx",
-          "hash": "7902466035708280460",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native",
-            "npm:react-native-safe-area-context"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/screens/profile-types.ts",
-          "hash": "12814536907947931978"
-        },
-        {
-          "file": "apps/frontend/components/settings/LanguageSelector.tsx",
-          "hash": "15966072349582720438",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/settings/SettingsRow.tsx",
-          "hash": "2338329904226538878",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/settings/SettingsSection.tsx",
-          "hash": "11053957439087791982",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/settings/ThemeSelector.tsx",
-          "hash": "13601964040245281201",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/themed-text.tsx",
-          "hash": "11662339006423983308",
-          "deps": [
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/themed-view.tsx",
-          "hash": "2284721163480632327",
-          "deps": [
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/AppCard.tsx",
-          "hash": "12011121932877895367",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/MetricCard.tsx",
-          "hash": "588005385898849332",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/ScoreIndicator.tsx",
-          "hash": "11724151024296945962",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/ScreenHeader.tsx",
-          "hash": "7832879262782340623",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/SectionHeader.tsx",
-          "hash": "16220787749561673018",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/StatusBadge.tsx",
-          "hash": "15758498639714263768",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/collapsible.tsx",
-          "hash": "7424697222490553304",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/icon-symbol.ios.tsx",
-          "hash": "5129615090540378573",
-          "deps": [
-            "npm:expo-symbols",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/components/ui/icon-symbol.tsx",
-          "hash": "4383805248047041955",
-          "deps": [
-            "npm:@expo/vector-icons",
-            "npm:expo-symbols",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/constants/theme.ts",
-          "hash": "3329527712808591819",
-          "deps": [
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/context/ThemeContext.tsx",
-          "hash": "2806942610438923803",
-          "deps": [
-            "npm:@react-native-async-storage/async-storage",
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/hooks/use-color-scheme.ts",
-          "hash": "13957152307728180184",
-          "deps": [
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/hooks/use-color-scheme.web.ts",
-          "hash": "13231496458987236811",
-          "deps": [
-            "npm:react",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/hooks/use-theme-color.ts",
-          "hash": "2742386001990436387"
-        },
-        {
-          "file": "apps/frontend/hooks/useNotifications.ts",
-          "hash": "9541970372702681477",
-          "deps": [
-            "npm:react"
-          ]
-        },
-        {
-          "file": "apps/frontend/i18n/index.tsx",
-          "hash": "6043911117721963400",
-          "deps": [
-            "npm:@react-native-async-storage/async-storage",
-            "npm:react"
-          ]
-        },
-        {
-          "file": "apps/frontend/i18n/translations/en.ts",
-          "hash": "5856115781339042914"
-        },
-        {
-          "file": "apps/frontend/i18n/translations/si.ts",
-          "hash": "384435134395340632"
-        },
-        {
-          "file": "apps/frontend/index.js",
-          "hash": "14343180379406773961",
-          "deps": [
-            "npm:expo"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/agent-api.ts",
-          "hash": "9278040344519542513"
-        },
-        {
-          "file": "apps/frontend/lib/aiService.ts",
-          "hash": "5458282169766559729"
-        },
-        {
-          "file": "apps/frontend/lib/cropConverters.ts",
-          "hash": "9259806249785929810"
-        },
-        {
-          "file": "apps/frontend/lib/cropPlanBuilder.ts",
-          "hash": "5612377403941193816"
-        },
-        {
-          "file": "apps/frontend/lib/firebase-config.ts",
-          "hash": "14557009797031244651"
-        },
-        {
-          "file": "apps/frontend/lib/firebase.native.ts",
-          "hash": "4468106253732108645",
-          "deps": [
-            "npm:firebase"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/firebase.ts",
-          "hash": "4438707986869980826",
-          "deps": [
-            "npm:firebase"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/firebase.web.ts",
-          "hash": "1699381036206815627",
-          "deps": [
-            "npm:firebase"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/notifications/DailyTipsService.ts",
-          "hash": "9424021121493558548",
-          "deps": [
-            "npm:@react-native-async-storage/async-storage"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/notifications/MarketNotificationService.ts",
-          "hash": "10653404768308128236",
-          "deps": [
-            "npm:@react-native-async-storage/async-storage"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/notifications/NotificationPreferences.ts",
-          "hash": "8928825726821937925"
-        },
-        {
-          "file": "apps/frontend/lib/notifications/NotificationService.ts",
-          "hash": "15648513639636102837",
-          "deps": [
-            "npm:@react-native-async-storage/async-storage",
-            "npm:expo-notifications",
-            "npm:react-native"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/notifications/NotificationTest.ts",
-          "hash": "10485327235452325849"
-        },
-        {
-          "file": "apps/frontend/lib/notifications/WeatherNotificationService.ts",
-          "hash": "2708895107408956792",
-          "deps": [
-            "npm:@react-native-async-storage/async-storage"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/notifications/index.ts",
-          "hash": "12276207819704292430"
-        },
-        {
-          "file": "apps/frontend/lib/notifications/types.ts",
-          "hash": "14541476128664902411",
-          "deps": [
-            "npm:@expo/vector-icons"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/offline-store.ts",
-          "hash": "3399447109567850859",
-          "deps": [
-            "npm:@react-native-async-storage/async-storage"
-          ]
-        },
-        {
-          "file": "apps/frontend/lib/plan-types.ts",
-          "hash": "12242699721642584619"
-        },
-        {
-          "file": "apps/frontend/lib/prediction-api.ts",
-          "hash": "2247975751560977144"
-        },
-        {
-          "file": "apps/frontend/lib/spring-api.ts",
-          "hash": "11530831223947864409"
-        },
-        {
-          "file": "apps/frontend/lib/trade-api.ts",
-          "hash": "9612612313517612859"
-        },
-        {
-          "file": "apps/frontend/lib/weather.ts",
-          "hash": "232587105261868616"
-        },
-        {
-          "file": "apps/frontend/npm-install.log",
-          "hash": "5596720377885444827"
-        },
-        {
-          "file": "apps/frontend/package-lock.json",
-          "hash": "7185473007938828423"
-        },
-        {
-          "file": "apps/frontend/package.json",
-          "hash": "8435005687394438362",
-          "deps": [
-            "npm:react-native",
-            "npm:babel-plugin-module-resolver"
-          ]
-        },
-        {
-          "file": "apps/frontend/project.json",
-          "hash": "13192672493923208681"
-        },
-        {
-          "file": "apps/frontend/theme/theme.ts",
-          "hash": "16918879702109470977"
-        },
-        {
-          "file": "apps/frontend/tsconfig.json",
-          "hash": "12819778645931212833"
-        }
-      ],
-      "admin-dashboard": [
-        {
-          "file": "apps/admin-dashboard/.gitignore",
-          "hash": "6005778883111850257"
-        },
-        {
-          "file": "apps/admin-dashboard/.openai/hosting.json",
-          "hash": "7498558157167816709"
-        },
-        {
-          "file": "apps/admin-dashboard/README.md",
-          "hash": "8293371126647022812"
-        },
-        {
-          "file": "apps/admin-dashboard/app/AdminDashboard.tsx",
-          "hash": "13877877520930773584",
-          "deps": [
-            "npm:react"
-          ]
-        },
-        {
-          "file": "apps/admin-dashboard/app/chatgpt-auth.ts",
-          "hash": "7733159584132016526"
-        },
-        {
-          "file": "apps/admin-dashboard/app/globals-new.css",
-          "hash": "13688218028647215315"
-        },
-        {
-          "file": "apps/admin-dashboard/app/layout.tsx",
-          "hash": "10677875878390516482"
-        },
-        {
-          "file": "apps/admin-dashboard/app/page.tsx",
-          "hash": "9498166361445742980"
-        },
-        {
-          "file": "apps/admin-dashboard/db/index.ts",
-          "hash": "2446196019663794281"
-        },
-        {
-          "file": "apps/admin-dashboard/db/schema.ts",
-          "hash": "1683882916762504558"
-        },
-        {
-          "file": "apps/admin-dashboard/drizzle.config.ts",
-          "hash": "3061143146512427019"
-        },
-        {
-          "file": "apps/admin-dashboard/drizzle/meta/_journal.json",
-          "hash": "752108365313758928"
-        },
-        {
-          "file": "apps/admin-dashboard/eslint.config.mjs",
-          "hash": "16894861565339580269",
-          "deps": [
-            "npm:eslint",
-            "npm:@eslint/js",
-            "npm:eslint-plugin-react",
-            "npm:eslint-plugin-react-hooks",
-            "npm:globals"
-          ]
-        },
-        {
-          "file": "apps/admin-dashboard/examples/d1/app/api/notes/route.ts",
-          "hash": "17503161086091258001"
-        },
-        {
-          "file": "apps/admin-dashboard/examples/d1/db/schema.ts",
-          "hash": "8657678341649865514"
-        },
-        {
-          "file": "apps/admin-dashboard/lib/api.ts",
-          "hash": "14690537983098442302"
-        },
-        {
-          "file": "apps/admin-dashboard/next-env.d.ts",
-          "hash": "8589519802857150145"
-        },
-        {
-          "file": "apps/admin-dashboard/next.config.ts",
-          "hash": "5307796689141320326"
-        },
-        {
-          "file": "apps/admin-dashboard/package-lock.json",
-          "hash": "10206272538586531349"
-        },
-        {
-          "file": "apps/admin-dashboard/package.json",
-          "hash": "13330110023296351924",
-          "deps": [
-            "npm:@eslint/js",
-            "npm:@types/node",
-            "npm:@types/react",
-            "npm:eslint",
-            "npm:eslint-plugin-react",
-            "npm:eslint-plugin-react-hooks",
-            "npm:globals",
-            "npm:typescript",
-            "npm:vite",
-            "npm:react",
-            "npm:react-dom"
-          ]
-        },
-        {
-          "file": "apps/admin-dashboard/postcss.config.mjs",
-          "hash": "16325831446291273164"
-        },
-        {
-          "file": "apps/admin-dashboard/project.json",
-          "hash": "13540206813472761853"
-        },
-        {
-          "file": "apps/admin-dashboard/public/agrilanka-logo.png",
-          "hash": "7167774228258832197"
-        },
-        {
-          "file": "apps/admin-dashboard/public/favicon.svg",
-          "hash": "2320630770270097098"
-        },
-        {
-          "file": "apps/admin-dashboard/public/file.svg",
-          "hash": "6893148357092430962"
-        },
-        {
-          "file": "apps/admin-dashboard/public/globe.svg",
-          "hash": "1127530120210481645"
-        },
-        {
-          "file": "apps/admin-dashboard/public/window.svg",
-          "hash": "5624331005960580322"
-        },
-        {
-          "file": "apps/admin-dashboard/tsconfig.json",
-          "hash": "8011190704114375072"
-        },
-        {
-          "file": "apps/admin-dashboard/vite.config.ts",
-          "hash": "12162671045294898233",
-          "deps": [
-            "npm:vite"
-          ]
-        },
-        {
-          "file": "apps/admin-dashboard/worker/index.ts",
-          "hash": "2942545213936963619"
         }
       ]
     }

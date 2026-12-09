@@ -1,0 +1,704 @@
+[
+  {
+    "page": 1,
+    "words": 51,
+    "start": "SMART CROP FORECASTING: AN IT\nFRAMEWORK TO BALANCE SUPPLY AND\nDEMAND IN AGRICULTURAL MARKETS\nA thesis by\nHMPI Dissanayaka\nD/BIT/23/0033\nSupervised by\n",
+    "end": " of the requirements for the award of the BSc (Hons) in\nInformation Technology\nGENERAL SIR JOHN KOTELAWALA DEFENCE UNIVERSITY\n2026"
+  },
+  {
+    "page": 2,
+    "words": 95,
+    "start": "ii\nAUTHOR DECLARATION\nI, HMPI Dissanayaka, declare that this thesis presents my work on Smart Crop Forecasting:\nAn IT Framework to Balance Supply and ",
+    "end": "..................\nSupervisor endorsement\nSupervisor signature ..................................... Date ........................"
+  },
+  {
+    "page": 3,
+    "words": 342,
+    "start": "iii\nABSTRACT\nFarmers have to make decisions on what to produce weeks or months before harvest.\nWeather forecasting and prevailing wholesale prices is ",
+    "end": "or to public\nrelease.\nKeywords: crop forecasting, agricultural markets, decision support, XGBoost, cultivation\nplanning, Sri Lanka"
+  },
+  {
+    "page": 4,
+    "words": 100,
+    "start": "iv\nACKNOWLEDGEMENT\nI would like to express my gratitude to the Supervisor, Dr. (Maj) RMM Pradeep (Retd) for\nthe supervision of this project. I also th",
+    "end": "y and internationally. I accept their public information but can't\nimply endorsement of this implementation by these organization."
+  },
+  {
+    "page": 5,
+    "words": 134,
+    "start": "v\nTABLE OF CONTENTS\nAUTHOR DECLARATION ....................................................................................................ii\nABSTRACT",
+    "end": ".......19\n3.4 Methods and Algorithms .......................................................................................... 20"
+  },
+  {
+    "page": 6,
+    "words": 149,
+    "start": "vi\n3.5 Tools and Technologies ............................................................................................21\n3.6 Evaluation Methods ..",
+    "end": "8\n7.5 Future Work ..............................................................................................................49"
+  },
+  {
+    "page": 7,
+    "words": 174,
+    "start": "vii\nREFERENCES ....................................................................................................................... 50\nAPPENDIX A U",
+    "end": "....... 104\nF.8 Mean absolute error by crop ...................................................................................105"
+  },
+  {
+    "page": 8,
+    "words": 143,
+    "start": "viii\nLIST OF FIGURES\nFigure 4.1 Supplied conceptual system architecture\nFigure 4.2 Supplied use case diagram\nFigure 4.3 Supplied domain class diagram\n",
+    "end": " and notification preferences\nFigure B.18 Farmer toolkit\nFigure B.19 Farmer Trade Hub empty state\nFigure B.20 Agreed trade records"
+  },
+  {
+    "page": 9,
+    "words": 49,
+    "start": "ix\nFigure B.21 Buyer dashboard\nFigure B.22 Buyer quick actions\nFigure B.23 People directory\nFigure B.24 Buyer marketplace empty state\nFigure B.25 Admi",
+    "end": "cords\nFigure B.28 Administration crop plans\nFigure B.29 Administration prediction records\nFigure B.30 Administration market prices"
+  },
+  {
+    "page": 10,
+    "words": 133,
+    "start": "x\nFigure F.1 Synthetic dataset distributions\nFigure F.2 Crop and district coverage\nFigure F.3 Pearson correlation heatmap\nFigure F.4 Grouped XGBoost f",
+    "end": " holdout performance\nTable 6.5 Research objective evaluation\nTable 7.1 Prioritized recommendations\nTable D.1 Verification commands"
+  },
+  {
+    "page": 11,
+    "words": 103,
+    "start": "xi\nTable E.1 Supplementary verification record\nTable E.2 Scoring and numerical test cases\nTable E.3 Cultivation and language test cases\nTable E.4 Hist",
+    "end": "hen planting changes\nListing C.6 Sri Lankan reminder phase selection\nListing C.7 HARTI chronological validation and promotion gate"
+  },
+  {
+    "page": 12,
+    "words": 50,
+    "start": "xii\nLIST OF ABBREVIATIONS\nAbbreviations\nTerm Meaning\nAPI Application Programming Interface\nDSR Design Science Research\nHARTI Hector Kobbekaduwa Agrari",
+    "end": "Model\nMAE Mean Absolute Error\nML Machine Learning\nRMSE Root Mean Squared Error\nUI User Interface\nXGBoost Extreme Gradient Boosting"
+  },
+  {
+    "page": 13,
+    "words": 483,
+    "start": "1\nCHAPTER 1 INTRODUCTION\n1.1 Background\nThe agriculture sector impacts the country's food security, the livelihoods of rural population, regional\nempl",
+    "end": "ss\nincome. Although farmers should be aware of the uncertainty of their predictions, this could be utilised for\nplanning purposes."
+  },
+  {
+    "page": 14,
+    "words": 446,
+    "start": "2\n1.2 Problem Statement\nSri Lankan smallholder farmers don't have one easy-to-access tool that brings together farm context, forecast\nproduction, expe",
+    "end": "he\nrecommendation score, and an optional language model will just provide an explanation of this score, but\nnot alter the ranking."
+  },
+  {
+    "page": 15,
+    "words": 334,
+    "start": "3\n1.3 Research Questions\n\u2022 RQ1: What is the relationship between farm context, weather and historical information on production and\nmarkets to predict",
+    "end": "e prediction, farmer crop\nrecommendations, farmer growing plans, farmer notifications, people discovery, farmer Trade Hub listings"
+  },
+  {
+    "page": 16,
+    "words": 426,
+    "start": "4\nand an administrative view. It features an Expo/React Native client, a Spring Boot API, Cloud Firestore, a\nFlask prediction service, a FastAPI recom",
+    "end": "ance isn't a high field accuracy.\n\u2022 Planned supply is users confirmed plans, and does not imply total regional or national supply."
+  },
+  {
+    "page": 17,
+    "words": 411,
+    "start": "5\n\u2022 Demand estimation is based on a documented fallback procedure and can provide an estimate instead of an\nobserved buyer requirement.\n\u2022 The Live HAR",
+    "end": "tics are produced and published by\nthe Department of Agriculture with regard to production and agronomy. HARTI offers market price"
+  },
+  {
+    "page": 18,
+    "words": 493,
+    "start": "6\ninformation and agricultural marketing research on a daily basis. The production and economic series are\npublished by the Department of Census and S",
+    "end": "il with DSSAT, while food and\nmarkets are monitored by FAO GIEWS [7]-[9]. These systems demonstrate the benefit of structured data"
+  },
+  {
+    "page": 19,
+    "words": 494,
+    "start": "7\nand repeatable analysis. In terms of their users, the scale and input needs are, however, not the same as a\nsmallholder-focused planning application",
+    "end": "the names of crops are\nconsistent and figure out how to deal with a report that's different from what was expected. AgriLanka uses"
+  },
+  {
+    "page": 20,
+    "words": 480,
+    "start": "8\na machine learning estimate. Lets a real HARTI value from the same time period replace the shown market\nprice. The API marks where the information c",
+    "end": "sale price is not a guaranteed farmgate price. Status labels,\ntimestamps, source URLs and warnings make these differences visible."
+  },
+  {
+    "page": 21,
+    "words": 347,
+    "start": "9\n2.3.5 Mobile Accessibility Language and Offline Operation\nMobile delivery lets users access information away from a desktop. Expo and React Native s",
+    "end": "ormati\non\nDevelope SLIIT, SL De Silva et FAO / UN IIIT IBM CGIAR CARSIAE IBSNAT / FAO APSRU, Google\nPraxis\nAI,\nGerman\naWhere\nInc.,"
+  },
+  {
+    "page": 22,
+    "words": 273,
+    "start": "10\nr al., SL Hyderabad Corp. / FAO USDA Australia LLC y USA\nPlatform\nMobile+Cl\noud\nServer/Data\nWH Web\nWeb+SMS+\nKiosk\nIBM\nCloud Web\nWeb+Des\nktop\nDeskto",
+    "end": "eries\n\u2713 \u2713 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2713\nRandom\nForest\n\u2713 \u2717 \u2717 \u2717 Partial \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2713\nLSTM /\nDeep\nLearning\n\u2713 \u2717 \u2717 \u2717 \u2713 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 Partial \u2717"
+  },
+  {
+    "page": 23,
+    "words": 285,
+    "start": "11\nRegressio\nn Models\n\u2713 \u2713 \u2717 \u2717 \u2713 \u2717 \u2713 \u2713 \u2713 \u2713 \u2717 \u2717 \u2713\nProcess-\nBased\nSimulatio\nn\n\u2717 \u2717 \u2717 \u2717 \u2717 \u2713 \u2713 \u2713 \u2713 \u2713 \u2717 \u2717 \u2717\nEnsemble\n/ Hybrid\nML\n\u2717 \u2717 \u2717 \u2717 \u2713 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717\nOp",
+    "end": " \u2717 \u2717 \u2717 \u2717 \u2717 \u2713 \u2717\nCloud-\nBased\n\u2713 \u2717 Partial Partial \u2713 \u2717 Partial \u2717 \u2717 \u2717 \u2713 \u2713 \u2713\nAPI /\nIntegratio\nn Support\n\u2717 \u2717 Partial \u2717 \u2713 \u2717 \u2717 \u2717 \u2717 \u2717 \u2713 \u2713 \u2713"
+  },
+  {
+    "page": 24,
+    "words": 388,
+    "start": "12\nOpen /\nLow-Cost\n\u2713 \u2713 \u2713 \u2713 \u2717 \u2713 Partial \u2713 \u2713 \u2713 Partial \u2717 \u2717\nSri Lanka\nContext\n\u2713 \u2713 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717 \u2717\nKey\nLimitatio\nn\nMain\nLimitatio\nn\nNo\ndemand\nintegr",
+    "end": "lation can estimate the effect of a\nmanagement practice, while a market-oriented recommendation must also consider prices, planned"
+  },
+  {
+    "page": 25,
+    "words": 470,
+    "start": "13\nproduction and buyers. The reviewed descriptions of these models do not establish a ready-made Sri Lankan\nworkflow that connects those functions to",
+    "end": ".2 to 2.4 extend it to the\nsystems identified in the supplied comparison. Provider and access descriptions identify the documented"
+  },
+  {
+    "page": 26,
+    "words": 290,
+    "start": "14\napproach, rather than guaranteeing present service availability. The limitations are assessed in relation to this\nthesis, not presented as general ",
+    "end": " [30] APSIM Initiative;\nfarming systems research\nModular simulation software; Next Generation supports\nmultiple operating systems."
+  },
+  {
+    "page": 27,
+    "words": 346,
+    "start": "15\nSystem Provider or context Main purpose and access\nGoogle Earth\nEngine [31] Google Cloud geospatial analysis with APIs and a browser-based\nCode Edi",
+    "end": "] Weather observations, forecasts and\nagronomic calculations.\nData for downstream applications; price\nforecasting not established."
+  },
+  {
+    "page": 28,
+    "words": 314,
+    "start": "16\nTable 2.4 uses D for a documented function, S for a related function at a different scale or through a custom\nimplementation, and NR where the revi",
+    "end": "tivation plan, follows\nscheduled activities and can reach buyers. Confirmed plans then contribute to the platform's planned-supply"
+  },
+  {
+    "page": 29,
+    "words": 354,
+    "start": "17\nsignal. The same plan can be reached from the home screen, while reminders support irrigation, fertilizer\nand other time-dependent activities.\nThis",
+    "end": "ers.\nTogether, these findings support the integration gap addressed by AgriLanka's traceable, bilingual and\ndemand-aware workflow."
+  },
+  {
+    "page": 30,
+    "words": 353,
+    "start": "18\nCHAPTER 3 RESEARCH METHODOLOGY\n3.1 Research Design\nThis chapter explains how the research problem became an implemented artifact and how evidence w",
+    "end": "flow\nComponent interactions and screenshot\nspaces\nEvaluation Model and software checks Reported outcomes with explicit limitations"
+  },
+  {
+    "page": 31,
+    "words": 417,
+    "start": "19\n3.2.1 Requirements and Users\nFarmers need to register, complete their profiles, check weather and prices, request crop suggestions and\npredictions,",
+    "end": "rical inputs, along with crop,\nseason and region. Relative supply is production divided by the crop-specific median production. It"
+  },
+  {
+    "page": 32,
+    "words": 391,
+    "start": "20\nnormalizes values at farm scale. It is not the sum of planned production across participating farmers and\nshould not be described as national suppl",
+    "end": " crop and season, then tries\nan external production reference and finally a catalog fallback. Production does not directly measure"
+  },
+  {
+    "page": 33,
+    "words": 456,
+    "start": "21\nwillingness to purchase. This thesis therefore describes these values as demand proxies, even when the API\nstatus is REAL. National production cann",
+    "end": "ive field accuracy, farmer usability and market effects require separate empirical studies and are\nnot inferred from these checks."
+  },
+  {
+    "page": 34,
+    "words": 363,
+    "start": "22\n3.7 Ethical Considerations\nPersonal information includes names, contact details, location and farming records. The project should\ncollect only what",
+    "end": "ations Due events identify the plan and activity\nFR08 Buyer and trade functions Records identify counterparties and workflow state"
+  },
+  {
+    "page": 35,
+    "words": 134,
+    "start": "23\nID Requirement Acceptance condition\nFR09 Language selection English and Sinhala labels change consistently\n4.2 Overall Architecture\nThe frontend us",
+    "end": "awing unless a current screen demonstrates its use. Optional LLM\nexplanations do not replace deterministic numerical calculations."
+  },
+  {
+    "page": 36,
+    "words": 35,
+    "start": "24\nFigure 4.1 Supplied conceptual system architecture\nThe original architecture connects clients, databases, forecasting, agent services and real-time",
+    "end": "on 4.2 explains the current service responsibilities and optional integrations.\nFigure 4.1 Supplied conceptual system architecture"
+  },
+  {
+    "page": 37,
+    "words": 97,
+    "start": "25\n4.3 Detailed Design\n4.3.1 Use Case Model\nFarmers and buyers share authentication, dashboards, market information and notifications. Profile\ncomplet",
+    "end": "and recording harvest. These descriptions show the final artifact's\nfunctions that are missing from the original use case diagram."
+  },
+  {
+    "page": 38,
+    "words": 31,
+    "start": "26\nFigure 4.2 Supplied use case diagram\nThe diagram shows farmer, buyer and administrator responsibilities. The use-case descriptions cover the\ncultiv",
+    "end": "nsibilities. The use-case descriptions cover the\ncultivation and trade extensions separately.\nFigure 4.2 Supplied use case diagram"
+  },
+  {
+    "page": 39,
+    "words": 108,
+    "start": "27\n4.3.2 Class and Domain Model\nThe class model separates User specializations from LandPlot, Crop, WeatherData, HarvestPrediction,\nMarketPrice, Notif",
+    "end": "ption. The diagram's confidenceScore attribute also does not establish\nthat the deployed service returns a calibrated probability."
+  },
+  {
+    "page": 40,
+    "words": 21,
+    "start": "28\nFigure 4.3 Supplied domain class diagram\nThis model shows conceptual entities and service responsibilities.\nFigure 4.3 Supplied domain class diagra",
+    "end": "d domain class diagram\nThis model shows conceptual entities and service responsibilities.\nFigure 4.3 Supplied domain class diagram"
+  },
+  {
+    "page": 41,
+    "words": 368,
+    "start": "29\n4.3.3 Interface Design Principles\nThe interface uses role-specific dashboards, clear action cards, consistent forms, readable units and visible\nloa",
+    "end": "epeated\nretrieval\ntrade records Participants, requirements, messages\nand deal state\nWorkflow and authorization checks are\nrequired"
+  },
+  {
+    "page": 42,
+    "words": 37,
+    "start": "30\nFigure 4.4 Supplied relational ER model\nThe light ER model shows conceptual keys and relationships. The implementation maps them to document\nstorag",
+    "end": "lementation maps them to document\nstorage rather than deploying the SQL schema shown here.\nFigure 4.4 Supplied relational ER model"
+  },
+  {
+    "page": 43,
+    "words": 31,
+    "start": "31\nFigure 4.5 Supplied alternative ER model\nThe alternative ER diagram shows region and climate relationships explicitly. It is retained as a conceptu",
+    "end": "ion and climate relationships explicitly. It is retained as a conceptual\ndesign variant.\nFigure 4.5 Supplied alternative ER model\n"
+  },
+  {
+    "page": 44,
+    "words": 142,
+    "start": "32\n4.5 Algorithms and Workflow\n4.5.1 Activity and Sequence Analysis\nThe activity model follows the login-to-forecast workflow through profile completi",
+    "end": "ata operations, while the runtime uses Firestore calls. Chapter 5 and\nAppendix C provide code excerpts as implementation evidence."
+  },
+  {
+    "page": 45,
+    "words": 34,
+    "start": "33\nFigure 4.6 Supplied activity diagram\nThe original activity model shows user actions, data preparation, forecasting and notification. Its conceptual",
+    "end": "on. Its conceptual\nconfidence-based retraining is not claimed as current inference behaviour.\nFigure 4.6 Supplied activity diagram"
+  },
+  {
+    "page": 46,
+    "words": 33,
+    "start": "34\nFigure 4.7 Supplied sequence diagram\nThe diagram shows the original login, forecast and notification exchange. Some conceptual labels differ\nfrom t",
+    "end": " Some conceptual labels differ\nfrom the current prediction algorithms and storage operations.\nFigure 4.7 Supplied sequence diagram"
+  },
+  {
+    "page": 47,
+    "words": 370,
+    "start": "35\n4.5.2 Cultivation Workflow\nAfter reviewing recommendations, the farmer selects a crop and opens its plan screen. The screen keeps the\nselected crop",
+    "end": "pts come from the project source, not\nhypothetical implementations. Appendix C includes longer excerpts and source line locations."
+  },
+  {
+    "page": 48,
+    "words": 307,
+    "start": "36\nTable 5.1 Implemented technology stack\nLayer Technology in project Responsibility\nFarmer and\nbuyer client\nExpo SDK 54, React Native 0.81.5,\nTypeScr",
+    "end": " and web screens can read inset values safely. Theme\nand internationalization providers keep visual and language state consistent."
+  },
+  {
+    "page": 49,
+    "words": 348,
+    "start": "37\nFirebase Authentication establishes client identity. The Spring API retrieves operational profiles using the\nselected role and account context. In ",
+    "end": "hen uses them to calculate gross revenue. The\noptional blend changes the price source, but it does not guarantee a sale or profit."
+  },
+  {
+    "page": 50,
+    "words": 259,
+    "start": "38\n5.3.3 Deterministic Recommendation Scoring\nThe service ranks catalog crops eligible for the requested season. For each crop, it retrieves a product",
+    "end": "ero risk give a score of 95. This is a decision\nindex on the configured scale, not a calibrated percentage probability of success."
+  },
+  {
+    "page": 51,
+    "words": 347,
+    "start": "39\n5.3.4 Plan Persistence and Supply Aggregation\nCrop plans are first saved to Firestore, the authoritative operational store. The Python service only",
+    "end": "riod and units. Even a\nmathematically correct demand gap can mislead if demand and planned supply represent different\npopulations."
+  },
+  {
+    "page": 52,
+    "words": 436,
+    "start": "40\n5.3.6 Weather Guidance and Reminders\nThe client uses field or profile location to retrieve a seven-day forecast. Advice applies to the selected\nact",
+    "end": "t and training procedure described in\nSection 3.4.1. Both use XGBoost with 400 estimators, maximum depth 6, learning rate 0.05 and"
+  },
+  {
+    "page": 53,
+    "words": 403,
+    "start": "41\nrandom_state 42. Serialized preprocessing and feature metadata support inference consistency. Appendix C\nretains the training excerpts. The recorde",
+    "end": "led clients and mocked sources so they can be repeated. Static TypeScript checks identify\nincompatible contracts before execution."
+  },
+  {
+    "page": 54,
+    "words": 376,
+    "start": "42\nReminder tests cover date and phase decisions. They do not test native push receipt, which is outside the\nevidence reported here. Backend controlle",
+    "end": " tests passed; Section 6.2.2\ncovers gaps, competition, bounds and the ceiling of 95.\nFull live ranking is not established.\nPartial"
+  },
+  {
+    "page": 55,
+    "words": 411,
+    "start": "43\nID Test scenario Expected result Recorded result and evidence Status\nFR04\nConfirm a crop plan\nand reopen the\ncultivation screen.\nRetain one saved p",
+    "end": "tivity Updated date remains linked to the same task\nTC05 Missing or stale forecast Advice explicitly requests field/weather checks"
+  },
+  {
+    "page": 56,
+    "words": 374,
+    "start": "44\nCase Action or input Expected behaviour\nTC06 Heavy rainfall on task date Guidance identifies drainage and postponement\nTC07 Record actual harvest P",
+    "end": " kilogram.\nR-squared describes explained variation within the test distribution, not the percentage of forecasts that are\ncorrect."
+  },
+  {
+    "page": 57,
+    "words": 396,
+    "start": "45\nTable 6.4 Recorded synthetic holdout performance\nBaseline stage Rows R-squared MAE RMSE\nProduction 4,000 0.9102 1,327.7 kg 2,331.6 kg\nPrice 4,000 0",
+    "end": "ion and failure points. A\nworking frontend may still face a stopped Spring server, inaccessible LAN address, missing model package"
+  },
+  {
+    "page": 58,
+    "words": 435,
+    "start": "46\nor unconfigured external provider. Health reports and source-specific failure messages help identify these\nproblems. Uptime and latency need repeat",
+    "end": "ly needs progress and harvest updates. The current workflow provides a place to collect\nthese records and improve later estimates."
+  },
+  {
+    "page": 59,
+    "words": 367,
+    "start": "47\nThe research contributes a way to collect intended supply and show uncertainty during decision-making. It\ndoes not identify an actual national shor",
+    "end": " dataset. They establish\nan integrated prototype and a mechanism for recording cultivation intentions, but not real-world forecast"
+  },
+  {
+    "page": 60,
+    "words": 383,
+    "start": "48\naccuracy, agronomic effectiveness or improved market outcomes. Chapter 7 summarizes the contribution\nand prioritizes the evidence required for furt",
+    "end": "hardened storage policies. Human usability, economic\nbenefit, market stability and agronomic effectiveness have not been measured."
+  },
+  {
+    "page": 61,
+    "words": 321,
+    "start": "49\nTable 7.1 Prioritized recommendations\nPriority Recommendation Evidence required before acceptance\n1 Collect observed farm and sale records with\ncon",
+    "end": "mand will require\ncomparable demand data, representative participation and observation across real cultivation and trading\ncycles."
+  },
+  {
+    "page": 62,
+    "words": 480,
+    "start": "50\nREFERENCES\n[1] Department of Census and Statistics, Sri Lanka, National Accounts of Sri Lanka 2023, Colombo, 2024. [Online]. Available:\nhttps://www",
+    "end": "vailable:\nhttps://www.harti.gov.lk/\n[22] Department of Agriculture, Sri Lanka, Agricultural Statistics, Vol. XV, Peradeniya, 2018."
+  },
+  {
+    "page": 63,
+    "words": 221,
+    "start": "51\n[23] Department of Agriculture, Sri Lanka, HORDI Crop Tomato. Available: https://doa.gov.lk/hordi-crop-tomato/ (accessed 20\nOctober 2026).\n[24] Exp",
+    "end": "le: https://github.com/aWhereAPI/aWhere-R-\nLibrary/blob/master/documentation/complete-documentation.md (accessed 26 October 2026)."
+  },
+  {
+    "page": 64,
+    "words": 242,
+    "start": "52\nAPPENDIX A USE CASE DESCRIPTIONS\nA.1 Obtain crop recommendations\nActor: Farmer\nPrecondition: A completed profile and farm context are available.\nMa",
+    "end": "event and optionally requests native push\ndelivery.\nPostcondition: The event identifies the plan and activity through a deep link."
+  },
+  {
+    "page": 65,
+    "words": 131,
+    "start": "53\nAlternative flow: Disabled reminders, completion, harvest or changed dates prevent obsolete delivery. A\npermission or token failure does not establ",
+    "end": "lternative flow: The system shows unavailable services or incomplete data. Payment settlement is outside\nthe implemented workflow."
+  },
+  {
+    "page": 66,
+    "words": 75,
+    "start": "54\nAPPENDIX B APPLICATION SCREENSHOTS\nThis appendix contains 30 application screenshots supplied on 26 October 2026. They show the farmer and\nbuyer in",
+    "end": " impact.\nB.1 Application splash screen\nAgriLanka branding and the application loading screen.\nFigure B.1 Application splash screen"
+  },
+  {
+    "page": 67,
+    "words": 22,
+    "start": "55\nB.2 Login and language selection\nEmail and password login with English and Sinhala language options.\nFigure B.2 Login and language selection",
+    "end": "and language selection\nEmail and password login with English and Sinhala language options.\nFigure B.2 Login and language selection"
+  },
+  {
+    "page": 68,
+    "words": 17,
+    "start": "56\nB.3 Farmer dashboard\nFarmer profile summary, farm characteristics and the weather card.\nFigure B.3 Farmer dashboard",
+    "end": "56\nB.3 Farmer dashboard\nFarmer profile summary, farm characteristics and the weather card.\nFigure B.3 Farmer dashboard"
+  },
+  {
+    "page": 69,
+    "words": 24,
+    "start": "57\nB.4 Farmer quick actions\nNavigation to weather, market prices, recommendations, growing plans, prediction, the toolkit and Trade Hub.\nFigure B.4 Fa",
+    "end": " to weather, market prices, recommendations, growing plans, prediction, the toolkit and Trade Hub.\nFigure B.4 Farmer quick actions"
+  },
+  {
+    "page": 70,
+    "words": 22,
+    "start": "58\nB.5 Crop recommendations and AgriBot\nThe recommendation screen with the conversational assistant and suggested crops.\nFigure B.5 Crop recommendatio",
+    "end": "riBot\nThe recommendation screen with the conversational assistant and suggested crops.\nFigure B.5 Crop recommendations and AgriBot"
+  },
+  {
+    "page": 71,
+    "words": 22,
+    "start": "59\nB.6 Carrot recommendation\nA ranked carrot recommendation with yield, revenue, demand and supply gap, and factor breakdown.\nFigure B.6 Carrot recomm",
+    "end": "\nA ranked carrot recommendation with yield, revenue, demand and supply gap, and factor breakdown.\nFigure B.6 Carrot recommendation"
+  },
+  {
+    "page": 72,
+    "words": 21,
+    "start": "60\nB.7 Tomato recommendation\nA ranked tomato recommendation with factor scores and an explanation of the result.\nFigure B.7 Tomato recommendation",
+    "end": "ecommendation\nA ranked tomato recommendation with factor scores and an explanation of the result.\nFigure B.7 Tomato recommendation"
+  },
+  {
+    "page": 73,
+    "words": 27,
+    "start": "61\nB.8 Cultivation plan setup\nCrop-plan inputs for land area, location, irrigation, planting date, duration, plot name, soil type and seed variety.\nFi",
+    "end": "land area, location, irrigation, planting date, duration, plot name, soil type and seed variety.\nFigure B.8 Cultivation plan setup"
+  },
+  {
+    "page": 74,
+    "words": 24,
+    "start": "62\nB.9 Cultivation plan overview\nThe saved carrot plan showing expected harvest, progress, the next activity and plot details.\nFigure B.9 Cultivation ",
+    "end": "The saved carrot plan showing expected harvest, progress, the next activity and plot details.\nFigure B.9 Cultivation plan overview"
+  },
+  {
+    "page": 75,
+    "words": 18,
+    "start": "63\nB.10 Activities for today\nThe Today tab showing the scheduled ground-preparation activity.\nFigure B.10 Activities for today",
+    "end": "63\nB.10 Activities for today\nThe Today tab showing the scheduled ground-preparation activity.\nFigure B.10 Activities for today"
+  },
+  {
+    "page": 76,
+    "words": 24,
+    "start": "64\nB.11 Cultivation activity timeline\nThe timeline from ground preparation and seed checks to fertilizer, planting and irrigation checks.\nFigure B.11 ",
+    "end": "e from ground preparation and seed checks to fertilizer, planting and irrigation checks.\nFigure B.11 Cultivation activity timeline"
+  },
+  {
+    "page": 77,
+    "words": 22,
+    "start": "65\nB.12 Yield prediction form\nThe prediction screen with farm context and crop, season and region inputs.\nFigure B.12 Yield prediction form",
+    "end": "ield prediction form\nThe prediction screen with farm context and crop, season and region inputs.\nFigure B.12 Yield prediction form"
+  },
+  {
+    "page": 78,
+    "words": 19,
+    "start": "66\nB.13 Weather details\nThe location-based weather display with temperature, humidity, wind speed and coordinates.\nFigure B.13 Weather details",
+    "end": "her details\nThe location-based weather display with temperature, humidity, wind speed and coordinates.\nFigure B.13 Weather details"
+  },
+  {
+    "page": 79,
+    "words": 16,
+    "start": "67\nB.14 Farmer profile\nThe farmer account, contact details and farm-profile information.\nFigure B.14 Farmer profile",
+    "end": "67\nB.14 Farmer profile\nThe farmer account, contact details and farm-profile information.\nFigure B.14 Farmer profile"
+  },
+  {
+    "page": 80,
+    "words": 20,
+    "start": "68\nB.15 Notification centre\nNotification totals, categories and recent updates as displayed in the captured interface.\nFigure B.15 Notification centre",
+    "end": " centre\nNotification totals, categories and recent updates as displayed in the captured interface.\nFigure B.15 Notification centre"
+  },
+  {
+    "page": 81,
+    "words": 22,
+    "start": "69\nB.16 Account and appearance settings\nAccount settings and the Light, Dark and System appearance choices.\nFigure B.16 Account and appearance setting",
+    "end": "ppearance settings\nAccount settings and the Light, Dark and System appearance choices.\nFigure B.16 Account and appearance settings"
+  },
+  {
+    "page": 82,
+    "words": 19,
+    "start": "70\nB.17 Language and notification preferences\nLanguage choices, notification switches and application settings.\nFigure B.17 Language and notification ",
+    "end": "on preferences\nLanguage choices, notification switches and application settings.\nFigure B.17 Language and notification preferences"
+  },
+  {
+    "page": 83,
+    "words": 21,
+    "start": "71\nB.18 Farmer toolkit\nThe toolkit navigation for farm records, calendar, alerts, finance, inventory and other tools.\nFigure B.18 Farmer toolkit",
+    "end": " toolkit\nThe toolkit navigation for farm records, calendar, alerts, finance, inventory and other tools.\nFigure B.18 Farmer toolkit"
+  },
+  {
+    "page": 84,
+    "words": 25,
+    "start": "72\nB.19 Farmer Trade Hub empty state\nThe My harvests tab when no active harvest listings are available.\nFigure B.19 Farmer Trade Hub empty state",
+    "end": " Trade Hub empty state\nThe My harvests tab when no active harvest listings are available.\nFigure B.19 Farmer Trade Hub empty state"
+  },
+  {
+    "page": 85,
+    "words": 18,
+    "start": "73\nB.20 Agreed trade records\nThe Agreed tab showing recorded tomato trade entries.\nFigure B.20 Agreed trade records",
+    "end": "73\nB.20 Agreed trade records\nThe Agreed tab showing recorded tomato trade entries.\nFigure B.20 Agreed trade records"
+  },
+  {
+    "page": 86,
+    "words": 15,
+    "start": "74\nB.21 Buyer dashboard\nThe buyer account summary and weather display.\nFigure B.21 Buyer dashboard",
+    "end": "74\nB.21 Buyer dashboard\nThe buyer account summary and weather display.\nFigure B.21 Buyer dashboard"
+  },
+  {
+    "page": 87,
+    "words": 21,
+    "start": "75\nB.22 Buyer quick actions\nBuyer navigation for farmer discovery, requirements, purchase history and saved farmers.\nFigure B.22 Buyer quick actions",
+    "end": "k actions\nBuyer navigation for farmer discovery, requirements, purchase history and saved farmers.\nFigure B.22 Buyer quick actions"
+  },
+  {
+    "page": 88,
+    "words": 17,
+    "start": "76\nB.23 People directory\nThe searchable directory displaying buyer and farmer profile cards.\nFigure B.23 People directory",
+    "end": "76\nB.23 People directory\nThe searchable directory displaying buyer and farmer profile cards.\nFigure B.23 People directory"
+  },
+  {
+    "page": 89,
+    "words": 22,
+    "start": "77\nB.24 Buyer marketplace empty state\nThe Trade Hub marketplace when no harvest listings are available.\nFigure B.24 Buyer marketplace empty state",
+    "end": "arketplace empty state\nThe Trade Hub marketplace when no harvest listings are available.\nFigure B.24 Buyer marketplace empty state"
+  },
+  {
+    "page": 90,
+    "words": 22,
+    "start": "78\nB.25 Administration overview\nThe admin overview with user counts, active crop plans, market entries and service-status information.\nFigure B.25 Adm",
+    "end": "n overview with user counts, active crop plans, market entries and service-status information.\nFigure B.25 Administration overview"
+  },
+  {
+    "page": 91,
+    "words": 20,
+    "start": "79\nB.26 Administration farmer records\nThe farmer search and record table in the administration console.\nFigure B.26 Administration farmer records",
+    "end": "tration farmer records\nThe farmer search and record table in the administration console.\nFigure B.26 Administration farmer records"
+  },
+  {
+    "page": 92,
+    "words": 20,
+    "start": "80\nB.27 Administration buyer records\nThe buyer search and record table in the administration console.\nFigure B.27 Administration buyer records",
+    "end": "nistration buyer records\nThe buyer search and record table in the administration console.\nFigure B.27 Administration buyer records"
+  },
+  {
+    "page": 93,
+    "words": 22,
+    "start": "81\nB.28 Administration crop plans\nThe administration table showing saved crop plans, crops, seasons, areas and statuses.\nFigure B.28 Administration cr",
+    "end": "plans\nThe administration table showing saved crop plans, crops, seasons, areas and statuses.\nFigure B.28 Administration crop plans"
+  },
+  {
+    "page": 94,
+    "words": 20,
+    "start": "82\nB.29 Administration prediction records\nThe administration table showing prediction records and displayed yield values.\nFigure B.29 Administration p",
+    "end": "ords\nThe administration table showing prediction records and displayed yield values.\nFigure B.29 Administration prediction records"
+  },
+  {
+    "page": 95,
+    "words": 21,
+    "start": "83\nB.30 Administration market prices\nMarket selection, bulletin filters, price summaries, bulletin archives and market comparisons.\nFigure B.30 Admini",
+    "end": "t selection, bulletin filters, price summaries, bulletin archives and market comparisons.\nFigure B.30 Administration market prices"
+  },
+  {
+    "page": 96,
+    "words": 51,
+    "start": "84\nAPPENDIX C SELECTED SOURCE CODE\nThese excerpts show the implementation discussed in the thesis; they are not the complete source\ndistribution. Each",
+    "end": " October 2026. Secrets and\nlocal credentials are excluded. The accompanying author notes retain source hashes for reproducibility."
+  },
+  {
+    "page": 97,
+    "words": 160,
+    "start": "85\nListing C.1 Production model training\nSource: apps/Backend/python_backend/scripts/train_models.py, lines 41-82. Blank lines are omitted and\nlong li",
+    "end": "ategorical and numerical transformation during training. The random\nholdout tests synthetic interpolation, not future performance."
+  },
+  {
+    "page": 98,
+    "words": 178,
+    "start": "86\nListing C.2 Price model training\nSource: apps/Backend/python_backend/scripts/train_models.py, lines 85-127. Blank lines are omitted and\nlong lines ",
+    "end": "aluation. A revised experiment should fit\ncrop medians within training folds and use out-of-fold first-stage production estimates."
+  },
+  {
+    "page": 99,
+    "words": 236,
+    "start": "87\nListing C.3 Competition scoring\nSource: apps/Backend/python_backend/src/agent/scoring.py, lines 25-56. Blank lines are omitted and long\nlines wrap ",
+    "end": " demand-gap ratio. Its cut-offs are design parameters that\nneed calibration. This function does not use the planned-area argument."
+  },
+  {
+    "page": 100,
+    "words": 243,
+    "start": "88\nListing C.4 Planned supply aggregation\nSource: apps/Backend/python_backend/src/services/crop_plan_service.py, lines 35-91. Blank lines are\nomitted ",
+    "end": "farmer count. Missing data and an\nunavailable store have different statuses. The total does not represent all regional production."
+  },
+  {
+    "page": 101,
+    "words": 104,
+    "start": "89\nListing C.5 Preserve completed history when planting changes\nSource: apps/frontend/lib/cultivation.ts, lines 110-115. Blank lines are omitted and l",
+    "end": "ending activities move. Completed records retain the user-entered history instead of being rewritten\nto match a new planting date."
+  },
+  {
+    "page": 102,
+    "words": 112,
+    "start": "90\nListing C.6 Sri Lankan reminder phase selection\nSource:\napps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/CultivationSchedule",
+    "end": " pending activity is upcoming, due or\noverdue. Creating or receiving a notification is tested separately from this pure date rule."
+  },
+  {
+    "page": 103,
+    "words": 150,
+    "start": "91\nListing C.7 HARTI chronological validation and promotion gate\nSource: apps/Backend/python_backend/src/services/harti_price_forecast.py, lines 81-98",
+    "end": "t may come\nfrom a different validation period. Testing both on the same untouched future block would make the\ncomparison stronger."
+  },
+  {
+    "page": 104,
+    "words": 364,
+    "start": "92\nAPPENDIX D REPRODUCIBILITY AND EVIDENCE\nThe commands below reproduce the checks described in Chapter 6. Install the project dependencies, then\nrun ",
+    "end": "ltiple\ncultivation and trading cycles to assess whether the platform contributes to better coordination between\nsupply and demand."
+  },
+  {
+    "page": 105,
+    "words": 307,
+    "start": "93\nAPPENDIX E FUNCTIONAL TEST-CASE SPECIFICATION\nE.1 Scope and evidence\nThis appendix specifies functional checks for AgriLanka and records the eviden",
+    "end": "hese functional checks. No full Python-suite, fresh Maven-suite,\npenetration or physical-device notification pass is claimed here."
+  },
+  {
+    "page": 106,
+    "words": 226,
+    "start": "94\nE.2 Scoring and numerical checks\nThese pure-function cases support FR03 and the numerical calculations used by FR02. They validate\nimplementation r",
+    "end": "t positives and zero risk\nreturn 95.\nSCORE:\ntest_crop_score_normalized_to_100\npassed. The score is not a success\nprobability.\nPass"
+  },
+  {
+    "page": 107,
+    "words": 379,
+    "start": "95\nE.3 Cultivation and language checks\nCAL tests the cultivation library. UI exercises the actual cultivation screen logic using controlled React\nNati",
+    "end": "slate while\ncanonical options remain\nunchanged.\nUI and LANG passed; 68 component\nscenarios and 31 option checks are\nrecorded.\nPass"
+  },
+  {
+    "page": 108,
+    "words": 226,
+    "start": "96\nE.4 Historical reminder and cancellation checks\nThe following cases are supported by stored unit-test reports dated 26 October 2026. They were insp",
+    "end": "records.\nJAVA-CANCEL:\nrejectsOtherFarmerAndMissingPlan and\ncompletedPlansCannotBeCancelled are\nrecorded as passed.\nHistorical\npass"
+  },
+  {
+    "page": 109,
+    "words": 239,
+    "start": "97\nE.5 Integration scenarios without completed results\nThese specifications identify remaining evidence needs. They are not failed tests and must not ",
+    "end": "es.\nPayment settlement remains\noutside scope.\nNo completed two-account trade\nintegration result recorded in this\nappendix.\nNot run"
+  },
+  {
+    "page": 110,
+    "words": 255,
+    "start": "98\nAPPENDIX F ADDITIONAL MACHINE LEARNING EVALUATION FIGURES\nF.1 Diagnostic scope and reproduction\nThis appendix provides the additional diagnostic pl",
+    "end": "05a904cd717e5b4a6897e40fdc66893c23dbbe4c771d\nPrice model SHA-256: 40f6f886e71e6c4354c25e46ef919de88340a4c77b5a88f972811c46f7523d54"
+  },
+  {
+    "page": 111,
+    "words": 46,
+    "start": "99\nF.2 Synthetic dataset distributions\nThe four panels show land area, rainfall, total production and price distributions across all 20,000 synthetic ",
+    "end": "ng right tails, so aggregate kilogram\nerrors should also be examined by crop and scale.\nFigure F.1 Synthetic dataset distributions"
+  },
+  {
+    "page": 112,
+    "words": 37,
+    "start": "100\nF.3 Crop and district coverage\nCounts describe the composition of the synthetic dataset, not real participation or regional supply. Their uneven c",
+    "end": "y. Their uneven coverage helps explain why aggregate metrics need crop-level\ninterpretation.\nFigure F.2 Crop and district coverage"
+  },
+  {
+    "page": 113,
+    "words": 46,
+    "start": "101\nF.4 Pearson correlation heatmap\nThe heatmap includes numeric inputs and derived outcomes, including yield, production and total revenue. Strong co",
+    "end": "tcomes shown here are not additional production-model inputs; correlation is not causation.\nFigure F.3 Pearson correlation heatmap"
+  },
+  {
+    "page": 114,
+    "words": 53,
+    "start": "102\nF.5 Grouped XGBoost feature importance\nBuilt-in normalized model importances are summed across one-hot columns for each original input. Crop accou",
+    "end": "ausal effects, agronomic prescriptions or independent evidence of field performance.\nFigure F.4 Grouped XGBoost feature importance"
+  },
+  {
+    "page": 115,
+    "words": 44,
+    "start": "103\nF.6 Actual versus predicted values\nEach panel uses 4,000 held-out synthetic records and a diagonal agreement line. The price panel uses known data",
+    "end": "tion predictions. The plotted results\nreproduce the separate-stage metrics in Table F.1.\nFigure F.5 Actual versus predicted values"
+  },
+  {
+    "page": 116,
+    "words": 47,
+    "start": "104\nF.7 Residual diagnostics\nResiduals are actual minus predicted. Positive values indicate underprediction. The panels show residuals against predict",
+    "end": "ger scales; apparent patterns should be checked using observed farm records before generalization.\nFigure F.6 Residual diagnostics"
+  },
+  {
+    "page": 117,
+    "words": 56,
+    "start": "105\nF.8 Mean absolute error by crop\nPer-crop MAE uses the same seeded test rows, with sample counts beside the bars. Production errors are total kilog",
+    "end": "do not rank agronomic suitability or establish statistically significant model differences.\nFigure F.7 Mean absolute error by crop"
+  }
+]

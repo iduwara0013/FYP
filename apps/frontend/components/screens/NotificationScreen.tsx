@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * NotificationScreen — Premium Notification Center
  *
@@ -850,7 +851,7 @@ export function NotificationScreen({
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   container: {
     flex: 1,
     backgroundColor: notificationColors.background,

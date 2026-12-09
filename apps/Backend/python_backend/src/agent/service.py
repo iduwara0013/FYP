@@ -14,7 +14,7 @@ from typing import Any
 
 from langchain_core.messages import HumanMessage, SystemMessage
 
-from src.agent import recommendation_engine
+from src.agent import recommendation_engine, scoring
 from src.agent.llm_factory import get_llm_or_none
 from src.agent.prompts import SYSTEM_PROMPT, explanation_prompt, general_chat_prompt
 from src.agent.schemas import (
@@ -28,6 +28,7 @@ from src.agent.schemas import (
 from src.agent.simulation import CropSnapshot, run_what_if
 from src.core.logging import get_logger
 from src.services import crop_plan_service
+from src.services.crop_plan_service import normalize_crop_key
 
 log = get_logger(__name__)
 
@@ -288,32 +289,53 @@ def respond_chat(
     # tailored text reply instead of always showing crop suggestions.
     expose_recommendations = response_type in ("crop_recommendation", "what_if")
 
-    if response_type == "what_if" and top:
-        f = top[0].factors
-        snap = CropSnapshot(
-            crop_id=top[0].cropId,
-            crop_name=top[0].cropName,
-            expected_demand=top[0].expectedDemand or 0.0,
-            expected_supply=top[0].expectedSupply or 0.0,
-            farmer_count=0,
-            predicted_yield=top[0].predictedYield or 1.0,
-            market_price=top[0].marketPrice or 0.0,
-            weather_suitability=f.weatherScore if f else 50.0,
-            risk_score=f.riskScore if f else 0.0,
+    if response_type == "what_if" and scored:
+        # Try to match a crop mentioned in the user's message; fall back to top[0].
+        chosen_raw = next(
+            (
+                r
+                for r in scored
+                if normalize_crop_key(r["cropName"]) in normalize_crop_key(message)
+                or normalize_crop_key(r["cropId"]) in normalize_crop_key(message)
+            ),
+            scored[0],
         )
-        sim = run_what_if(snap, cultivated_area)
-        top[0].reason = sim.message
+        f = chosen_raw.get("factors") or {}
+        snap = CropSnapshot(
+            crop_id=chosen_raw["cropId"],
+            crop_name=chosen_raw["cropName"],
+            expected_demand=chosen_raw.get("expectedDemand") or 0.0,
+            expected_supply=chosen_raw.get("expectedSupply") or 0.0,
+            farmer_count=int(chosen_raw.get("farmerCount", 0)),
+            predicted_yield=chosen_raw.get("predictedYield") or 1.0,
+            market_price=chosen_raw.get("marketPrice") or 0.0,
+            weather_suitability=float(f.get("weatherScore", 50.0)),
+            risk_score=float(f.get("riskScore", 0.0)),
+        )
+        sim = run_what_if(snap, cultivated_area, language=language)
+        if top:
+            top[0].reason = sim.message
         reply = sim.message
 
     elif response_type == "crop_recommendation":
         if top:
-            reply = (
-                f"Based on your farm, the best option is {top[0].cropName} "
-                f"with a score of {top[0].score:.0f}/100. Tap a crop below to "
-                "open its growing plan."
-            )
+            if language == "si":
+                reply = (
+                    f"ඔබගේ ගොවිපොළ අනුව වඩාත් සුදුසු බෝගය {top[0].cropName} වේ "
+                    f"(ලකුණු {top[0].score:.0f}/100). වගා සැලැස්ම විවෘත කිරීමට පහත බෝගයක් තෝරන්න."
+                )
+            else:
+                reply = (
+                    f"Based on your farm, the best option is {top[0].cropName} "
+                    f"with a score of {top[0].score:.0f}/100. Tap a crop below to "
+                    "open its growing plan."
+                )
         else:
-            reply = "I couldn't compute recommendations with the current information."
+            reply = (
+                "වර්තමාන තොරතුරු අනුව නිර්දේශ ගණනය කිරීමට නොහැකි විය."
+                if language == "si"
+                else "I couldn't compute recommendations with the current information."
+            )
 
     elif response_type == "market_price":
         lines = [
@@ -321,11 +343,15 @@ def respond_chat(
             for r in top
             if r.marketPrice is not None
         ]
-        reply = (
-            "Here are the latest market prices:\n" + "\n".join(lines)
-            if lines
-            else "Market price data is currently unavailable."
-        )
+        if lines:
+            header = "නවතම වෙළඳපොළ මිල ගණන්:\n" if language == "si" else "Here are the latest market prices:\n"
+            reply = header + "\n".join(lines)
+        else:
+            reply = (
+                "වෙළඳපොළ මිල දත්ත දැනට ලබාගත නොහැක."
+                if language == "si"
+                else "Market price data is currently unavailable."
+            )
 
     elif response_type == "weather":
         suitability = [
@@ -333,12 +359,15 @@ def respond_chat(
             for r in top
             if r.factors
         ]
-        reply = (
-            "Weather suitability for the current season:\n"
-            + "\n".join(suitability)
-            if suitability
-            else "Live weather data was unavailable; recommendations use catalog suitability."
-        )
+        if suitability:
+            header = "වර්තමාන කන්නය සඳහා කාලගුණ සුදුසුකම:\n" if language == "si" else "Weather suitability for the current season:\n"
+            reply = header + "\n".join(suitability)
+        else:
+            reply = (
+                "සජීවී කාලගුණ දත්ත දැනට ලබාගත නොහැක; සම්මත කන්න සුදුසුකම් භාවිත කරයි."
+                if language == "si"
+                else "Live weather data was unavailable; recommendations use catalog suitability."
+            )
 
     else:
         reply = generate_general_answer(message, language)
@@ -375,11 +404,13 @@ def respond_what_if(
         year=year,
         preferred_crops=None,
     )
+    target_key = normalize_crop_key(crop_id)
     match = next(
         (
             r
             for r in built["scored"]
-            if r["cropId"] == crop_id or r["cropName"] == crop_id
+            if normalize_crop_key(r["cropId"]) == target_key
+            or normalize_crop_key(r["cropName"]) == target_key
         ),
         None,
     )
@@ -392,13 +423,13 @@ def respond_what_if(
         crop_name=match["cropName"],
         expected_demand=match["expectedDemand"] or 0.0,
         expected_supply=match["expectedSupply"] or 0.0,
-        farmer_count=0,
+        farmer_count=int(match.get("farmerCount", 0)),
         predicted_yield=match["predictedYield"] or 1.0,
         market_price=match["marketPrice"] or 0.0,
         weather_suitability=match["factors"]["weatherScore"],
         risk_score=match["factors"]["riskScore"],
     )
-    sim = run_what_if(snap, cultivated_area)
+    sim = run_what_if(snap, cultivated_area, language=language)
     return WhatIfResult(
         cropId=sim.crop_id,
         cropName=sim.crop_name,
@@ -441,20 +472,24 @@ def confirm_crop_plan(
         year=year,
         preferred_crops=None,
     )["scored"]
+    target_key = normalize_crop_key(crop_id)
     match = next(
         (
             r
             for r in predicted
-            if r["cropId"] == crop_id or r["cropName"] == crop_id
+            if normalize_crop_key(r["cropId"]) == target_key
+            or normalize_crop_key(r["cropName"]) == target_key
         ),
         None,
     )
+    canonical_crop_id = match["cropId"] if match else crop_id
+    canonical_crop_name = match["cropName"] if match else crop_name
     predicted_production = match["predictedYield"] * cultivated_area if match else 0.0
 
     plan = crop_plan_service.save_crop_plan(
         farmer_id=farmer_id,
-        crop_id=crop_id,
-        crop_name=crop_name,
+        crop_id=canonical_crop_id,
+        crop_name=canonical_crop_name,
         season=season,
         year=year,
         cultivated_area=cultivated_area,
@@ -464,14 +499,20 @@ def confirm_crop_plan(
         has_irrigation=has_irrigation,
     )
     supply_after = crop_plan_service.get_planned_supply(
-        crop_id, season, year, location
+        canonical_crop_name, season, year
+    )
+    supply_tonnes = float(supply_after.get("expectedProductionTonnes", 0.0))
+    farmers_after = int(supply_after.get("farmerCount", 0))
+    expected_demand = float(match["expectedDemand"]) if match and match.get("expectedDemand") else 0.0
+    comp_after = scoring.calculate_competition(
+        farmers_after, 0.0, supply_tonnes, expected_demand
     )
     return CropPlanConfirmResponse(
         success=True,
         cropPlanId=plan["id"],
         firestoreSaved=True,
         neo4jSynced=plan.get("syncStatus") == "synced",
-        supplyAfter=float(supply_after.get("expectedProductionTonnes", 0.0)),
-        competitionAfter=None,
+        supplyAfter=supply_tonnes,
+        competitionAfter=comp_after.level,
         message="Crop plan saved and supply updated.",
     )

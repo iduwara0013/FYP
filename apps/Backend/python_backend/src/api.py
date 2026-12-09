@@ -47,7 +47,7 @@ app.add_middleware(
 )
 
 
-class RecommendationRequest(BaseModel):
+class LegacyRecommendationRequest(BaseModel):
     farmer_id: str | None = None
     region: str = "Kandy"
     district: str = "Kandy"
@@ -64,7 +64,7 @@ def health():
 
 
 @app.post("/recommend")
-def recommend(payload: RecommendationRequest) -> dict[str, Any]:
+def recommend(payload: LegacyRecommendationRequest) -> dict[str, Any]:
     """Run the LangGraph agent and return top crop recommendations."""
     farmer_input = payload.model_dump()
     return run_recommendation_agent(farmer_input)
@@ -122,7 +122,7 @@ def ai_what_if(payload: WhatIfRequest, _: None = Depends(require_auth)):
             crop_name=payload.cropId,
             cultivated_area=payload.cultivatedArea,
             season=payload.season,
-            year=2026,
+            year=payload.year,
             region=payload.location,
             district=payload.district,
             has_irrigation=payload.hasIrrigation,

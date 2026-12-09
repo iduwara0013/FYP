@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 from langchain_core.tools import tool
 
 from src.core.config import settings
+from src.services import firebase_service
 from src.services.neo4j_service import (
     Neo4jUnavailableError,
     neo4j_service,
@@ -18,6 +19,14 @@ from src.services.prediction_service import predict_farm
 from src.services.yield_prediction import predict_yield
 
 SPRING_BACKEND_URL = settings.spring_backend_url
+UP_COUNTRY_DISTRICTS = {"nuwara eliya", "badulla", "kandy", "matale"}
+
+
+def _resolve_agro_region(region: str, district: str) -> str:
+    if str(region).strip().lower() in ("up country", "low country"):
+        return "Up country" if str(region).strip().lower() == "up country" else "Low country"
+    candidate = str(district or region).strip().lower()
+    return "Up country" if candidate in UP_COUNTRY_DISTRICTS else "Low country"
 
 CROP_CATALOG: dict[str, dict[str, Any]] = {
     "Ash plantain": {"baseYieldTPerHa": 12.0, "typicalPriceRsPerKg": 110, "estimatedDemandTonnes": 60, "seasons": ["Yala", "Maha"], "weatherSuitability": {"Yala": 80, "Maha": 85}},
@@ -126,26 +135,51 @@ def predict_crop_yield(
     temperature_c: float = 28.0,
     humidity_percent: float = 75.0,
 ) -> dict[str, Any]:
-    """Predict yield (ton/ha) for a crop given farming context."""
-    payload = {
-        "crop_type": crop,
-        "region": region,
-        "soil_type": soil_type,
-        "rainfall_mm": rainfall_mm,
-        "temperature_c": temperature_c,
-        "humidity_percent": humidity_percent,
-        "land_area_ha": land_area_ha,
-        "season": season,
-    }
+    """Predict yield (ton/ha) for a crop given farming context including district and irrigation."""
+    agro_region = _resolve_agro_region(region, district)
+    normalized_irrigation = "Rainfed" if str(irrigation).strip().lower() == "rainfed" else "Irrigated"
+    safe_area = max(float(land_area_ha or 1.0), 0.01)
+
+    predicted_yield: float | None = None
     try:
-        predicted_yield = predict_yield(payload)
+        farm_result = predict_farm(
+            land_area_ha=safe_area,
+            crop=crop,
+            season=season,
+            region=agro_region,
+            district=district or region,
+            irrigation=normalized_irrigation,
+            rainfall_mm=rainfall_mm,
+        )
+        production_kg = float(farm_result.get("production_kg", 0.0))
+        if production_kg > 0:
+            predicted_yield = (production_kg / 1000.0) / safe_area
     except Exception:
-        predicted_yield = CROP_CATALOG.get(crop, {}).get("baseYieldTPerHa", 10.0)
+        predicted_yield = None
+
+    if predicted_yield is None:
+        payload = {
+            "crop_type": crop,
+            "region": district or region,
+            "soil_type": soil_type,
+            "rainfall_mm": rainfall_mm,
+            "temperature_c": temperature_c,
+            "humidity_percent": humidity_percent,
+            "land_area_ha": safe_area,
+            "season": season,
+        }
+        try:
+            predicted_yield = float(predict_yield(payload))
+        except Exception:
+            predicted_yield = float(CROP_CATALOG.get(crop, {}).get("baseYieldTPerHa", 10.0))
+        if normalized_irrigation == "Rainfed":
+            rain_factor = 0.85 if rainfall_mm < 100.0 else 0.92
+            predicted_yield *= rain_factor
 
     return {
         "crop": crop,
         "predictedYieldTPerHa": round(float(predicted_yield), 2),
-        "expectedProductionT": round(float(predicted_yield) * land_area_ha, 2),
+        "expectedProductionT": round(float(predicted_yield) * safe_area, 2),
     }
 
 
@@ -155,16 +189,21 @@ def predict_crop_price(
     region: str,
     season: str,
     year: int = 2026,
+    district: str | None = None,
+    irrigation: str = "Irrigated",
 ) -> dict[str, Any]:
     """Predict market price (Rs/kg) for a crop using the trained XGBoost model."""
+    resolved_district = district or ("Kandy" if region == "Up country" else region or "Gampaha")
+    agro_region = _resolve_agro_region(region, resolved_district)
+    normalized_irrigation = "Rainfed" if str(irrigation).strip().lower() == "rainfed" else "Irrigated"
     try:
         result = predict_farm(
             land_area_ha=1.0,
             crop=crop,
             season=season,
-            region=region,
-            district="Kandy" if region == "Up country" else "Gampaha",
-            irrigation="Irrigated",
+            region=agro_region,
+            district=resolved_district,
+            irrigation=normalized_irrigation,
             year=year,
         )
         price = float(result["price_rs_per_kg"])
@@ -184,13 +223,31 @@ def estimate_demand(crop: str, season: str) -> dict[str, Any]:
 
 @tool
 def get_crop_plans(season: str) -> list[dict[str, Any]]:
-    """Fetch all farmer crop plans for a season from Spring backend."""
+    """Fetch all active farmer crop plans for a season from Firestore (with Spring fallback)."""
     try:
-        request = Request(f"{SPRING_BACKEND_URL}/api/firestore/crop-plans", headers={"Content-Type": "application/json"}, method="GET")
+        records = firebase_service.get_collection_documents("cropPlans")
+        return [
+            p
+            for p in records
+            if p.get("season") == season and p.get("status", "active") == "active"
+        ]
+    except Exception:
+        pass
+
+    try:
+        request = Request(
+            f"{SPRING_BACKEND_URL}/api/collections/cropPlans",
+            headers={"Content-Type": "application/json"},
+            method="GET",
+        )
         with urlopen(request, timeout=30) as response:
             data = json.loads(response.read().decode("utf-8"))
         records = data if isinstance(data, list) else (data.get("data", []) if isinstance(data, dict) else [])
-        return [p for p in records if p.get("season") == season]
+        return [
+            p
+            for p in records
+            if p.get("season") == season and p.get("status", "active") == "active"
+        ]
     except Exception:
         return []
 

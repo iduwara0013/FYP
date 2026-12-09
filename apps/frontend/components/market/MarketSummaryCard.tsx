@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 import { colors, radius, shadow, spacing } from "./theme";
 
@@ -107,7 +108,7 @@ export function MarketSummaryCard({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.xl,

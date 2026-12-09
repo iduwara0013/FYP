@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "title_exact": true,
+    "citations_unchanged": true,
+    "references_unchanged": true,
+    "code_unchanged": true,
+    "images_preserved": true,
+    "all_A4": true,
+    "two_screenshots_each_page": true
+  },
+  "pages": 101,
+  "screenshot_pages": [
+    68,
+    82
+  ],
+  "TOC_pages": [
+    7
+  ],
+  "table_pages": [
+    55
+  ],
+  "listing_C7_pages": [
+    87
+  ]
+}

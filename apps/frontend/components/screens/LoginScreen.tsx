@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import React, { useEffect, useRef, useState } from "react";
@@ -137,7 +138,7 @@ export function LoginScreen({
         colors={
           theme.isDark
             ? [colors.background, colors.backgroundAlt, colors.background]
-            : ["#F8FAFC", "#F0FDF4", "#F8FAFC"]
+            : [colors.background, colors.surfaceSecondary, colors.background]
         }
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
@@ -148,7 +149,7 @@ export function LoginScreen({
         style={[
           styles.backgroundGlowOne,
           {
-            backgroundColor: theme.isDark ? "rgba(34,197,94,0.08)" : "#DCFCE7",
+            backgroundColor: colors.primarySoft,
           },
         ]}
         pointerEvents="none"
@@ -157,7 +158,7 @@ export function LoginScreen({
         style={[
           styles.backgroundGlowTwo,
           {
-            backgroundColor: theme.isDark ? "rgba(251,191,36,0.06)" : "#FEF3C7",
+            backgroundColor: colors.accentSoft,
           },
         ]}
         pointerEvents="none"
@@ -166,7 +167,7 @@ export function LoginScreen({
         style={[
           styles.backgroundGlowThree,
           {
-            backgroundColor: theme.isDark ? "rgba(56,189,248,0.05)" : "#CFFAFE",
+            backgroundColor: colors.surfaceSecondary,
           },
         ]}
         pointerEvents="none"
@@ -203,7 +204,7 @@ export function LoginScreen({
                 },
               ]}
             >
-              🇬🇧 English
+              English
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -230,7 +231,7 @@ export function LoginScreen({
                 },
               ]}
             >
-              🇱🇰 සිංහල
+              සිංහල
             </Text>
           </TouchableOpacity>
         </View>
@@ -252,7 +253,6 @@ export function LoginScreen({
                 backgroundColor: theme.isDark
                   ? colors.surface
                   : "rgba(255,255,255,0.95)",
-                shadowColor: colors.primary,
               },
             ]}
           >
@@ -273,7 +273,6 @@ export function LoginScreen({
             {
               backgroundColor: colors.surface,
               borderColor: colors.border,
-              shadowColor: colors.shadow,
               opacity: cardOpacity,
               transform: [{ translateY: cardOffset }],
             },
@@ -463,9 +462,10 @@ export function LoginScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   container: {
     flex: 1,
+    overflow:'hidden',
   },
   languageToggleRow: {
     flexDirection: "row",
@@ -557,6 +557,9 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   formCard: {
+    width:'100%',
+    maxWidth:520,
+    alignSelf:'center',
     borderRadius: 28,
     padding: 24,
     shadowOpacity: 0.08,

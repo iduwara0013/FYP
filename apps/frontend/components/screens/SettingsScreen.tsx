@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -6,7 +7,6 @@ import {
   Easing,
   SafeAreaView,
   ScrollView,
-  StyleSheet,
   Switch,
   Text,
   TouchableOpacity,
@@ -430,7 +430,7 @@ export function SettingsScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   container: {
     flex: 1,
   },

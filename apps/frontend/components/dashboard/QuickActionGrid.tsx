@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
 
 import { dashboardRadius, dashboardSpacing } from "./theme";
@@ -21,6 +22,7 @@ type QuickActionGridProps = {
 
 export function QuickActionGrid({ actions, onPress }: QuickActionGridProps) {
   const { colors, shadows } = useTheme().theme;
+  const {width}=useWindowDimensions();
   return (
     <View style={styles.grid}>
       {actions.map((action, index) => {
@@ -37,7 +39,7 @@ export function QuickActionGrid({ actions, onPress }: QuickActionGridProps) {
         return (
         <TouchableOpacity
           key={action.id}
-          style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, shadows.soft]}
+          style={[styles.card, { width:width>=900?'31.8%':'48%', backgroundColor: colors.surface, borderColor: colors.border }, shadows.soft]}
           activeOpacity={0.85}
           onPress={() => onPress(action.id)}
           accessibilityLabel={action.title}
@@ -53,6 +55,7 @@ export function QuickActionGrid({ actions, onPress }: QuickActionGridProps) {
           </View>
           <Text style={[styles.title, { color: colors.text }]}>{action.title}</Text>
           <Text style={[styles.description, { color: colors.textSecondary }]}>{action.description}</Text>
+          <View style={styles.arrow}><MaterialCommunityIcons name="arrow-top-right" size={18} color={colors.primary}/></View>
         </TouchableOpacity>
         );
       })}
@@ -60,7 +63,7 @@ export function QuickActionGrid({ actions, onPress }: QuickActionGridProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -73,6 +76,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: dashboardRadius.lg,
     padding: dashboardSpacing.lg,
+    minHeight:158,
   },
   iconWrap: {
     width: 48,
@@ -92,4 +96,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     lineHeight: 19,
   },
+  arrow:{position:'absolute',right:18,top:20},
 });

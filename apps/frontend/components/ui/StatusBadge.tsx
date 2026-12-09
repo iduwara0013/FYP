@@ -1,9 +1,10 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * StatusBadge — Reusable semantic status pill (success/danger/warning/info/
  * neutral). Theme-aware via useTheme().
  */
 import React from "react";
-import { StyleSheet, Text, View, ViewStyle } from "react-native";
+import { Text, View, ViewStyle } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
 import { AppColors } from "../../theme/theme";
 
@@ -66,7 +67,7 @@ export function StatusBadge({ label, tone = "success", icon, style }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   badge: {
     flexDirection: "row",
     alignItems: "center",

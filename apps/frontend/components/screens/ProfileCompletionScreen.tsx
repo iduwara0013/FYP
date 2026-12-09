@@ -1,3 +1,6 @@
+import { useTheme } from "@/context/ThemeContext";
+import type { AppColors } from "@/theme/theme";
+import { premiumStyles } from "@/theme/premium";
 import { useFormI18n } from "@/i18n/useFormI18n";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -6,7 +9,6 @@ import {
   Animated,
   Easing,
   ScrollView,
-  StyleSheet,
   Switch,
   Text,
   TextInput,
@@ -36,10 +38,11 @@ export function ProfileCompletionScreen({
   onComplete,
 }: ProfileCompletionScreenProps) {
   const { tx, errorText } = useFormI18n();
+  const {theme}=useTheme(); const colors=theme.colors; const styles=createStyles(colors);
 
   const isFarmer = role === "farmer";
-  const themeColor = isFarmer ? "#16A34A" : "#F59E0B";
-  const lightThemeColor = isFarmer ? "#DCFCE7" : "#FEF3C7";
+  const themeColor = isFarmer ? colors.primary : colors.accent;
+  const lightThemeColor = isFarmer ? colors.primarySoft : colors.accentSoft;
   const iconName = isFarmer ? "sprout" : "storefront-outline";
 
   const [saving, setSaving] = useState(false);
@@ -253,11 +256,11 @@ export function ProfileCompletionScreen({
               <MaterialCommunityIcons
                 name="account-outline"
                 size={20}
-                color="#64748B"
+                color={colors.textSecondary}
               />
               <TextInput
                 placeholder={tx("Full Name")}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textMuted}
                 value={fullName}
                 onChangeText={setFullName}
                 style={styles.input}
@@ -268,11 +271,11 @@ export function ProfileCompletionScreen({
               <MaterialCommunityIcons
                 name="email-outline"
                 size={20}
-                color="#64748B"
+                color={colors.textSecondary}
               />
               <TextInput
                 placeholder={tx("Email")}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textMuted}
                 value={email}
                 onChangeText={setEmail}
                 style={styles.input}
@@ -284,11 +287,11 @@ export function ProfileCompletionScreen({
               <MaterialCommunityIcons
                 name="phone-outline"
                 size={20}
-                color="#64748B"
+                color={colors.textSecondary}
               />
               <TextInput
                 placeholder={tx("Phone Number")}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textMuted}
                 value={phoneNumber}
                 onChangeText={setPhoneNumber}
                 style={styles.input}
@@ -300,11 +303,11 @@ export function ProfileCompletionScreen({
               <MaterialCommunityIcons
                 name="home-outline"
                 size={20}
-                color="#64748B"
+                color={colors.textSecondary}
               />
               <TextInput
                 placeholder={tx("Address")}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textMuted}
                 value={address}
                 onChangeText={setAddress}
                 style={styles.input}
@@ -315,11 +318,11 @@ export function ProfileCompletionScreen({
               <MaterialCommunityIcons
                 name="map-marker-outline"
                 size={20}
-                color="#64748B"
+                color={colors.textSecondary}
               />
               <TextInput
                 placeholder={tx("Region or District")}
-                placeholderTextColor="#9CA3AF"
+                placeholderTextColor={colors.textMuted}
                 value={region}
                 onChangeText={setRegion}
                 style={styles.input}
@@ -332,11 +335,11 @@ export function ProfileCompletionScreen({
                   <MaterialCommunityIcons
                     name="card-account-details-outline"
                     size={20}
-                    color="#64748B"
+                    color={colors.textSecondary}
                   />
                   <TextInput
                     placeholder={tx("National ID or Farmer ID")}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor={colors.textMuted}
                     value={nationalId}
                     onChangeText={setNationalId}
                     style={styles.input}
@@ -347,11 +350,11 @@ export function ProfileCompletionScreen({
                   <MaterialCommunityIcons
                     name="account-tie-outline"
                     size={20}
-                    color="#64748B"
+                    color={colors.textSecondary}
                   />
                   <TextInput
                     placeholder={tx("Farmer Type")}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor={colors.textMuted}
                     value={farmerType}
                     onChangeText={setFarmerType}
                     style={styles.input}
@@ -363,11 +366,11 @@ export function ProfileCompletionScreen({
                     <MaterialCommunityIcons
                       name="ruler-square"
                       size={20}
-                      color="#64748B"
+                      color={colors.textSecondary}
                     />
                     <TextInput
                       placeholder={tx("Land Size (ha)")}
-                      placeholderTextColor="#9CA3AF"
+                      placeholderTextColor={colors.textMuted}
                       value={landSize}
                       onChangeText={setLandSize}
                       style={styles.input}
@@ -378,11 +381,11 @@ export function ProfileCompletionScreen({
                     <MaterialCommunityIcons
                       name="calendar-account-outline"
                       size={20}
-                      color="#64748B"
+                      color={colors.textSecondary}
                     />
                     <TextInput
                       placeholder={tx("Experience (years)")}
-                      placeholderTextColor="#9CA3AF"
+                      placeholderTextColor={colors.textMuted}
                       value={experienceYears}
                       onChangeText={setExperienceYears}
                       style={styles.input}
@@ -412,11 +415,11 @@ export function ProfileCompletionScreen({
                   <MaterialCommunityIcons
                     name="office-building-outline"
                     size={20}
-                    color="#64748B"
+                    color={colors.textSecondary}
                   />
                   <TextInput
                     placeholder={tx("Organization Name")}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor={colors.textMuted}
                     value={organizationName}
                     onChangeText={setOrganizationName}
                     style={styles.input}
@@ -427,11 +430,11 @@ export function ProfileCompletionScreen({
                   <MaterialCommunityIcons
                     name="briefcase-outline"
                     size={20}
-                    color="#64748B"
+                    color={colors.textSecondary}
                   />
                   <TextInput
                     placeholder={tx("Buyer Type")}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor={colors.textMuted}
                     value={buyerType}
                     onChangeText={setBuyerType}
                     style={styles.input}
@@ -442,11 +445,11 @@ export function ProfileCompletionScreen({
                   <MaterialCommunityIcons
                     name="leaf"
                     size={20}
-                    color="#64748B"
+                    color={colors.textSecondary}
                   />
                   <TextInput
                     placeholder={tx("Preferred Crop")}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor={colors.textMuted}
                     value={preferredCrop}
                     onChangeText={setPreferredCrop}
                     style={styles.input}
@@ -457,11 +460,11 @@ export function ProfileCompletionScreen({
                   <MaterialCommunityIcons
                     name="scale-balance"
                     size={20}
-                    color="#64748B"
+                    color={colors.textSecondary}
                   />
                   <TextInput
                     placeholder={tx("Required Quantity")}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor={colors.textMuted}
                     value={requiredQuantity}
                     onChangeText={setRequiredQuantity}
                     style={styles.input}
@@ -480,7 +483,7 @@ export function ProfileCompletionScreen({
                     <MaterialCommunityIcons
                       name="warehouse"
                       size={22}
-                      color={hasStorage ? themeColor : "#94A3B8"}
+                      color={hasStorage ? themeColor : colors.textMuted}
                     />
                     <Text
                       style={[
@@ -500,7 +503,7 @@ export function ProfileCompletionScreen({
                     <MaterialCommunityIcons
                       name="truck-outline"
                       size={22}
-                      color={hasTransport ? themeColor : "#94A3B8"}
+                      color={hasTransport ? themeColor : colors.textMuted}
                     />
                     <Text
                       style={[
@@ -516,11 +519,11 @@ export function ProfileCompletionScreen({
                   <MaterialCommunityIcons
                     name="note-text-outline"
                     size={20}
-                    color="#64748B"
+                    color={colors.textSecondary}
                   />
                   <TextInput
                     placeholder={tx("Notes")}
-                    placeholderTextColor="#9CA3AF"
+                    placeholderTextColor={colors.textMuted}
                     value={notes}
                     onChangeText={setNotes}
                     style={styles.input}
@@ -541,7 +544,7 @@ export function ProfileCompletionScreen({
             disabled={saving}
           >
             {saving ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={colors.primaryContrast} />
             ) : (
               <Text style={styles.primaryButtonText}>{submitLabel}</Text>
             )}
@@ -552,10 +555,10 @@ export function ProfileCompletionScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (colors:AppColors) => premiumStyles({
   container: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
   },
   header: {
     position: "absolute",
@@ -568,18 +571,19 @@ const styles = StyleSheet.create({
     opacity: 0.96,
   },
   scrollContent: {
+    width:"100%", maxWidth:760, alignSelf:"center",
     flexGrow: 1,
     padding: 20,
     paddingTop: 60,
     paddingBottom: 30,
   },
   heroCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderRadius: 28,
     padding: 20,
     alignItems: "center",
     marginBottom: 18,
-    shadowColor: "#0F172A",
+    shadowColor: colors.text,
     shadowOpacity: 0.08,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 12 },
@@ -599,9 +603,9 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
     marginBottom: 10,
   },
   roleChipText: {
@@ -611,26 +615,26 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     fontWeight: "800",
-    color: "#0F172A",
+    color: colors.text,
     textAlign: "center",
   },
   subtitle: {
     marginTop: 10,
     textAlign: "center",
-    color: "#64748B",
+    color: colors.textSecondary,
     lineHeight: 22,
   },
   prefillText: {
     marginTop: 12,
     textAlign: "center",
-    color: "#0F7A3A",
+    color: colors.primary,
     fontWeight: "700",
   },
   formCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderRadius: 28,
     padding: 18,
-    shadowColor: "#0F172A",
+    shadowColor: colors.text,
     shadowOpacity: 0.08,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 12 },
@@ -644,7 +648,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: "#E2E8F0",
+    borderBottomColor: colors.border,
   },
   sectionIcon: {
     width: 44,
@@ -656,10 +660,10 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: "800",
-    color: "#0F172A",
+    color: colors.text,
   },
   sectionSubtitleSmall: {
-    color: "#64748B",
+    color: colors.textSecondary,
     marginTop: 2,
     fontSize: 12,
   },
@@ -670,16 +674,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderColor: colors.border,
     borderRadius: 18,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background,
     paddingHorizontal: 14,
     minHeight: 56,
   },
   input: {
     flex: 1,
     fontSize: 15,
-    color: "#0F172A",
+    color: colors.text,
     marginLeft: 10,
   },
   row: {
@@ -702,13 +706,13 @@ const styles = StyleSheet.create({
   },
   inlineLabel: {
     fontWeight: "700",
-    color: "#334155",
+    color: colors.textSecondary,
   },
   toggleCard: {
     flex: 1,
     borderWidth: 1,
-    borderColor: "#E2E8F0",
-    backgroundColor: "#F8FAFC",
+    borderColor: colors.border,
+    backgroundColor: colors.background,
     borderRadius: 18,
     padding: 14,
     alignItems: "center",
@@ -716,17 +720,17 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   toggleCardActive: {
-    backgroundColor: "#F0FDF4",
-    borderColor: "#16A34A",
+    backgroundColor: colors.primarySoft,
+    borderColor: colors.primary,
   },
   toggleText: {
-    color: "#64748B",
+    color: colors.textSecondary,
     fontWeight: "700",
     fontSize: 12,
     textAlign: "center",
   },
   toggleTextActive: {
-    color: "#0F172A",
+    color: colors.text,
   },
   primaryButton: {
     marginTop: 18,
@@ -740,12 +744,12 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   primaryButtonText: {
-    color: "#FFFFFF",
+    color: colors.primaryContrast,
     fontSize: 16,
     fontWeight: "800",
   },
   errorText: {
-    color: "#B91C1C",
+    color: colors.danger,
     fontSize: 12,
     marginTop: 12,
     marginBottom: 6,

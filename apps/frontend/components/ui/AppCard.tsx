@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * AppCard — Reusable theme-aware card surface with consistent padding,
  * background, border and shadow adapted for light/dark mode.
@@ -35,7 +36,7 @@ export function AppCard({ children, elevated = true, style, ...rest }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   card: { padding: 16 },
 });
 

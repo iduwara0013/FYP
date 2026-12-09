@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, TextInput, View } from "react-native";
+import { Text, TextInput, View } from "react-native";
 
 import {
     createPredictionPalette,
@@ -103,7 +104,7 @@ export function NumericInput({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   card: {
     backgroundColor: predictionColors.card,
     borderRadius: predictionRadius.lg,

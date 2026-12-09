@@ -1,0 +1,158 @@
+{
+  "checks": {
+    "references_unchanged": true,
+    "code_unchanged": true,
+    "image_count_preserved": true,
+    "all_pages_A4": true,
+    "unsupported_phrases_removed": true,
+    "two_screenshots_per_page": true,
+    "chapter_1_starts_at_1": true,
+    "no_duplicate_caption_headings": true
+  },
+  "physical_pages": 97,
+  "chapters": [
+    [
+      11,
+      "1",
+      "CHAPTER 1 INTRODUCTION"
+    ],
+    [
+      15,
+      "5",
+      "CHAPTER 2 LITERATURE REVIEW"
+    ],
+    [
+      26,
+      "16",
+      "CHAPTER 3 RESEARCH METHODOLOGY"
+    ],
+    [
+      30,
+      "20",
+      "CHAPTER 4 SYSTEM DESIGN AND PROPOSED SOLUTION"
+    ],
+    [
+      43,
+      "33",
+      "CHAPTER 5 IMPLEMENTATION AND EXPERIMENTAL WORK"
+    ],
+    [
+      49,
+      "39",
+      "CHAPTER 6 RESULTS AND EVALUATION"
+    ],
+    [
+      55,
+      "45",
+      "CHAPTER 7 CONCLUSION AND FUTURE WORK"
+    ]
+  ],
+  "screenshot_pages": [
+    [
+      62,
+      [
+        "Figure B.1",
+        "Figure B.2"
+      ]
+    ],
+    [
+      63,
+      [
+        "Figure B.3",
+        "Figure B.4"
+      ]
+    ],
+    [
+      64,
+      [
+        "Figure B.5",
+        "Figure B.6"
+      ]
+    ],
+    [
+      65,
+      [
+        "Figure B.7",
+        "Figure B.8"
+      ]
+    ],
+    [
+      66,
+      [
+        "Figure B.9",
+        "Figure B.10"
+      ]
+    ],
+    [
+      67,
+      [
+        "Figure B.11",
+        "Figure B.12"
+      ]
+    ],
+    [
+      68,
+      [
+        "Figure B.13",
+        "Figure B.14"
+      ]
+    ],
+    [
+      69,
+      [
+        "Figure B.15",
+        "Figure B.16"
+      ]
+    ],
+    [
+      70,
+      [
+        "Figure B.17",
+        "Figure B.18"
+      ]
+    ],
+    [
+      71,
+      [
+        "Figure B.19",
+        "Figure B.20"
+      ]
+    ],
+    [
+      72,
+      [
+        "Figure B.21",
+        "Figure B.22"
+      ]
+    ],
+    [
+      73,
+      [
+        "Figure B.23",
+        "Figure B.24"
+      ]
+    ],
+    [
+      74,
+      [
+        "Figure B.25",
+        "Figure B.26"
+      ]
+    ],
+    [
+      75,
+      [
+        "Figure B.27",
+        "Figure B.28"
+      ]
+    ],
+    [
+      76,
+      [
+        "Figure B.29",
+        "Figure B.30"
+      ]
+    ]
+  ],
+  "near_empty": []
+}

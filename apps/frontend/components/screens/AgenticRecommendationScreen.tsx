@@ -1,10 +1,10 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
   PanResponder,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -20,10 +20,15 @@ import {
   runAgentRecommendation,
 } from "../../lib/agent-api";
 import {
-  confirmCropPlan,
   simulateCropChoice,
   WhatIfResult,
 } from "../../lib/aiService";
+import {
+  buildRecommendationSpeech,
+  buildWhatIfSpeech,
+  speakText,
+  stopSpeaking,
+} from "../../lib/speechHelper";
 import { ChatBot } from "../chat/ChatBot";
 import { toCropOptionFromAgent } from "../../lib/cropConverters";
 import type { CropOption } from "../../lib/plan-types";
@@ -39,7 +44,7 @@ import { ProfileData } from "./profile-types";
 type AgenticRecommendationScreenProps = {
   profile?: ProfileData | null;
   onBackToHome: () => void;
-  onViewPlan?: (option: CropOption) => void;
+  onViewPlan?: (option: CropOption, context?: {season:'Yala'|'Maha';year:number;landArea:number;district:string;hasIrrigation:boolean}) => void;
 };
 
 function seasonFromDate(): "Yala" | "Maha" {
@@ -104,10 +109,18 @@ function CropRecommendationCard({
   rec,
   rank,
   onRefresh,
+  onSelect,
+  onWhatIf,
+  isSpeaking,
+  onToggleSpeak,
 }: {
   rec: AgentCropRecommendation;
   rank: number;
   onRefresh: () => void;
+  onSelect: () => void;
+  onWhatIf?: () => void;
+  isSpeaking?: boolean;
+  onToggleSpeak?: (explanation: string) => void;
 }) {
   const { t } = useI18n();
   const { isDark } = useTheme();
@@ -159,6 +172,18 @@ function CropRecommendationCard({
         />
       </View>
 
+      <View style={[styles.actionRow, { marginTop: 12, marginBottom: 12 }]}>
+        <TouchableOpacity onPress={onSelect} style={styles.actionButton}>
+          <Text style={styles.actionButtonText}>{t('planTitle')}</Text>
+          <MaterialCommunityIcons name="arrow-right" size={18} color="#fff" />
+        </TouchableOpacity>
+        {onWhatIf ? (
+          <TouchableOpacity onPress={onWhatIf} style={[styles.actionButton, styles.saveButton]}>
+            <MaterialCommunityIcons name="chart-line" size={18} color="#fff" />
+            <Text style={styles.actionButtonText}>{t('cropWhatIf')}</Text>
+          </TouchableOpacity>
+        ) : null}
+      </View>
       <View style={styles.metricGrid}>
         <View style={[styles.metric, { backgroundColor: colors.background }]}> 
           <MaterialCommunityIcons name="scale-balance" size={18} color={predictionColors.primary} />
@@ -220,7 +245,33 @@ function CropRecommendationCard({
       <View style={[styles.explanationBox, { backgroundColor: colors.accentSoft }]}> 
         <MaterialCommunityIcons name="lightbulb-on-outline" size={19} color={colors.primary} />
         <View style={styles.explanationContent}>
-          <Text style={[styles.explanationTitle, { color: colors.text }]}>{t("whyThisCrop")}</Text>
+          <View style={styles.explanationHeaderRow}>
+            <Text style={[styles.explanationTitle, { color: colors.text }]}>{t("whyThisCrop")}</Text>
+            {onToggleSpeak ? (
+              <TouchableOpacity
+                onPress={() => onToggleSpeak(explanation)}
+                style={[
+                  styles.speakPill,
+                  isSpeaking ? styles.speakPillActive : { backgroundColor: colors.card, borderColor: colors.border },
+                ]}
+                activeOpacity={0.8}
+              >
+                <MaterialCommunityIcons
+                  name={isSpeaking ? "stop-circle-outline" : "volume-high"}
+                  size={15}
+                  color={isSpeaking ? predictionColors.white : colors.primary}
+                />
+                <Text
+                  style={[
+                    styles.speakPillText,
+                    { color: isSpeaking ? predictionColors.white : colors.primary },
+                  ]}
+                >
+                  {isSpeaking ? t("stopListening") : t("listen")}
+                </Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
           <Text style={[styles.explanationText, { color: colors.textSecondary }]}>{explanation}</Text>
         </View>
       </View>
@@ -278,8 +329,29 @@ export function AgenticRecommendationScreen({
   }, [load]);
 
   const [whatIf, setWhatIf] = useState<WhatIfResult | null>(null);
-  const [confirming, setConfirming] = useState(false);
   const [confirmMsg, setConfirmMsg] = useState("");
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const handleToggleSpeak = useCallback(
+    (id: string, textToSpeak: string) => {
+      if (speakingId === id) {
+        stopSpeaking();
+        setSpeakingId(null);
+        return;
+      }
+      setSpeakingId(id);
+      speakText(textToSpeak, language === "si" ? "si" : "en", () => {
+        setSpeakingId((current) => (current === id ? null : current));
+      });
+    },
+    [speakingId, language],
+  );
 
   const district = resolveDistrict(profile);
   const season = seasonFromDate();
@@ -302,14 +374,16 @@ export function AgenticRecommendationScreen({
     },
   });
 
-  const runWhatIf = useCallback(async () => {
-    if (!top) return;
+  const runWhatIf = useCallback(async (targetCrop?: AgentCropRecommendation | null) => {
+    const cropToSimulate = targetCrop ?? top;
+    if (!cropToSimulate) return;
     setConfirmMsg("");
     try {
       const sim = await simulateCropChoice({
-        cropId: top.cropName,
+        cropId: cropToSimulate.cropName,
         cultivatedArea: landArea,
         season,
+        year,
         location: district,
         district,
         hasIrrigation,
@@ -320,42 +394,11 @@ export function AgenticRecommendationScreen({
     } catch (e) {
       setConfirmMsg(e instanceof Error ? e.message : "Simulation failed.");
     }
-  }, [top, profile, landArea, hasIrrigation, district, season, language]);
+  }, [top, profile, landArea, hasIrrigation, district, season, year, language]);
 
   const runConfirm = useCallback(async () => {
     if (!top) return;
-    if (!profile?.id) {
-      setConfirmMsg("Please log in to confirm a crop plan.");
-      return;
-    }
-    setConfirming(true);
-    setConfirmMsg("");
-    try {
-      const res = await confirmCropPlan({
-        farmerId: profile.id,
-        cropId: top.cropName,
-        season,
-        year,
-        cultivatedArea: landArea,
-        location: district,
-        district,
-        hasIrrigation,
-      });
-      setConfirmMsg(
-        res.firestoreSaved
-          ? res.neo4jSynced
-            ? "Crop plan saved and synced."
-            : "Crop plan saved."
-          : res.message,
-      );
-      if (res.firestoreSaved) {
-        onViewPlan?.(toCropOptionFromAgent(top));
-      }
-    } catch (e) {
-      setConfirmMsg(e instanceof Error ? e.message : "Could not save crop plan.");
-    } finally {
-      setConfirming(false);
-    }
+    onViewPlan?.(toCropOptionFromAgent(top), {season,year,landArea,district,hasIrrigation});
   }, [top, profile, landArea, hasIrrigation, district, season, year, onViewPlan]);
 
   return (
@@ -378,7 +421,7 @@ export function AgenticRecommendationScreen({
           <ChatBot
             profile={profile}
             seedOptions={seedCrops}
-            onSelectCrop={(opt) => onViewPlan?.(opt)}
+            onSelectCrop={(opt) => onViewPlan?.(opt, {season,year,landArea,district,hasIrrigation})}
           />
         </View>
 
@@ -409,6 +452,19 @@ export function AgenticRecommendationScreen({
                 rec={rec}
                 rank={index + 1}
                 onRefresh={load}
+                onSelect={()=>onViewPlan?.(toCropOptionFromAgent(rec),{season,year,landArea,district,hasIrrigation})}
+                onWhatIf={() => runWhatIf(rec)}
+                isSpeaking={speakingId === `rec-${rec.cropName}`}
+                onToggleSpeak={(explanation) =>
+                  handleToggleSpeak(
+                    `rec-${rec.cropName}`,
+                    buildRecommendationSpeech(
+                      rec,
+                      explanation,
+                      language === "si" ? "si" : "en",
+                    ),
+                  )
+                }
               />
             ))}
 
@@ -419,7 +475,7 @@ export function AgenticRecommendationScreen({
                 <View style={styles.actionRow}>
                   <TouchableOpacity
                     style={styles.actionButton}
-                    onPress={runWhatIf}
+                    onPress={() => runWhatIf(top)}
                     activeOpacity={0.85}
                   >
                     <MaterialCommunityIcons
@@ -432,7 +488,6 @@ export function AgenticRecommendationScreen({
                   <TouchableOpacity
                     style={[styles.actionButton, styles.saveButton]}
                     onPress={runConfirm}
-                    disabled={confirming}
                     activeOpacity={0.85}
                   >
                     <MaterialCommunityIcons
@@ -441,16 +496,62 @@ export function AgenticRecommendationScreen({
                       color={predictionColors.white}
                     />
                     <Text style={styles.actionButtonText}>
-                      {confirming ? t("cropSaving") : t("cropConfirm")}
+                      {t("planTitle")}
                     </Text>
                   </TouchableOpacity>
                 </View>
 
                 {whatIf ? (
                   <View style={styles.simulationBox}>
-                    <Text style={styles.simulationTitle}>
-                      {t("cropSimulation")} — {whatIf.cropName}
-                    </Text>
+                    <View style={styles.explanationHeaderRow}>
+                      <Text style={styles.simulationTitle}>
+                        {t("cropSimulation")} — {whatIf.cropName}
+                      </Text>
+                      <TouchableOpacity
+                        onPress={() =>
+                          handleToggleSpeak(
+                            `whatif-${whatIf.cropName}`,
+                            buildWhatIfSpeech(whatIf, language === "si" ? "si" : "en"),
+                          )
+                        }
+                        style={[
+                          styles.speakPill,
+                          speakingId === `whatif-${whatIf.cropName}`
+                            ? styles.speakPillActive
+                            : { backgroundColor: colors.card, borderColor: colors.border },
+                        ]}
+                        activeOpacity={0.8}
+                      >
+                        <MaterialCommunityIcons
+                          name={
+                            speakingId === `whatif-${whatIf.cropName}`
+                              ? "stop-circle-outline"
+                              : "volume-high"
+                          }
+                          size={15}
+                          color={
+                            speakingId === `whatif-${whatIf.cropName}`
+                              ? predictionColors.white
+                              : colors.primary
+                          }
+                        />
+                        <Text
+                          style={[
+                            styles.speakPillText,
+                            {
+                              color:
+                                speakingId === `whatif-${whatIf.cropName}`
+                                  ? predictionColors.white
+                                  : colors.primary,
+                            },
+                          ]}
+                        >
+                          {speakingId === `whatif-${whatIf.cropName}`
+                            ? t("stopListening")
+                            : t("listen")}
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
                     <Text style={styles.simulationLine}>
                       {t("cropDemand")}:{" "}
                       {Math.max(0, whatIf.before.gap + whatIf.before.supply).toFixed(
@@ -464,9 +565,14 @@ export function AgenticRecommendationScreen({
                       {whatIf.after.gap.toFixed(1)} t
                     </Text>
                     <Text style={styles.simulationLine}>
-                      Score: {whatIf.before.score} → {whatIf.after.score} ·{" "}
+                      {t("score")}: {whatIf.before.score} → {whatIf.after.score} ·{" "}
                       {t("cropCompetition")}: {whatIf.before.competition} →{" "}
                       {whatIf.after.competition}
+                    </Text>
+                    <Text style={styles.simulationLine}>
+                      {t("expectedYield")}: {whatIf.expectedProductionTonnes.toFixed(1)} t ·{" "}
+                      {t("expectedRevenue")}: Rs.{" "}
+                      {Math.round(whatIf.expectedGrossRevenue).toLocaleString("en-US")}
                     </Text>
                     <Text style={styles.simulationMessage}>{whatIf.message}</Text>
                   </View>
@@ -496,7 +602,7 @@ export function AgenticRecommendationScreen({
 }
 
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   safeArea: { flex: 1 },
     container: {
     flex: 1,
@@ -837,5 +943,29 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "700",
     color: predictionColors.success,
+  },
+  explanationHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    marginBottom: 4,
+  },
+  speakPill: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  speakPillActive: {
+    backgroundColor: predictionColors.primary,
+    borderColor: predictionColors.primary,
+  },
+  speakPillText: {
+    fontSize: 11,
+    fontWeight: "700",
   },
 });

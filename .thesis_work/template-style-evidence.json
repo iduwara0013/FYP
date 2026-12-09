@@ -1,0 +1,155 @@
+{
+  "input": "C:\\Users\\ASUS\\Downloads\\CHAPTERS_1,2,3_THESIS.docx",
+  "fonts_by_char_count": {
+    "Cambria": 104445
+  },
+  "direct_run_formatting_runs": 648,
+  "direct_paragraph_formatting_paragraphs": 8,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 194,
+      "text": "2.13 Existing Restaurant Platforms and Related Systems",
+      "style": "Normal"
+    },
+    {
+      "para_index": 230,
+      "text": "2.16 Conceptual / Research Framework",
+      "style": "Normal"
+    },
+    {
+      "para_index": 288,
+      "text": "3.2.2 Research Population",
+      "style": "Normal"
+    },
+    {
+      "para_index": 300,
+      "text": "Literature Review",
+      "style": "List Paragraph"
+    },
+    {
+      "para_index": 303,
+      "text": "Existing System Analysis",
+      "style": "List Paragraph"
+    },
+    {
+      "para_index": 307,
+      "text": "Requirement Gathering",
+      "style": "List Paragraph"
+    },
+    {
+      "para_index": 313,
+      "text": "System Testing and User Evaluation",
+      "style": "List Paragraph"
+    },
+    {
+      "para_index": 319,
+      "text": "1. Comparative Analysis",
+      "style": "Normal"
+    },
+    {
+      "para_index": 322,
+      "text": "2. Gap Analysis",
+      "style": "Normal"
+    },
+    {
+      "para_index": 326,
+      "text": "3. Requirement Analysis",
+      "style": "Normal"
+    },
+    {
+      "para_index": 329,
+      "text": "4. System Evaluation",
+      "style": "Normal"
+    },
+    {
+      "para_index": 340,
+      "text": "1. Requirement Analysis and Product Backlog",
+      "style": "Normal"
+    },
+    {
+      "para_index": 345,
+      "text": "2. Sprint Planning",
+      "style": "Normal"
+    },
+    {
+      "para_index": 350,
+      "text": "3. System Design and Development",
+      "style": "Normal"
+    },
+    {
+      "para_index": 360,
+      "text": "4. Testing",
+      "style": "Normal"
+    },
+    {
+      "para_index": 365,
+      "text": "5. Review and Refinement",
+      "style": "Normal"
+    },
+    {
+      "para_index": 369,
+      "text": "3.4 Chapter Summary",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_run_formatting": [
+      {
+        "para_index": 1,
+        "run_text": "CHAPTER ",
+        "style": "Heading01"
+      },
+      {
+        "para_index": 1,
+        "run_text": "01",
+        "style": "Heading01"
+      },
+      {
+        "para_index": 2,
+        "run_text": "1.",
+        "style": "Heading2"
+      },
+      {
+        "para_index": 2,
+        "run_text": "1",
+        "style": "Heading2"
+      },
+      {
+        "para_index": 2,
+        "run_text": " ",
+        "style": "Heading2"
+      }
+    ],
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 22,
+        "text": "1.2 Background of the Study",
+        "style": "Heading2"
+      },
+      {
+        "para_index": 23,
+        "text": "",
+        "style": "Heading2"
+      },
+      {
+        "para_index": 24,
+        "text": "1.2.1 Digitalization of Restaurant Services",
+        "style": "Normal"
+      },
+      {
+        "para_index": 25,
+        "text": "Digital transformation has become a significant feature of the modern food service industry. The increasing availability",
+        "style": "Normal"
+      },
+      {
+        "para_index": 300,
+        "text": "Literature Review",
+        "style": "List Paragraph"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

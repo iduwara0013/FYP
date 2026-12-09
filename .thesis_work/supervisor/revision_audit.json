@@ -1,0 +1,32 @@
+{
+  "source": "D:\\Final year\\FYP\\docs\\Smart_Crop1_All_A4.docx",
+  "output": "D:\\Final year\\FYP\\docs\\Smart_Crop1_Supervisor_Revised.docx",
+  "rewritten_paragraphs": 183,
+  "removed_duplicate_headings": [
+    "Figure 4.1  Supplied conceptual system architecture",
+    "Figure 4.2  Supplied use case diagram",
+    "Figure 4.3  Supplied domain class diagram",
+    "Figure 4.4  Supplied relational ER model",
+    "Figure 4.5  Supplied alternative ER model",
+    "Figure 4.6  Supplied activity diagram",
+    "Figure 4.7  Supplied sequence diagram",
+    "Listing 5.1  Optional HARTI price blend and revenue calculation",
+    "Listing 5.2  Weighted crop score",
+    "Listing 5.3  Demand gap calculation",
+    "Listing C.1  Production model training",
+    "Listing C.2  Price model training",
+    "Listing C.3  Competition scoring",
+    "Listing C.4  Planned supply aggregation",
+    "Listing C.5  Preserve completed history when planting changes",
+    "Listing C.6  Sri Lankan reminder phase selection",
+    "Listing C.7  HARTI chronological validation and promotion gate"
+  ],
+  "original_images": 43,
+  "final_images": 43,
+  "references_preserved": 33,
+  "code_paragraphs_preserved": 229,
+  "abbreviations": 22,
+  "screenshots": 30,
+  "screenshot_pages": 15,
+  "sections": 3
+}

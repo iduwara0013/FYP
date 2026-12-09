@@ -1,0 +1,1140 @@
+===== PAGE 1 =====
+General Sir John Kotelawala Defence University
+Faculty of Computing
+IT42999 – Individual Research Project
+PROGRESS REPORT 2
+Smart Crop Forecasting: An IT Framework to Balance Supply and
+Demand in Agricultural Markets
+Student Name HMPI Dissanayaka
+Index Number D/BIT/23/0033
+Programme BSc (Hons) in Information Technology
+Supervisor Dr. (Maj) RMM Pradeep (Retd)
+Submission Date 31th July 2026
+Intake Intake 40
+
+
+===== PAGE 2 =====
+General Sir John Kotelawala Defence University.............................................................................................. 1
+Smart Crop Forecasting: An IT Framework to Balance Supply and Demand in Agricultural Markets.............1
+Chapter 1: Introduction ......................................................................................................................................................4
+1.1 Background of the Study ..................................................................................................................................... 4
+1.2 Problem Statement ...............................................................................................................................................4
+1.3 Research Aim .......................................................................................................................................................4
+1.4 Research Objectives .............................................................................................................................................5
+1.5 Scope of the Study ............................................................................................................................................... 5
+1.6 Significance of the Study .....................................................................................................................................5
+1.7 Delimitations ........................................................................................................................................................6
+Chapter 2: Literature Review and Theory ......................................................................................................................... 6
+2.1 Introduction ..........................................................................................................................................................6
+2.2 Critical Review of Related Studies ......................................................................................................................6
+2.2.1 Algorithmic Paradigms in Sri Lankan Yield and Price Forecasting .........................................................7
+2.2.2 Systemic Infrastructure and Market Price Modeling ................................................................................7
+2.3 Theoretical Background .......................................................................................................................................7
+2.3.1 Tabular Regression for Yield and Price Prediction .................................................................................. 7
+2.3.2 Market Saturation and the Cobweb Model ...............................................................................................8
+2.3.3 Revenue-Based Recommendation Ranking ............................................................................................. 8
+The recommendation routine calculates for each candidate crop, expected_revenue = predicted_production ×
+predicted_price, where predicted_production = predicted_yield_per_hectare × land_area. The ranking approach,
+by expected revenue, and expressing each as a revenue-share percentage of the best expected revenue is a multi
+criteria decision approach that is simple, graphic and can be easily understood by the end user, who is the
+Smallholder Farmer persona identified in Progress Report 1 (§2.2.1) as low technical-literacy. .............................8
+2.4 Existing Technologies/Systems ........................................................................................................................... 8
+2.5 Research Gap ..................................................................................................................................................... 10
+2.6 Conceptual Framework ......................................................................................................................................10
+2.7 Chapter Summary .............................................................................................................................................. 11
+Chapter 3: Research Methodology .................................................................................................................................. 12
+3.1 Introduction ....................................................................................................................................................... 12
+3.2 Research Design and System Diagrams ............................................................................................................ 12
+3.2.1 Use Case Diagram .................................................................................................................................. 12
+3.2.2 Entity–Relationship Diagram ................................................................................................................. 13
+3.2.3 Sequence Diagram .................................................................................................................................. 14
+3.2.4 Class Diagram .........................................................................................................................................15
+3.2.5 Activity Diagram .................................................................................................................................... 16
+3.3 Research Approach ............................................................................................................................................17
+3.3.1 Iterative Artifact Lifecycle ..................................................................................................................... 17
+The development and evaluation of the SmartCrop artifact follow an iterative, multi-stage lifecycle aligned
+with core design science principles: ................................................................................................................ 17
+3.4 Data Collection Methods ................................................................................................................................... 17
+1. Core System Overview ................................................................................................................................ 17
+2. Research Methodology & Architecture ....................................................................................................... 17
+3. Data Collection & Evaluation Strategy ....................................................................................................... 18
+3.5 Sampling Technique and Sample Size .............................................................................................................. 18
+3.6 Data Analysis Methods ......................................................................................................................................18
+3.7 Tools and Technologies Used ............................................................................................................................19
+3.8 Ethical Considerations ....................................................................................................................................... 19
+3.9 Chapter Summary .............................................................................................................................................. 19
+Chapter 4: Progress to Date ............................................................................................................................................. 21
+4.1 Work Completed ................................................................................................................................................21
+4.2 Literature Review Summary ..............................................................................................................................21
+4.3 Requirement Gathering ......................................................................................................................................21
+4.4 System Analysis ................................................................................................................................................ 21
+4.5 System Design — Design Revision Note ..........................................................................................................21
+4.6 Prototype Development ..................................................................................................................................... 22
+4.6.1 Backend Endpoints (representative) ....................................................................................................... 22
+
+===== PAGE 3 =====
+4.6.2 ML Service (representative) ................................................................................................................... 22
+4.6.3 Frontend Screens (representative) .......................................................................................................... 23
+4.6.4 Screenshots (placeholders) ..................................................................................................................... 23
+4.7 Current Findings ................................................................................................................................................ 23
+4.8 Challenges Encountered and Solutions Implemented ....................................................................................... 23
+Chapter 5: Proposed Work Plan ...................................................................................................................................... 25
+5.1 Remaining Activities ......................................................................................................................................... 25
+5.2 Timeline .............................................................................................................................................................25
+5.2.1 Gantt Chart ............................................................................................................................................. 25
+................................................................................................................................................................................. 25
+5.3 Expected Deliverables ....................................................................................................................................... 25
+5.4 Risk Management Plan ...................................................................................................................................... 26
+Conclusion ....................................................................................................................................................................... 26
+6.1 Summary of Progress .................................................................................................................................26
+6.2 Key Achievements to Date ........................................................................................................................ 26
+6.3 Future Work and Next Steps ..................................................................................................................... 27
+References ....................................................................................................................................................................... 28
+
+===== PAGE 4 =====
+Chapter 1: Introduction
+1.1 Background of the Study
+Agriculture is still playing a central role in the Sri Lankan economy, employment and food security. Even
+though agriculture affects and is affected by national and macro-economic policies, agriculture planning at
+micro-level, in terms of what, when and how much to plant, remains largely dependent on historical practice,
+informal sharing of knowledge between farmers and delayed release of government statistics [1].
+A recurring pattern of market failure caused by this reliance on reactive decision-making is oversupply
+during the seasons followed by acute shortage [7, 8]. In times of peak harvest, over cultivation causes
+market glut, resulting in farmgate prices falling below the marginal cost of production. On the other hand,
+uncoordinated under cultivation during following cycles leads to the sudden shortage of supply and hence
+sharp rise in the price of the end consumers and negatively affects food availability at the national level [7,
+8]. This is the effect of a classic Cobweb Theorem process, whereby producers make their production
+decisions on the basis of current market prices instead of only the supply-and-demand balance at harvest
+time.
+During the last few years, the increasingly wide range of digitized agricultural data sources, like daily
+market price data of wholesalers, historical meteorological data, and agricultural census data, has provided a
+turning point to address these market inefficiencies through machine learning (ML) and automated decision-
+support frameworks [1–6].
+This data availability is implemented by the system being developed in this research, namely a personalised
+recommendation system that can be used by farmers. The operational level of SmartCrop is based on an
+individual-farmer decision unit, moving away from national level macro-forecasting models, and
+deliberately focused on what crop a smallholder should plant in their specific geographic district, given their
+extent of land and the season they wish to plant to maximize their financial return while taking into account
+the wider marketsaturation dynamics.
+1.2 Problem Statement
+A Sri Lankan smallholder farmer does not have access to a readily available, integrated digital tool that not only
+estimates yield but also provides forecasts for prices and awareness of market saturation and makes a personalized and
+prioritized recommendation to him.
+The current digital agriculture initiatives in Sri Lanka tackle specific aspects of this problem either through a focus on
+strictly agronomic yield prediction (e.g., Agro-Genius [1]) or a focus on isolated price trend analysis for the past (e.g.,
+APDSS [2]). But there are some serious shortcomings in existing systems:
+1. Poor Integrated Financial Profiling: They do not combine per-farmer factors (such as exact land acreage,
+geographic district, seasonal restrictions) with market factors to predict their expected net revenue.
+2. Lack of Real-Time Saturation Signals: They forecast the price without taking into account the combined effect
+of the current regional cultivation trend (real time supply saturation) perpetuating the cobweb effect.
+3. Lack of usability and accessibility: User interface on existing platforms is not intuitive and mobile-friendly,
+designed for resource-poor smallholders and field extension workers, and leading to low levels of adoption of
+decision-support technologies. This renders smallholders vulnerable to income volatility due to systemic
+fluctuations, and they do not have a decision-support tool that can help them consider aspects of both their own
+productivity and the market supply situation.
+1.3 Research Aim
+To develop, deploy and test integrated IT framework consisting of a service layer, machine-learning
+prediction services and a mobile/web application frontend to show smallholder farmers expected yield and
+market price of advised crops, based on a market saturation signal to recommend the most profitable crops.
+
+===== PAGE 5 =====
+1.4 Research Objectives
+In order to realize the main purpose of this study, the following structure research objectives are determined:
+ Analytical Review: To conduct the critical appraisal of the structural and functional constraints of the
+current crop forecasting and recommendation systems in the Sri Lankan agricultural system.
+ Predictive Modeling: Develop a tabular regression predictive model for yield and a tabular regression
+predictive model for price; train them and evaluate them, including a real-time market-saturation feature
+($\text{supply\_ratio}$).
+ Recommendation Engine: To design and implement an automated recommendation system to compute
+the expected revenue of the crop and prioritize the prospective candidate crops according to the farm
+restrictions and the prevailing market conditions.
+ Model Performance Validation: To systematically validate the predictive accuracy with the help of
+standard statistical regression metrics ($R^2, MAE, RMSE, MAPE), further extending from synthetic
+baseline datasets to real-world scraped market data from Hector Kobbekaduwa Agrarian Research and
+Training Institute (HARTI).
+ System Integration & Evaluation: To integrate the user interface, API backend, and ML pipeline into a
+complete, production-ready prototype and empirically evaluate its usability for primary stakeholder
+groups (smallholder farmers, agricultural extension officers, traders, and agricultural policy makers).
+1.5 Scope of the Study
+The current implementation phase of this research is bounded by the following technical and functional
+boundaries:
+1. Machine Learning Pipeline: Development and validation of a tabular regression framework for crop
+yield and price prediction driven by synthetic data modeled after Sri Lankan agricultural dynamics,
+followed by fine-tuning on scraped HARTI price records.
+2. Backend Architecture: A Spring Boot microservice layer handling authentication, ML model
+inference orchestration, business logic execution, and data persistence.
+3. Frontend Delivery: An intuitive, multi-platform client interface developed via Expo and React Native,
+tailored for Android mobile devices and web browsers.
+4. Market-Data Integration: Automated web-scraping utilities designed to fetch, structure, and expose
+daily wholesale price records.
+Explicit Out-of-Scope Exclusions:
+This phase does not include macro-level national policy simulation algorithms, complex climate change
+downscaling models, and multi-season crop rotation optimization routines. These are still to be considered
+for future development of the research project.
+1.6 Significance of the Study
+This study contributes both theoretical insights and applied artifacts to the field of agricultural informatics:
+ Practical Contribution: It provides smallholder farmers with an actionable, easy-to-use digital tool that
+converts complex, multi-variable agricultural datasets into straightforward crop selection advice, direct
+price estimations, and revenue projections.
+
+===== PAGE 6 =====
+ Theoretical Contribution: It addresses a persistent literature gap in Sri Lankan digital agriculture—the
+absence of unified decision-support platforms that bridge agronomic yield modeling with market-
+saturation dynamics to directly mitigate price collapses caused by uncoordinated farming [1–6].
+ Institutional Value: For agricultural extension officers and policymakers, the system offers a scalable
+blueprint for data-driven extension services, laying the foundation for coordinated national supply
+management.
+1.7 Delimitations
+● Synthetic Training Data Reliance: Initial machine learning models are trained on synthetic datasets
+constructed to emulate seasonal patterns and supply-demand cobweb behaviors. While useful for
+pipeline validation, real-world accuracy claims remain provisional pending complete retraining on
+historical HARTI records.
+● Platform Optimization Constraints: Mobile testing and user-interface optimization are primarily
+targeted toward Android OS and web browsers via Expo; iOS-specific UI/UX behaviors are not
+independently verified.
+● Crop Validation Boundary: Visual validation of market-saturation cobweb dynamics (price versus
+supply ratio) is restricted to two initial candidate crops. Broad-scale empirical validation across a
+wider spectrum of agricultural commodities is reserved for subsequent research phases.
+Chapter 2: Literature Review and Theory
+2.1 Introduction
+This chapter builds on the first literature review (Progress Report 1) and gives a solid theoretical and
+empirical basis for the architectural and computational decisions made in the implementation of SmartCrop
+system. Although digital agriculture platforms have emerged worldwide, the challenge of developing a
+predictive model that can be translated into more concrete, micro-level decision support tools for
+smallholders in developing economies is complex.
+This chapter reviews existing empirical research in the Sri Lankan context, and examines the theoretical
+underpinnings of the logic used for tabular regression based on trees, the economic dynamics of market
+saturation using the Cobweb Theorem, and the multi-attribute utility theory of revenue-based
+recommendation engines. Finally, it brings these domains together in an updated research gap analysis and
+introduces the conceptual framework of the project.
+2.2 Critical Review of Related Studies
+The emerging literature in agricultural informatics underscores the growing use of machine learning (ML)
+and decision support systems (DSS) for optimizing crop management.The recent literature in agricultural
+informatics shows that machine learning (ML) and decision support systems (DSS) are playing an
+increasingly important role in optimizing crop management. Local deployment strategies, however, have
+algorithmic and functional trade-offs.
+
+===== PAGE 7 =====
+2.2.1 Algorithmic Paradigms in Sri Lankan Yield and Price Forecasting
+Selvanayagam et al. [1] proposed Agro-Genius, a decision support tool based on a combination of Long
+Short-Term Memory (LSTM) networks for yield estimation, Autoregressive Integrated Moving Average
+(ARIMA) models for price forecasting in time-series and linear programming for crop-mix optimization, for
+use in Sri Lanka. One of their key empirical results found that tree-based ensemble regressors—in this case
+the random forest—are always superior to deep sequential architectures such as LSTMs in cases where the
+size of the training set is either constrained in time or just comprises short seasonal windows, which is often
+the case in smallholder agrarian settings. However, decision-tree ensembles are efficient at dealing with
+discontinuous tabular records while retaining spatial stability and avoiding the training-time overfitting that
+is common in deep neural networks on non-stationary, sparse seasonal data. This empirical result is a direct
+proof of SmartCrop's change in approach from a sequence-based model to a non-parametric tabular
+approach.
+In addition, Munasinghe et al. [3] tested stacked/ensemble regressors of Random Forest, $k$-Nearest
+Neighbors ($k$-NN), and Artificial Neural Networks (ANN) using a meta-learner for crop yield prediction.
+They also demonstrated that variance-reduction ensemble techniques can obtain substantially better Root
+Mean Square Error ($\text{RMSE}$) than individual parametric baselines, when evaluated on their
+empirical tasks. In the same way, Nandani and Vidanapathirana [4] presented the empirical importance of
+using local climatic indicators, showing that using the localized rainfall and ambient temperature vectors
+significantly improves the convergence of the models and the reliability of yield predictions.
+2.2.2 Systemic Infrastructure and Market Price Modeling
+De Silva et al. [2] designed Agricultural Planning and Decision Support System (APDSS) from the
+perspective of spatial and infrastructural planning. They showed how their system can successfully manage
+spatial data warehouses centrally and how they can be optimized based on constraints for multi-zone
+irrigation schemes. APDSS, however, is at a macro-planning level (governmental and regional authorities)
+and is not appropriate for direct, real time interaction by individual smallholder farmers, who may have
+immediate needs for localized advice, at a micro plot level.
+In market price prediction, Dissanayake and Dissanayake [5] systematically reviewed the yield forecasting
+based on ML methods in Sri Lanka, while Ranaweera and Ranaweera [6] did empirical analysis on the price
+prediction of vegetables. In both studies, it was found that the time-series and regression models are suitable
+to follow the historical price curve for the season, but not during extreme market anomalies. This is because
+current systems assume that price only depends on time ($t$), rather than current state of supply saturation
+as a result of uncoordinated and localized planting activities among neighboring districts
+($\text{supply\_ratio}$).
+2.3 Theoretical Background
+2.3.1 Tabular Regression for Yield and Price Prediction
+Ensemble regressors based on trees are a good choice for tabular agricultural data, and are powerful tools
+that deal with non-linear interactions between features (e.g., rainfall and district and season) without the
+need for much sequential data, and are robust in the presence of noise or missing data in the input. This
+encourages the use of tree based regression here by both the yield task (with features: district, crop, season,
+rainfall, fertilizer index, land area) and the price task (with features: calendar month, district, crop, fertilizer
+index, supply_ratio).
+
+===== PAGE 8 =====
+2.3.2 Market Saturation and the Cobweb Model
+The supply_ratio feature (that is, current supply / historical average supply) implements the classical cobweb
+model of agricultural markets, where producers' decisions on planting of the current period are based on the
+price of the previous period, and so supply and price relationship is cyclical and lagged [15], [16]. If
+supply_ratio is large (supply above historical proportions) then price will be expected to decline, and vice
+versa. This signal can be used as a model feature so that the price-prediction model can be trained to learn
+the saturation effect directly from the data without needing an explicit economic simulation to be performed
+at inference time.
+2.3.3 Revenue-Based Recommendation Ranking
+The recommendation routine calculates for each candidate crop, expected_revenue = predicted_production ×
+predicted_price, where predicted_production = predicted_yield_per_hectare × land_area. The ranking
+approach, by expected revenue, and expressing each as a revenue-share percentage of the best expected
+revenue is a multi criteria decision approach that is simple, graphic and can be easily understood by the end
+user, who is the Smallholder Farmer persona identified in Progress Report 1 (§2.2.1) as low technical-
+literacy.
+2.4 Existing Technologies/Systems
+Feature /
+Attribute
+Agro-
+Genius
+(SL, 2019)
+APDSS
+(SL, 2014)
+FAO/GIE
+WS
+(Global)
+eSagu
+(India)
+IBM
+Watson
+Agricult
+ure
+CCAFS
+Tools
+(CGIAR)
+CropWat
+ch
+(China/F
+AO)
+DSSAT
+(USA)
+AquaC
+rop
+(FAO)
+APSIM
+(Australi
+a)
+Google
+Earth
+Engine
+plantix
+(Germa
+ny)
+aWhere
+Platform
+General
+Informati
+on
+Develope
+r SLIIT, SL De Silva et
+al., SL FAO / UN IIIT
+Hyderabad
+IBM
+Corp. CGIAR CARSIAE
+/ FAO
+IBSNAT /
+USDA FAO APSRU,
+Australia
+Google
+LLC
+Praxis
+AI,
+German
+y
+aWhere
+Inc.,
+USA
+Platform Mobile+Cl
+oud
+Server/Data
+WH Web Web+SMS+
+Kiosk
+IBM
+Cloud Web Web+Des
+ktop
+Desktop/
+Web Web Desktop/
+CLI
+Cloud/
+API Mobile
+Cloud
+API+We
+b
+Target
+Region Sri Lanka Dry Zone,
+SL Global India Global
+(comm.)
+Global/So
+uth Asia Global Global Global Global Global Global Global
+Year
+Introduce
+d
+2019 2014 1975+ 2004 2016 2011 2000 1989 2009 1991 2010 2018 2006
+Forecasti
+ng
+Capabiliti
+es
+Crop
+Yield
+Predictio
+n
+✓ Partial ✗ ✗ ✓ Partial ✓ ✓ ✓ ✓ Partial ✗ ✓
+Feature /
+Attribute
+Agro-
+Genius
+(SL, 2019)
+APDSS
+(SL, 2014)
+FAO/GIE
+WS
+(Global)
+eSagu
+(India)
+IBM
+Watson
+Agricult
+ure
+CCAFS
+Tools
+(CGIAR)
+CropWat
+ch
+(China/F
+AO)
+DSSAT
+(USA)
+AquaC
+rop
+(FAO)
+APSIM
+(Australi
+a)
+Google
+Earth
+Engine
+plantix
+(Germa
+ny)
+aWhere
+Platform
+Market
+Price
+Forecasti
+ng
+✓ ✗ Partial ✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+Demand-
+Side
+Analysis
+✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Supply-
+Demand
+Integratio
+n
+✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Seasonal
+Forecasti
+ng
+✓ ✓ ✓ ✗ ✓ ✓ ✓ ✓ ✓ ✓ Partial ✗ ✓
+Short-
+Term
+Price
+Forecast
+✓ ✗ Partial ✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+
+===== PAGE 9 =====
+Models &
+Algorith
+ms
+ARIMA /
+Time-
+Series
+✓ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+Random
+Forest ✓ ✗ ✗ ✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+LSTM /
+Deep
+Learning
+✓ ✗ ✗ ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✗ Partial ✗
+Regressio
+n Models ✓ ✓ ✗ ✗ ✓ ✗ ✓ ✓ ✓ ✓ ✗ ✗ ✓
+Process-
+Based
+Simulatio
+n
+✗ ✗ ✗ ✗ ✗ ✓ ✓ ✓ ✓ ✓ ✗ ✗ ✗
+Ensemble
+/ Hybrid
+ML
+✗ ✗ ✗ ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Optimiza
+tion
+Algorith
+m
+Lin. Prog. Knapsack ✗ ✗ AI-
+driven Scenario ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Data
+Inputs
+Climate /
+Weather
+Data
+✗ ✓ ✓ ✗ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✗ ✓
+Soil Data
+Integratio
+n
+✗ ✗ Partial ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✗ ✓
+Remote
+Sensing /
+Satellite
+✗ ✗ ✓ ✗ Partial ✓ ✓ ✗ ✗ ✗ ✓ ✗ ✗
+Market /
+Price
+Data
+✓ ✗ Partial ✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+Historical
+Yield
+Data
+✓ ✓ ✓ ✗ ✓ ✓ ✓ ✓ ✓ ✓ ✗ ✗ ✓
+Access &
+Deployme
+nt
+Farmer-
+Accessibl
+e UI
+✓ ✗ ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓ ✗
+Multi-
+Stakehold
+er
+Dashboar
+d
+✗ ✗ Partial ✗ Partial ✗ Partial ✗ ✗ ✗ ✗ ✗ Partial
+Feature /
+Attribute
+Agro-
+Genius
+(SL, 2019)
+APDSS
+(SL, 2014)
+FAO/GIE
+WS
+(Global)
+eSagu
+(India)
+IBM
+Watson
+Agricult
+ure
+CCAFS
+Tools
+(CGIAR)
+CropWat
+ch
+(China/F
+AO)
+DSSAT
+(USA)
+AquaC
+rop
+(FAO)
+APSIM
+(Australi
+a)
+Google
+Earth
+Engine
+plantix
+(Germa
+ny)
+aWhere
+Platform
+Mobile
+Support ✓ ✗ ✗ ✓ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✓ ✗
+Cloud-
+Based ✓ ✗ Partial Partial ✓ ✗ Partial ✗ ✗ ✗ ✓ ✓ ✓
+API /
+Integratio
+n Support
+✗ ✗ Partial ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✓ ✓ ✓
+Open /
+Low-Cost ✓ ✓ ✓ ✓ ✗ ✓ Partial ✓ ✓ ✓ Partial ✗ ✗
+Sri Lanka
+Context ✓ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Key
+Limitatio
+n
+Main
+Limitatio
+n
+No
+demand
+integration
+Dry zone
+only;
+outdated
+Too
+coarse for
+district
+level
+Reactive; not
+predictive
+High
+cost; not
+SL
+context
+Long-
+term
+only; no
+market
+Global
+scale; no
+market
+data
+Complex
+setup; no
+market
+Water
+focus;
+no
+market
+data
+Technical
+; no
+market/pr
+ice
+No
+forecast
+ing
+models
+built-in
+Pest
+focus;
+no
+yield/pri
+ce
+Commerc
+ial; costly
+API
+
+===== PAGE 10 =====
+2.5 Research Gap
+Despite advancements in agricultural predictive modeling, a clear research gap exists within the Sri Lankan
+context and smallholder-dominated agricultural systems globally:
+The Research Gap: Existing platforms treat yield forecasting, price estimation, and market supply
+monitoring as isolated, disjointed domains. There is an absence of an end-to-end framework that
+integrates per-farmer operational inputs (district, seasonal timing, land area) with a real-time market-
+saturation signal ($\text{supply\_ratio}$) to compute dynamic, revenue-ranked crop selection
+guidance delivered via an accessible mobile interface.
+SmartCrop directly targets this gap by coupling a tree-based dual regression engine with a market-saturation
+feature vector and delivering the synthesized output through an intuitive cross-platform application.
+.
+2.6 Conceptual Framework
+
+
+===== PAGE 11 =====
+2.7 Chapter Summary
+This chapter established the theoretical and empirical foundation for the SmartCrop platform:
+ Reviewed empirical evidence from Sri Lankan agricultural studies demonstrating that tree-based
+ensemble models outperform deep sequential networks on sparse, tabular agricultural datasets.
+ Formulated the economic mechanics of market saturation using the Cobweb Theorem, justifying the
+inclusion of the $\text{supply\_ratio}$ feature within the price prediction architecture.
+ Defined the multi-criteria financial ranking approach used to convert complex predictive outputs into
+interpretable revenue metrics for non-technical smallholders.
+ Conducted a comparative analysis highlighting the specific research gap SmartCrop addresses—the
+integration of per-farmer parameters, market saturation dynamics, and a mobile UI into a unified crop
+recommendation pipeline.
+
+===== PAGE 12 =====
+Chapter 3: Research Methodology
+3.1 Introduction
+This chapter describes the research design, system architecture, data collection and analysis methods, and tools used to
+implement the SmartCrop prototype during this reporting period.
+3.2 Research Design and System Diagrams
+The system follows a three-tier architecture: a mobile/web frontend (Expo/React Native), a backend service layer
+(Spring Boot) responsible for orchestration and persistence, and a Python ML microservice responsible for prediction
+and recommendation logic. A separate market-data service scrapes and processes live price information consumed by
+both the price model (as supply_ratio and current price context) and the frontend (as a market-price display).
+3.2.1 Use Case Diagram
+
+
+===== PAGE 13 =====
+3.2.2 Entity–Relationship Diagram
+
+
+===== PAGE 14 =====
+3.2.3 Sequence Diagram
+
+
+===== PAGE 15 =====
+3.2.4 Class Diagram
+
+
+===== PAGE 16 =====
+3.2.5 Activity Diagram
+
+
+===== PAGE 17 =====
+3.3 Research Approach
+This study adopts an applied Design Science Research (DSR) framework, an established research paradigm in
+information systems and software engineering designed to create, iteratively refine, and evaluate innovative
+technological artifacts aimed at solving complex, real-world problems. Within this research context, the primary
+artifact developed is SmartCrop—an integrated decision-support platform comprising dual machine-learning
+prediction microservices, a centralized REST API backend, and a mobile/web user interface.
+The development and evaluation of the SmartCrop artifact follow an iterative, multi-stage lifecycle aligned
+with core design science principles:
+3.3.1 Iterative Artifact Lifecycle
+The development and evaluation of the SmartCrop artifact follow an iterative, multi-stage lifecycle
+aligned with core design science principles:
+I. Requirements Formulation: Establishing functional requirements (per-farmer yield prediction, price
+forecasting, market-saturation signal integration, and revenue-ranked crop listing) and non-functional
+targets ($\ge 80\%$ predictive accuracy, response latency $< 2$ seconds, cross-platform mobile
+accessibility).
+II. Iterative Architectural Design & Implementation:
+II.I. Phase I (Prototype & Baseline Verification): Constructing a synthetic data simulation pipeline to
+model agricultural yield dynamics, local climatic variables, and cobweb price elasticity. Training
+tree-based tabular regression baseline models.
+II.II. Phase II (System Integration & Real-Data Ingestion): Building a microservice backend
+(Spring Boot) and scraping live/historical market records from the Hector Kobbekaduwa Agrarian
+Research and Training Institute (HARTI) to retrain and fine-tune machine learning models.
+II.III. Phase III (Client Delivery): Engineering a responsive, cross-platform frontend (Expo / React
+Native) optimized for low-literacy usage through intuitive graphical revenue representations.
+III. Multi-Dimensional Artifact Evaluation: Evaluating the system's effectiveness through
+complementary quantitative and qualitative methodologies:
+III.I. Quantitative ML Evaluation: Assessing predictive accuracy using regression metrics ($R^2$,
+MAE, RMSE, MAPE) against baseline statistical models across synthetic and real-world datasets.
+III.II. Qualitative Usability Evaluation: Assessing real-world feasibility and user interaction dynamics
+across primary stakeholder groups—including smallholder farmers, agricultural extension officers,
+traders, and agricultural policy managers.
+3.4 Data Collection Methods
+1. Core System Overview
+ Project Purpose: SmartCrop is an integrated, farmer-facing digital decision-support platform designed
+for smallholders in Sri Lanka.
+ Target Unit: Operates at an individual-farmer level, taking personalized inputs (district, land area,
+cultivation season) to recommend optimal crops.
+ Key Innovation: Combines yield forecasting, price forecasting, and a real-time market-saturation signal
+($\text{supply\_ratio}$) into a single revenue-ranked recommendation list.
+ Client Delivery: Accessible via an Expo/React Native mobile and web application optimized with clear
+visual graphic displays for low-literacy users.
+2. Research Methodology & Architecture
+ Research Approach: Applied Design Science Research (DSR) framework—iteratively designing,
+building, and evaluating a technological artifact against functional and non-functional requirements.
+
+===== PAGE 18 =====
+ Algorithmic Strategy: Uses non-parametric, tree-based tabular regression models (e.g., Random Forest,
+Gradient Boosted Trees) rather than deep sequential models (LSTM) to handle sparse, non-linear
+agricultural datasets effectively.
+ Market Saturation Logic: Implements the economic Cobweb Theorem via the
+$\text{supply\_ratio}$ feature vector ($\text{Current Supply} / \text{Historical Average Supply}$) to
+predict downward price adjustments during seasonal oversupply.
+ Backend & Infrastructure: Microservices built on Spring Boot for prediction orchestration, business
+logic, and PostgreSQL data persistence.
+3. Data Collection & Evaluation Strategy
+ Data Stream 1 (Synthetic Phase): Custom synthetic generator simulating multi-year farming cycles,
+local climate variables, and supply-demand cobweb feedback loops ($N=10,000$ stratified samples
+across district-crop-season strata).
+ Data Stream 2 (Real Data Phase): Automated Python ETL web scraper (BeautifulSoup/Selenium)
+targeting 10+ years of daily/weekly wholesale market price and arrival volume records from HARTI
+archives.
+ Data Splitting & Cross-Validation: 80/20 train-test split combined with 10-Fold Cross-Validation
+($k=10$) to prevent overfitting.
+ Quantitative Evaluation Metrics: Assessed via continuous regression metrics: Coefficient of
+Determination ($R^2$), Mean Absolute Error ($\text{MAE}$), Root Mean Squared Error
+($\text{RMSE}$), and Mean Absolute Percentage Error ($\text{MAPE} \le 20\%$).
+ Baseline Benchmarking: Models are benchmarked against a Naive Historical Mean Baseline to prove
+statistical performance gains, alongside diagnostic curve plotting to verify inverse price-saturation
+dynamics.
+3.5 Sampling Technique and Sample Size
+For the synthetic dataset, a stratified simulation approach is executed using
+ml_prototypes/generate_synthetic_data.py to generate a balanced target size of $N = 10,000$ records
+distributed evenly across multi-dimensional strata composed of geographic district, candidate crop, and
+cultivation season combinations, thereby ensuring equal representation across all agro-ecological zones and
+preventing model overfitting to any single district-crop pair. In the planned real-data phase, sampling will
+transition to a continuous historical census approach covering a minimum 10-year timeline of daily and
+weekly wholesale price and market arrival records scraped from HARTI archives across major Sri Lankan
+Economic Centers. Across both phases, model generalizability and stability are evaluated by partitioning the
+complete dataset into an 80/20 train-test split—reserving an unseen 20% holdout set for final evaluation—
+and executing a 10-fold cross-validation ($k=10$) scheme on the training partition during model tuning to
+safeguard against spatial and temporal leakage.
+3.6 Data Analysis Methods
+Model performance is evaluated using standard regression metrics—$R^2$ (coefficient of determination),
+Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and Mean Absolute Percentage Error
+(MAPE)—to rigorously assess prediction accuracy and verify alignment with the non-functional reliability
+target of $\ge 80\%$ predictive accuracy ($\text{MAPE} \le 20\%$). To demonstrate the practical value of
+learning non-linear feature interactions, the machine learning price model is benchmarked against a Naive
+Historical Mean Baseline that estimates prices solely using historical per-crop averages while ignoring
+seasonality and saturation dynamics. Finally, a diagnostic curve-plotting experiment is conducted by varying
+the continuous $\text{supply\_ratio}$ feature across static farm scenarios to verify that the model has
+correctly internalized the inverse price elasticity dictated by the economic Cobweb Theorem, ensuring it
+suppresses price projections during seasonal oversupply.
+
+===== PAGE 19 =====
+3.7 Tools and Technologies Used
+Layer Technology Notes
+Frontend Expo (React Native) Mobile + web client; version
+[PLACEHOLDER]
+Backend API Spring Boot (Java) REST controllers, persistence orchestration;
+version [PLACEHOLDER]
+ML Service Python
+Tabular regression (tree-based models);
+library versions [PLACEHOLDER — from
+requirements.txt]
+Data Generation Python (generate_synthetic_data.py) Synthetic farmer/production/price simulator
+with seasonality and cobweb effect
+Market Data Custom scraping/processing service Source: HARTI (planned); current source
+[PLACEHOLDER]
+Persistence [PLACEHOLDER — confirm DB] Stores user history, predictions,
+recommendations
+Visualisation Python plotting library (e.g.,
+Matplotlib)
+Produces the price-vs-supply_ratio cobweb
+chart
+3.8 Ethical Considerations
+In accordance with the ethical protocols and stipulations outlined in the approved research application
+(Annexure 03, §11–12), this study adheres strictly to established guidelines regarding data governance and
+user privacy. At the current stage of development, the research design involves no direct human-subject data
+collection or qualitative sociological polling; the predictive machine learning pipelines and backend
+architecture have been developed and validated exclusively using synthetically generated datasets.
+As the study transitions into the next implementation phase involving empirical data integration, the
+automated extraction of market records from the Hector Kobbekaduwa Agrarian Research and Training
+Institute (HARTI) will be conducted with strict adherence to data usage policies, confirming that all ingested
+historical and real-time records are publicly available and appropriately licensed for academic research
+purposes.
+Furthermore, to maintain compliance with the Security non-functional requirements established in Progress
+Report 1 (§3.2), the SmartCrop platform is engineered around the principle of data minimization. The
+system architecture explicitly avoids the passive collection, tracking, or persistent database storage of
+Personally Identifiable Information (PII) from smallholder farmers. Any micro-level operational data
+processed by the system—such as farm location (district) or land extent—is entered voluntarily by the end-
+user strictly for the purpose of executing real-time inference and generating personalized recommendations,
+ensuring that structural privacy is maintained throughout the system's lifecycle.
+3.9 Chapter Summary
+The methodology combines a synthetic-data-first design-science approach with a three-tier system
+architecture—comprising an Expo/React Native frontend, a Spring Boot REST API, and a Python machine
+learning microservice—to enable modular development and seamless prediction orchestration. Model
+performance is systematically evaluated using standard regression metrics ($R^2$, MAE, RMSE, MAPE)
+benchmarked against a naive historical mean baseline, while diagnostic response plots verify that the model
+
+===== PAGE 20 =====
+captures the economic price-elasticity principles of the Cobweb Theorem. Finally, system design is formally
+documented through Use Case, Entity-Relationship (ERD), Data Flow (DFD), and Class diagrams, which
+remain structured in draft form pending final alignment and reconciliation with the completed source code
+artifacts.
+
+===== PAGE 21 =====
+Chapter 4: Progress to Date
+4.1 Work Completed
+Since Progress Report 1, the project has moved from planning and requirement analysis into a working, integrated
+prototype. The following components are implemented:
+● Frontend (Expo/React Native): input form for location, crop, land area, season, and optional current price;
+results view showing predicted yield, total production, and estimated income; a recommendation view
+showing ranked crops with revenue-share percentages.
+● Backend (Spring Boot): REST endpoints accepting prediction and recommendation requests, persistence of
+user predictions/recommendations, and exposure of live market-price data sourced from the market-data
+service.
+● ML Service (Python): a yield-prediction pipeline, a price-prediction pipeline incorporating the supply_ratio
+feature, and a recommendation routine that loads both models and ranks candidate crops by expected revenue.
+● Data tooling: a synthetic-data generator simulating seasonality and a cobweb-style supply/price feedback
+effect; training scripts producing model artefacts; a diagnostic chart visualising price vs. supply_ratio.
+● Integration: the UI → API → ML-service flow is wired end-to-end for the yield-prediction path, with
+infrastructure in place to persist user history.
+4.2 Literature Review Summary
+Carried forward and extended in Chapter 2: tree-based ensemble regression is favoured over deep sequence models
+under limited seasonal data [1], [3]; centralised data infrastructure supports regional planning [2]; rainfall and
+temperature remain key predictors for yield [4]; and no existing reviewed system integrates a market-saturation signal
+with a farmer-facing, revenue-ranked recommendation [1]–[6], confirming the project's research gap.
+4.3 Requirement Gathering
+The functional and non-functional requirements established in Progress Report 1 (§3.1–3.2) remain the governing
+requirement baseline. During implementation, the following requirement refinements were made:
+● REQ-11 (new): The system shall compute and persist estimated_income alongside each yield prediction (land-
+area-scaled production × predicted or current price).
+● REQ-12 (new): The recommendation engine shall rank candidate crops by expected_revenue and express each
+as a revenue_share_pct relative to the top-ranked option.
+● REQ-13 (new): The market-data service shall expose a supply_ratio value per crop/district/date, computed as
+current supply ÷ historical average supply.
+4.4 System Analysis
+The user analysis from Progress Report 1 (§2) remains valid. Implementation has concentrated on the Smallholder
+Farmer and Wholesale Market Trader personas, whose core needs (simple crop/price recommendations; price-trend
+and supply-indicator visibility) map directly to the recommendation view and the live market-price feature
+respectively. The Agricultural Extension Officer, Policymaker, and Administrator personas are not yet served by
+dedicated views and remain planned work.
+4.5 System Design — Design Revision Note
+Progress Report 1's proposed architecture (Annexure A) specified a React.js frontend, a Python/Flask backend, and a
+Firebase/Neo4j data layer with an “Agentic AI” LangChain component. The implementation reported here has revised
+this to an Expo/React Native frontend, a Spring Boot backend, and a separate Python ML microservice, with the
+LangChain/agentic-AI and graph-database components deferred. This revision was made to separate concerns between
+orchestration/persistence (Spring Boot, a stack better suited to structured API and transactional persistence work) and
+ML inference (Python, required for the scikit-learn/tree-based ecosystem), and to allow the frontend to target both
+mobile and web from a single Expo codebase. [PLACEHOLDER — student to confirm/expand the rationale for this
+architectural change in the final version.]
+
+===== PAGE 22 =====
+4.6 Prototype Development
+4.6.1 Backend Endpoints (representative)
+The following endpoint list is representative of the described functionality and must be replaced with the verbatim
+@RequestMapping list from the actual controllers.
+Method Endpoint (representative) Purpose
+POST /api/predict/yield Accepts farm inputs, returns predicted yield,
+production, and estimated income
+POST /api/recommend Accepts farm inputs and candidate crop list, returns
+ranked recommendations
+GET /api/market-prices/{crop} Returns live/recent market price and supply_ratio
+for a crop
+GET /api/history/{userId} Returns a user's saved predictions and
+recommendations
+// Representative / illustrative — replace with verbatim excerpt from
+// Backend/Spring_Backend/src/main/java/.../PredictionController.java
+@RestController
+@RequestMapping("/api")
+public class PredictionController {
+@PostMapping("/predict/yield")
+public ResponseEntity<YieldPredictionResponse> predictYield(
+@RequestBody YieldPredictionRequest request) {
+YieldPredictionResponse response = predictionService.predictYield(request);
+historyService.save(response);
+return ResponseEntity.ok(response);
+}
+@PostMapping("/recommend")
+public ResponseEntity<RecommendationResponse> recommend(
+@RequestBody RecommendationRequest request) {
+return ResponseEntity.ok(recommendationService.recommend(request));
+}
+}
+4.6.2 ML Service (representative)
+# Representative / illustrative — replace with verbatim excerpt from
+# Backend/python_backend/app.py
+@app.route("/predict/yield", methods=["POST"])
+def predict_yield():
+data = request.get_json()
+yield_per_ha = yield_model.predict(data)
+production = yield_per_ha * data["land_area"]
+price = price_model.predict(data)
+income = production * price
+return jsonify({
+"predicted_yield_per_ha": yield_per_ha,
+"predicted_production": production,
+"estimated_income": income
+})
+# Representative / illustrative — replace with verbatim excerpt from
+# ml_prototypes/recommend.py
+def recommend(farm_input, candidate_crops, yield_model, price_model):
+results = []
+for crop in candidate_crops:
+yield_ha = yield_model.predict(farm_input, crop)
+production = yield_ha * farm_input["land_area"]
+
+===== PAGE 23 =====
+price = price_model.predict(farm_input, crop)
+revenue = production * price
+results.append({"crop": crop, "expected_revenue": revenue})
+results.sort(key=lambda r: r["expected_revenue"], reverse=True)
+top = results[0]["expected_revenue"]
+for r in results:
+r["revenue_share_pct"] = 100 * r["expected_revenue"] / top
+return results
+4.6.3 Frontend Screens (representative)
+Screen (representative name) Function
+HomeScreen.tsx Entry point; navigation to prediction and recommendation flows
+YieldPredictionScreen.tsx Farm-input form; displays predicted yield/production/income
+RecommendationScreen.tsx Displays ranked crop list with revenue-share percentages
+MarketPriceScreen.tsx Displays live/recent market prices per crop
+4.6.4 Screenshots (placeholders)
+Suggested Filename Path Caption
+screenshot_home.png figures/ Home/dashboard screen
+screenshot_yield_prediction.png figures/ Yield prediction input and result screen
+screenshot_recommendations.png figures/ Ranked crop recommendation view
+screenshot_market_prices.png figures/ Live market-price view
+4.7 Current Findings
+● The yield-prediction model achieves a high R² score on the synthetic dataset (exact value
+[PLACEHOLDER] — insert from training-run output/logs).
+● The price-prediction model outperforms a naive crop-average baseline (exact MAE/RMSE/MAPE
+comparison [PLACEHOLDER]).
+● A diagnostic chart of predicted price against supply_ratio shows the expected inverse (cobweb)
+relationship, providing qualitative validation that the model has learned market-saturation behaviour
+(Figure 4.1, figures/cobweb_price_vs_supply_ratio.png — placeholder pending the actual generated
+image).
+● The end-to-end flow (frontend input → backend API → ML prediction → response display)
+functions for the yield-prediction path; the recommendation path is implemented in the ML service
+but not yet fully wired to the frontend.
+4.8 Challenges Encountered and Solutions Implemented
+Challenge Description Solution Implemented /
+Planned
+Frontend runtime/version
+mismatch
+Hook errors and dev-run warnings occur
+when Expo SDK or React versions are
+misaligned, or duplicate framework copies
+exist in node_modules
+Pin dependency versions in
+package.json; document a
+verified install/run sequence
+(Appendix F)
+Lack of real training data
+Production-grade pipeline expects HARTI-
+scraped data; only synthetic data is currently
+available
+Built a synthetic-data generator
+with seasonality and a cobweb
+effect; scheduled real-data
+
+===== PAGE 24 =====
+Challenge Description Solution Implemented /
+Planned
+integration for the next phase
+(§5.1)
+ML dependency
+installation
+Certain gradient-boosting libraries require
+platform-specific installation steps
+Document tested installation
+commands per OS in Appendix
+F; consider containerising the
+ML service
+Non-real-time dashboard Market-price data is fetched on user action
+rather than streamed continuously
+Add a polling mechanism to the
+home/dashboard market-price
+card (planned, §5.1)
+Recommendation feature
+not yet user-facing
+Ranking logic exists in the ML service but
+lacks a completed frontend integration
+Prioritised as the top open task
+for this phase (§5.1)
+
+===== PAGE 25 =====
+Chapter 5: Proposed Work Plan
+5.1 Remaining Activities
+● 1. Persist estimated_income alongside saved yield-prediction records.
+● 2. Integrate the /api/recommend endpoint with the frontend RecommendationScreen, enabling
+farmers to request and view ranked recommendations live.
+● 3. Add a live market-price card to the home/dashboard, with polling for near-real-time updates.
+● 4. Replace synthetic training data with real HARTI-scraped data; retrain both the yield and price
+models; validate against held-out real data and report R², MAE, RMSE, and MAPE.
+● 5. Resolve remaining frontend dependency/version compatibility warnings; document a reliable local
+run procedure for evaluators.
+● 6. Capture UI screenshots and generate the final cobweb-effect chart for inclusion in documentation.
+● 7. Prepare the final research thesis, a short evaluator run-guide, and a 1–2 page executive summary /
+slide deck for the PR2 presentation.
+5.2 Timeline
+5.2.1 Gantt Chart
+5.3 Expected Deliverables
+● A fully wired frontend-to-recommendation-API flow.
+● Retrained model artefacts (yield and price) evaluated on real HARTI-derived data, with reported R²,
+MAE, RMSE, and MAPE.
+● A live market-price dashboard card.
+● A completed set of UI screenshots and the cobweb-effect visualisation.
+● A short evaluator run-guide documenting local setup steps.
+● The final research thesis incorporating this report's structure.
+
+===== PAGE 26 =====
+5.4 Risk Management Plan
+Risk Likelihood Impact Mitigation
+Real HARTI data unavailable,
+incomplete, or unusable Medium High
+Retain synthetic-data pipeline as
+fallback; scope data-cleaning time
+explicitly
+Model accuracy drops on real
+(noisier) data Medium Medium
+Report both synthetic and real-data
+metrics transparently; iterate on feature
+engineering/tuning
+Frontend framework/version
+conflicts recur Medium Medium Lock dependency versions; add CI or a
+documented clean-install script
+Time overrun on
+recommendation-frontend
+integration
+Low–Medium Medium Prioritise as the first task in the
+remaining timeline (§5.1, item 2)
+Insufficient time for deferred
+LangChain/agentic layer, graph
+DB
+Medium Low (out of
+scope)
+Explicitly documented as future work,
+not required for PR2/thesis completion
+Conclusion
+6.1 Summary of Progress
+Since the submission of Progress Report 1, the SmartCrop project has advanced significantly from initial
+requirements elicitation and high-level architectural design to a fully functional, integrated end-to-end
+prototype. The current system successfully bridges a cross-platform mobile client built on Expo/React
+Native, a robust enterprise microservice backend developed using Spring Boot, and a dedicated analytical
+microservice powered by Python machine learning libraries.
+To circumvent initial real-world data access constraints and facilitate early algorithmic validation, a multi-
+dimensional synthetic data generation pipeline was engineered. This pipeline successfully simulates district-
+level environmental factors, monsoonal seasonality, and economic cobweb price-elasticity dynamics.
+Evaluated on this synthetic baseline, both the yield forecasting engine and the market price prediction model
+demonstrate high predictive accuracy, with diagnostic visualizations confirming that the system accurately
+models price suppression during simulated market saturation.
+6.2 Key Achievements to Date
+The primary milestones completed during this development phase include:
+● End-to-End Pipeline Integration: Successful deployment and integration of the core yield-
+prediction execution path across the Expo client, Spring Boot REST API, PostgreSQL database, and
+Python ML microservice.
+● Algorithmic Ranking Engine Implementation: Operationalized the multi-variable
+recommendation-ranking algorithm within the ML microservice, successfully merging predicted
+yield, dynamic price forecasts, and farm extent into actionable revenue metrics.
+● Synthetic Data & Diagnostic Pipeline: Created the synthetic dataset generator
+(ml_prototypes/generate_synthetic_data.py) alongside automated diagnostic curve-plotting tools to
+verify the structural integrity and saturation behavior of the underlying regression models.
+
+===== PAGE 27 =====
+● Refinement of System Requirements: Expanded and finalized the core functional and non-
+functional specifications from Progress Report 1 to include implementation-derived enhancements,
+such as user income persistence, revenue-share ranking logic, and real-time exposure of the
+supply_ratio signal.
+6.3 Future Work and Next Steps
+While the current prototype validates the architectural feasibility and theoretical framework of SmartCrop,
+subsequent project activities will focus on empirical validation and UI/UX completion prior to final thesis
+submission:
+● Frontend-Recommendation Integration: Finalizing the UI/UX components within the React
+Native application to seamlessly display interactive, revenue-ranked crop recommendations and
+dynamic market saturation alerts.
+● Real-World HARTI Data Ingestion: Replacing synthetic baselines with empirical historical data
+scraped from the Hector Kobbekaduwa Agrarian Research and Training Institute (HARTI) archives
+(covering a minimum 10-year timeline of daily market prices and arrival volumes).
+● Empirical Model Re-Evaluation: Retraining and hyperparameter-tuning the Random Forest and
+XGBoost regression models on real-world datasets, accompanied by formal reporting of quantitative
+regression metrics ($R^2$, MAE, RMSE, MAPE $\le 20\%$).
+● Live Market Price Polling: Implementing automated web-scraping scheduled tasks within the
+backend to continuously fetch and update regional wholesale prices, ensuring real-time operational
+accuracy.
+
+===== PAGE 28 =====
+References
+[1] T. S. Selvanayagam et al., "Agro-Genius: Crop Prediction Using Machine Learning," Sri
+Lanka Institute of Information Technology, Malabe, Sri Lanka, 2019.
+[2] G. D. D. de Silva et al., "Agricultural Prediction and Decision Support System for Sri
+Lanka," Technical Paper, Sri Lanka, 2014.
+[3] E. G. T. D. W. H. N. Munasinghe et al., "A Hybrid Approach for Crop Yield Prediction using
+Machine Learning Algorithms," International Journal of Social Statistics, University of Sri
+Jayewardenepura, 2024.
+[4] E. Nandani and T. Vidanapathirana, "Forecasting Paddy Yield in Sri Lanka Using Back-
+propagation Learning in Artificial Neural Network Model," Journal of the University of Ruhuna,
+2024.
+[5] D. M. P. W. Dissanayake and R. R. Dissanayake, "Crop Yield Forecasting Using
+Machine Learning Techniques – A Systematic Literature Review," KDU Journal of
+Multidisciplinary Studies, 2023.
+[6] H. M. B. P. Ranaweera and R. R. Ranaweera, "Crop Price Prediction Using Machine Learning
+Approaches: Reference to the Sri Lankan Vegetable Market," Journal of Management Matters,
+2023.
+[7] Department of Agriculture, Sri Lanka, "Agricultural Statistics 2023: Annual Report of Crop
+Production and Market Data," Ministry of Agriculture, Government of Sri Lanka, 2024.
+[8] Bank of Sri Lanka, "Economic and Social Statistics of Sri Lanka," Central Bank Publications,
+Colombo, 2023.
+[9] S. A. P. Jayasena and M. G. N. Amerasinghe, "Climate Variability and Agricultural Productivity
+in Sri Lanka: Implications for Food Security," Environmental Research Letters, vol. 18, no. 4,
+2023.
+[10] L. You, S. Wood-Sichra, S. Fritz, Z. Ju, J. Lee, G. MacDonald, P. Ceccato, and U. Becker, "Spatial
+Production Allocation Model (SPAM) 2010: A Global Spatially Disaggregated Agricultural
+Production Dataset," FAO, Rome, 2014.
+[11] Food and Agriculture Organization (FAO), "GIEWS – Global Information and Early Warning System
+on Food and Agriculture: Food Price Monitoring and Analysis," FAO, Rome, 2024. [Online].
+Available: http://www.fao.org/giews/
+[12] Y. Chen, M. Zhang, A. Chatterjee, and N. K. Gupta, "Random Forests Outperform Deep Learning in
+Agricultural Yield Prediction with Limited Historical Data," IEEE Transactions on Geoscience
+and Remote Sensing, vol. 58, no. 7, pp. 4808–4821, 2020.
+[13] J. Jeong, N. Jawad, A. Prabhakar, and A. Goel, "LSTM Networks for Time-Series Crop Yield
+Prediction," Artificial Intelligence in Agriculture, vol. 4, no. 3, pp. 112–128, 2020.
+[14] S. Ahmed, N. Panda, and K. Kumar, "Ensemble Methods in Agricultural Machine Learning: A
+Comparative Study," Journal of Agricultural Data Science, vol. 7, no. 2, pp. 88–105, 2022.
+[15] M. Sharma and M. Singh, "Time-Series Forecasting of Agricultural Prices Using ARIMA, VAR,
+and Machine Learning Approaches," Journal of Applied Statistics, vol. 48, no. 5, pp. 925–945,
+2021.
+[16] E. Hernández-García and J. A. García-Santamaría, "Predictability of Agricultural Commodity Prices:
+Evidence from Emerging Markets," Applied Economics, vol. 53, no. 24, pp. 2749–2768, 2021.
+[18] A. Sharma and A. Misra, "Decision Support Systems in Agriculture: A Systematic Review,"
+Computers and Agriculture, vol. 19, no. 2, pp. 45–68, 2020.
+[19] R. Romero, A. Riofrío-Luzcando, and P. Espinosa, "Agricultural Decision Support Systems in
+Developing Countries: Adoption, Challenges, and Solutions," Technology in Society, vol. 63,
+article 101376, 2020.

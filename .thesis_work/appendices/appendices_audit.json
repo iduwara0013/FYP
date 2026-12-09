@@ -1,0 +1,12 @@
+{
+  "output": "D:\\Final year\\FYP\\docs\\Smart_Crop1_With_Test_and_ML_Appendices.docx",
+  "input": "D:\\Final year\\FYP\\docs\\Smart_Crop1_Updated.docx",
+  "input_sha256": "d6686cbc7f792a671f96d815bb94e2bbfa1c5d3eb77f93c2067f12d8ac97646f",
+  "images_before": 36,
+  "images_after": 43,
+  "references_unchanged": true,
+  "code_unchanged": true,
+  "test_cases": 22,
+  "figures": 7,
+  "date": "29 October 2026"
+}

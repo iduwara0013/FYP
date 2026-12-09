@@ -43,6 +43,7 @@ class WhatIfRequest(BaseModel):
     cropId: str
     cultivatedArea: float = Field(1.0, gt=0)
     season: Literal["Yala", "Maha"] = "Yala"
+    year: int = 2026
     location: str = "Kandy"
     district: str = "Kandy"
     hasIrrigation: bool = True

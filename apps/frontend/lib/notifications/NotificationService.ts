@@ -21,6 +21,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
+import Constants from 'expo-constants';
 
 import {
   type AppNotification,
@@ -62,6 +63,7 @@ Notifications.setNotificationHandler({
 type Listener = (notifications: AppNotification[]) => void;
 
 type FirestoreNotification = {
+  pushToken?: string;
   id?: string;
   user_id?: string;
   title?: string;
@@ -93,12 +95,17 @@ let permissionRequested = false;
  * Returns `true` if granted.
  */
 export async function requestNotificationPermission(): Promise<boolean> {
+  if (Platform.OS === 'web') return false;
   if (permissionRequested) {
     const current = await Notifications.getPermissionsAsync();
     return current.granted;
   }
 
   permissionRequested = true;
+
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync('cultivation', { name: 'Crop plans', importance: Notifications.AndroidImportance.HIGH });
+  }
 
   const { status: existing } = await Notifications.getPermissionsAsync();
 
@@ -131,8 +138,8 @@ export async function getExpoPushToken(): Promise<string | null> {
   }
 
   try {
-    const projectId =
-      process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID ?? "smartcrop-fyp";
+    const projectId = process.env.EXPO_PUBLIC_EAS_PROJECT_ID ?? Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
+    if (!projectId) return null;
     const token = (
       await Notifications.getExpoPushTokenAsync({
         projectId,
@@ -374,7 +381,8 @@ export async function fetchNotifications(
       );
 
     if (showNewAlerts) {
-      const newNotifications = mapped.filter((item) => !previousIds.has(item.id));
+      const serverPushIds = new Set(uniqueDocs.filter(doc => !!doc.pushToken).map(doc => doc.id));
+      const newNotifications = mapped.filter((item) => !previousIds.has(item.id) && !serverPushIds.has(item.id));
       for (const notification of newNotifications.slice(0, 3)) {
         try {
           const granted = await requestNotificationPermission();
@@ -512,6 +520,7 @@ export function setupNotificationResponseListener(
         (response.notification.request.content.data as { deepLink?: string })
           ?.deepLink ?? undefined;
       onReceive(deepLink);
+      void Notifications.clearLastNotificationResponseAsync();
     },
   );
 
@@ -522,6 +531,7 @@ export function setupNotificationResponseListener(
         (response.notification.request.content.data as { deepLink?: string })
           ?.deepLink ?? undefined;
       onReceive(deepLink);
+      await Notifications.clearLastNotificationResponseAsync();
     }
   })();
 

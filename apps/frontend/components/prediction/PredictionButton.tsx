@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 import { useFormI18n } from "@/i18n/useFormI18n";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -5,7 +6,6 @@ import React, { useRef } from "react";
 import {
     ActivityIndicator,
     Animated,
-    StyleSheet,
     Text,
     TouchableWithoutFeedback
 } from "react-native";
@@ -83,7 +83,7 @@ export function PredictionButton({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   button: {
     height: 56,
     borderRadius: predictionRadius.pill,

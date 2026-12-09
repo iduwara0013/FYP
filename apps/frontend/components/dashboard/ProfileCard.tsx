@@ -1,6 +1,8 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View, TouchableOpacity } from "react-native";
+import { useFormI18n } from '@/i18n/useFormI18n';
 
 import type { ProfileData } from "../screens/profile-types";
 import {
@@ -22,6 +24,7 @@ type MetaItem = {
 };
 
 export function ProfileCard({ profile, onPress }: ProfileCardProps) {
+  const {tx}=useFormI18n();
   if (!profile) return null;
 
   const isFarmer = profile.role === "farmer";
@@ -90,7 +93,7 @@ export function ProfileCard({ profile, onPress }: ProfileCardProps) {
       ];
 
   return (
-    <View style={[styles.card, { backgroundColor: accentColor }]}>
+    <TouchableOpacity onPress={onPress} activeOpacity={.92} accessibilityRole="button" style={[styles.card, { backgroundColor: accentColor }]}>
       <View style={styles.topRow}>
         <View style={styles.avatarWrap}>
           <MaterialCommunityIcons
@@ -103,7 +106,7 @@ export function ProfileCard({ profile, onPress }: ProfileCardProps) {
           <Text style={styles.name}>{profile.fullName}</Text>
           <View style={styles.roleBadge}>
             <Text style={styles.roleText}>
-              {isFarmer ? "Farmer Profile" : "Buyer Profile"}
+              {tx(isFarmer ? "Farmer Profile" : "Buyer Profile")}
             </Text>
           </View>
         </View>
@@ -126,20 +129,20 @@ export function ProfileCard({ profile, onPress }: ProfileCardProps) {
             />
             <View style={styles.tileText}>
               <Text style={styles.tileLabel} numberOfLines={1}>
-                {item.label}
+                {tx(item.label)}
               </Text>
               <Text style={styles.tileValue} numberOfLines={1}>
-                {item.value}
+                {tx(item.value)}
               </Text>
             </View>
           </View>
         ))}
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   card: {
     borderRadius: dashboardRadius.xl,
     padding: dashboardSpacing.xl,
@@ -195,7 +198,7 @@ const styles = StyleSheet.create({
     gap: dashboardSpacing.sm,
   },
   tile: {
-    flexBasis: "31%",
+    flexBasis: "47%",
     flexGrow: 1,
     flexDirection: "row",
     alignItems: "center",

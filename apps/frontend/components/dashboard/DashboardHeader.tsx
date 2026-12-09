@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import { useTheme } from "../../context/ThemeContext";
 import { useI18n } from "../../i18n";
@@ -111,7 +112,7 @@ export function DashboardHeader({
             <MaterialCommunityIcons
               name="account"
               size={20}
-              color={colors.white}
+              color={colors.primaryContrast}
             />
           </TouchableOpacity>
         </View>
@@ -127,7 +128,7 @@ export function DashboardHeader({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   wrap: {
     marginBottom: dashboardSpacing.lg,
   },
@@ -189,9 +190,9 @@ const styles = StyleSheet.create({
     ...dashboardShadow.soft,
   },
   greeting: {
-    fontSize: 28,
+    fontSize: 26,
     lineHeight: 35,
-    fontWeight: "900",
+    fontWeight: "700",
     letterSpacing: -0.4,
   },
   subtitle: {

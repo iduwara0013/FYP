@@ -39,9 +39,54 @@ def get_candidate_crops(preferred: list[str] | None = None) -> list[str]:
     return crops
 
 
-def _weather_suitability(crop: str, season: str) -> float:
+_COOL_CLIMATE_CROPS = {"carrot", "cabbage", "beetroot", "leeks", "knol-khol", "radish"}
+
+
+def _weather_suitability(
+    crop: str,
+    season: str,
+    weather: dict[str, Any] | None = None,
+    has_irrigation: bool = True,
+) -> float:
+    """Seasonal base suitability adjusted deterministically by live weather when available."""
     catalog = CROP_CATALOG.get(crop) or {}
-    return float(catalog.get("weatherSuitability", {}).get(season, 50.0))
+    score = float(catalog.get("weatherSuitability", {}).get(season, 50.0))
+    if not weather:
+        return round(max(0.0, min(100.0, score)), 1)
+
+    temp = weather.get("temperature_c")
+    humidity = weather.get("humidity_percent")
+    rainfall = weather.get("rainfall_mm")
+    crop_lower = crop.strip().lower()
+
+    if temp is not None:
+        temp_val = float(temp)
+        if crop_lower in _COOL_CLIMATE_CROPS:
+            if 15.0 <= temp_val <= 24.0:
+                score += 6.0
+            elif temp_val >= 31.0:
+                score -= 10.0
+        else:
+            if 22.0 <= temp_val <= 31.0:
+                score += 4.0
+            elif temp_val > 35.0 or temp_val < 16.0:
+                score -= 8.0
+
+    if rainfall is not None:
+        rain_val = float(rainfall)
+        if rain_val > 40.0:
+            score -= 8.0
+        elif rain_val == 0.0 and not has_irrigation:
+            score -= 6.0
+
+    if humidity is not None:
+        hum_val = float(humidity)
+        if hum_val > 92.0:
+            score -= 5.0
+        elif hum_val < 45.0 and not has_irrigation:
+            score -= 5.0
+
+    return round(max(0.0, min(100.0, score)), 1)
 
 
 def _base_stats(crop: str) -> tuple[float, float, float]:
@@ -165,7 +210,14 @@ def score_all_crops(
         price_source = "price-model"
         try:
             price_result = predict_crop_price.invoke(
-                {"crop": crop, "region": region, "season": season, "year": year}
+                {
+                    "crop": crop,
+                    "region": region,
+                    "district": district,
+                    "irrigation": irrigation,
+                    "season": season,
+                    "year": year,
+                }
             )
             price = float(price_result.get("marketPriceRsPerKg", base_price))
             if price != base_price:
@@ -215,7 +267,12 @@ def score_all_crops(
         revenue = scoring.calculate_expected_revenue(
             predicted_yield, land_area_ha, price
         )
-        weather_suitability = _weather_suitability(crop, season)
+        weather_suitability = _weather_suitability(
+            crop,
+            season,
+            weather=weather,
+            has_irrigation=has_irrigation,
+        )
 
         risk_score = 0.0
         if farmer_count >= 30 or (demand > 0 and gap < 0):
@@ -261,6 +318,7 @@ def score_all_crops(
                 "marketPrice": round(price, 2),
                 "expectedDemand": round(demand, 1),
                 "expectedSupply": round(supply, 1),
+                "farmerCount": farmer_count,
                 "demandGap": round(gap, 1),
                 "expectedGrossRevenue": round(revenue.expected_gross_revenue, 2),
                 "competitionLevel": competition.level,

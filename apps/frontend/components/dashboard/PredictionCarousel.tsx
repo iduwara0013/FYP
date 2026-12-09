@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
 
 import {
@@ -81,7 +82,7 @@ export function PredictionCarousel({ items }: PredictionCarouselProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   row: {
     gap: dashboardSpacing.md,
     paddingBottom: dashboardSpacing.sm,

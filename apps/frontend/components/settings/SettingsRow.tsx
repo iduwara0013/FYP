@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import { useTheme } from "../../context/ThemeContext";
 
@@ -82,7 +83,7 @@ export function SettingsRow({
   return <View style={rowStyle}>{content}</View>;
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   row: {
     flexDirection: "row",
     alignItems: "center",

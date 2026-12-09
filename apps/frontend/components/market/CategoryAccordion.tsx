@@ -1,8 +1,8 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useEffect, useRef } from "react";
 import {
     Animated,
-    StyleSheet,
     Text,
     TouchableOpacity,
     View,
@@ -146,7 +146,7 @@ function ProductRow({ entry, onPress }: ProductRowProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   wrap: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,

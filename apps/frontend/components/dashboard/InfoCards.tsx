@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
 
 import {
@@ -186,7 +187,7 @@ export function DashboardFarmSummaryCard({ tiles }: FarmSummaryCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   marketCard: {
     backgroundColor: dashboardColors.card,
     borderRadius: dashboardRadius.lg,

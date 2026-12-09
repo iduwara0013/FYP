@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 import React, {
   useCallback,
   useEffect,
@@ -11,8 +12,7 @@ import {
   RefreshControl,
   SafeAreaView,
   ScrollView,
-  StyleSheet,
-} from "react-native";
+  } from "react-native";
 
 import { useTheme } from "../../context/ThemeContext";
 import { useI18n } from "../../i18n";
@@ -566,7 +566,7 @@ export function BuyerHomeScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   container: {
     flex: 1,
   },

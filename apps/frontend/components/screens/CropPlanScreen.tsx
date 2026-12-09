@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * CropPlanScreen — A synthesized growing plan for the crop the farmer chose
  * in the recommendation chatbot / screen.
@@ -12,7 +13,6 @@ import {
   ActivityIndicator,
   PanResponder,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -227,7 +227,7 @@ export function CropPlanScreen({ profile, plan, onBack, alreadySaved = false }: 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   page: { flex: 1, backgroundColor: predictionColors.background },
   header: {
     flexDirection: "row",

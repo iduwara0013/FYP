@@ -91,6 +91,7 @@ export type WhatIfRequest = {
   cropId: string;
   cultivatedArea: number;
   season: "Yala" | "Maha";
+  year?: number;
   location: string;
   district: string;
   hasIrrigation: boolean;

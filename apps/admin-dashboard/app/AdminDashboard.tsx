@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { type LiveData, type MarketEntry, type MarketResponse, loadAdminData, number, text } from "../lib/api";
+import { SupplyDemandChart } from "./SupplyDemandChart";
 
 const navItems = ["Overview", "Farmers", "Buyers", "Crop plans", "Predictions", "Market prices", "AI monitoring", "Audit log"];
 export function AdminDashboard() {
@@ -12,6 +13,7 @@ export function AdminDashboard() {
   const [data, setData] = useState<LiveData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [autoRefresh, setAutoRefresh] = useState(false);
   const refresh = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -36,6 +38,11 @@ export function AdminDashboard() {
     const frame = requestAnimationFrame(() => void refresh());
     return () => cancelAnimationFrame(frame);
   }, [refresh]);
+  useEffect(() => {
+    if (!autoRefresh) return;
+    const timer = setInterval(() => void refresh(), 10_000);
+    return () => clearInterval(timer);
+  }, [autoRefresh, refresh]);
   const toggleTheme = () => setDark((value) => {
     localStorage.setItem("smartcrop-admin-theme", value ? "light" : "dark");
     return !value;
@@ -59,9 +66,17 @@ export function AdminDashboard() {
     {menuOpen && <button className="scrim" aria-label="Close menu" onClick={() => setMenuOpen(false)} />}
     <main>
       <header><button className="menu-button" onClick={() => setMenuOpen(true)} aria-label="Open navigation">☰</button><div><p className="eyebrow">AGRILANKA OPERATIONS</p><h1>{section === "Overview" ? "Good morning, Admin" : section}</h1><p>{section === "Overview" ? "Live information from AgriLanka services." : `Review AgriLanka ${section.toLowerCase()}.`}</p></div><div className="header-actions"><button onClick={refresh} aria-label="Refresh live data">↻</button><button onClick={toggleTheme} aria-label="Toggle color theme">{dark ? "☀" : "☾"}</button><span className={error ? "live service-error" : "live"}><i />{error ? "Service unavailable" : loading ? "Refreshing…" : "Live data"}</span></div></header>
-      {error && <div className="error-banner" role="alert"><span>!</span><p><strong>Could not load real data</strong>{error}</p><button onClick={refresh}>Try again</button></div>}
+      {error && <div className="error-banner" role="alert"><span>!</span><div className="error-copy"><strong>Some services are unavailable</strong><p>You can review available information while we reconnect to the remaining data sources.</p><details><summary>Connection details</summary><p>{error}</p></details></div><button onClick={refresh}>Try again</button></div>}
       {section !== "Overview" ? (section === "Market prices" ? <MarketPricesView market={data?.market} loading={loading} onRefresh={refresh} /> : <ManagementView section={section} records={liveRecords} loadedAt={data?.loadedAt} loading={loading} />) : <>
       <section className="metrics" aria-label="Key metrics">{metrics.map((metric) => <article className="metric-card" key={metric.label}><div className={`metric-icon ${metric.tone}`}>{metric.icon}</div><div><p>{metric.label}</p><strong>{metric.value}</strong><span className={metric.tone}>{metric.delta}</span></div></article>)}</section>
+      <SupplyDemandChart
+        cropPlans={data?.cropPlans ?? []}
+        loading={loading}
+        autoRefresh={autoRefresh}
+        onToggleAutoRefresh={() => setAutoRefresh((value) => !value)}
+        onRefresh={refresh}
+        onOpenPlans={() => setSection("Crop plans")}
+      />
       <section className="dashboard-grid">
         <article className="panel demand-panel"><div className="panel-heading"><div><span className="section-label">LIVE HARTI FEED</span><h2>Current market snapshot</h2><p className="snapshot-subtitle">Wholesale price range per kg</p></div><button className="snapshot-view-all" onClick={() => setSection("Market prices")}>View all <span>→</span></button></div><div className="snapshot-market-head"><span>Commodity</span><span>Pettah</span><span>Marandagahamula</span></div><div className="market-snapshot">{marketEntries.length ? marketEntries.map((entry, index) => <button className="market-live-row" key={`${entry.name}-${index}`} onClick={() => setSection("Market prices")}><span className={`product-avatar ${entry.category}`}>{entry.name.slice(0,1)}</span><span className="snapshot-product"><strong>{entry.name.replace(/\s*-\s*$/, "")}</strong><small>{categoryInfo[entry.category].label} · Row {entry.rowNumber ?? "—"}</small></span><span className="snapshot-quote"><strong>{entry.pettah ? `Rs. ${formatPrice(entry.pettah.average)}` : "—"}</strong><small>{entry.pettah ? `${formatPrice(entry.pettah.low)}–${formatPrice(entry.pettah.high)}` : "Not quoted"}</small></span><span className="snapshot-quote"><strong>{entry.marandagahamula ? `Rs. ${formatPrice(entry.marandagahamula.average)}` : "—"}</strong><small>{entry.marandagahamula ? `${formatPrice(entry.marandagahamula.low)}–${formatPrice(entry.marandagahamula.high)}` : "Not quoted"}</small></span><span className="row-arrow">›</span></button>) : <Empty message={loading ? "Loading HARTI prices…" : "No live market entries returned."} />}</div><div className="insight"><span>ⓘ</span><p><strong>{data?.market.success ? "Live source connected" : "Source status"}</strong>{data?.market.bulletinDate ? `Showing HARTI bulletin dated ${data.market.bulletinDate}. Select View all for every commodity and bulletin details.` : "Waiting for HARTI bulletin metadata."}</p></div></article>
         <article className="panel health-panel"><div className="panel-heading"><div><span className="section-label">INFRASTRUCTURE</span><h2>System health</h2></div><span className={error ? "healthy unhealthy" : "healthy"}>● {error ? "Unavailable" : "Connected"}</span></div>{[["Spring API", data?.springHealth.status === "ok" ? "Operational" : "Unavailable", "REST + Firestore"],["AI service", data?.agentHealth.status === "ok" ? "Operational" : "Unavailable", data?.agentHealth.service ?? "FastAPI"],["LLM", data?.agentHealth.llm?.enabled ? "Configured" : "Not configured", data?.agentHealth.llm?.provider ?? "No provider"],["HARTI feed", data?.market.success ? "Updated" : "Unavailable", data?.market.fetchedAt ? new Date(data.market.fetchedAt).toLocaleString() : "No timestamp"],["Price model", data?.priceModel.ready ? "Ready" : "Collecting data", data?.priceModel.trainedAt ? `MAE Rs. ${data.priceModel.validationMae ?? "—"} · ${new Date(data.priceModel.trainedAt).toLocaleDateString()}` : "Waiting for enough archived bulletins"]].map(([name,status,detail],i) => <div className="health-row" key={name}><span className={`service-icon s${i}`}>{["S","✦","L","H","P"][i]}</span><span><strong>{name}</strong><small>{detail}</small></span><em><i />{status}</em></div>)}<button className="outline-button" onClick={refresh}>Refresh health checks</button></article>

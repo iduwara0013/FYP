@@ -97,6 +97,7 @@ async function putJson<T>(path: string, payload: unknown): Promise<T> {
 }
 
 export type SavedCropPlan = {
+  cultivation?: import('./cultivation').CultivationPlan;
   id: string;
   farmerId: string;
   cropId?: string;
@@ -111,7 +112,16 @@ export type SavedCropPlan = {
   status?: string;
   syncStatus?: string;
   createdAt?: string;
+  cancelledAt?: string;
 };
+
+export async function cancelCropPlan(planId: string, farmerId: string) {
+  return putJson<{ id: string; status: string }>(`/api/collections/cropPlans/${encodeURIComponent(planId)}/cancel`, { farmerId });
+}
+
+export async function saveCultivation(planId: string, farmerId: string, cultivation: import('./cultivation').CultivationPlan) {
+  return putJson(`/api/collections/cropPlans/${encodeURIComponent(planId)}/cultivation`, { farmerId, cultivation });
+}
 
 /** Return only plans belonging to the signed-in farmer. */
 export async function getCropPlansForFarmer(

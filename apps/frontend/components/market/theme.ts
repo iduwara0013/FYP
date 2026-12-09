@@ -1,3 +1,4 @@
+import { premiumShadow } from "@/theme/premium";
 import { AppColors, darkColors, lightColors } from "../../theme/theme";
 
 export function getMarketColors(isDark: boolean): AppColors {
@@ -45,22 +46,7 @@ export const radius = {
   pill: 999,
 } as const;
 
-export const shadow = {
-  card: {
-    shadowColor: "#000",
-    shadowOpacity: 0.06,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 3,
-  },
-  soft: {
-    shadowColor: "#000",
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
-  },
-} as const;
+export const shadow = { card: premiumShadow(true), soft: premiumShadow() };
 
 export const typography = {
   title: { fontSize: 28, fontWeight: "800" as const, color: colors.text },

@@ -1,7 +1,8 @@
+import { premiumStyles } from "@/theme/premium";
 import { useFormI18n } from "@/i18n/useFormI18n";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, Text, View } from "react-native";
+import { Animated, Text, View } from "react-native";
 
 import type { FarmPrediction } from "../../lib/prediction-api";
 import {
@@ -200,7 +201,7 @@ export function ResultCard({ result }: ResultCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   successBanner: {
     flexDirection: "row",
     alignItems: "center",

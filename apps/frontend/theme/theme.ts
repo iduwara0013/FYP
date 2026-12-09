@@ -1,3 +1,5 @@
+import type { ViewStyle } from "react-native";
+import { premiumShadow } from "./premium";
 /**
  * Smart Crop Forecasting — Centralized Theme System
  * Light/dark palettes, spacing, radius, typography, shadows.
@@ -83,73 +85,73 @@ export type AppColors = {
 };
 
 export const lightColors: AppColors = {
-  background: "#F7F8FA",
-  backgroundAlt: "#EEF2F4",
+  background: "#F6F5F0",
+  backgroundAlt: "#EFEEE7",
   surface: "#FFFFFF",
-  surfaceSecondary: "#F0F5F4",
-  text: "#10211F",
-  textSecondary: "#405955",
-  textMuted: "#71817E",
+  surfaceSecondary: "#F0F3EC",
+  text: "#172D25",
+  textSecondary: "#52665C",
+  textMuted: "#6D7E73",
   textInverted: "#FFFFFF",
-  primary: "#0F766E",
-  primaryDark: "#0B514C",
-  primaryLight: "#4CB5AA",
-  primarySoft: "#DDF4F1",
+  primary: "#1B5A42",
+  primaryDark: "#123F30",
+  primaryLight: "#408561",
+  primarySoft: "#E5F0E5",
   primaryContrast: "#FFFFFF",
-  secondary: "#4F46E5",
-  secondarySoft: "#E9E8FF",
-  accent: "#E58A13",
-  accentSoft: "#FFF0D5",
-  ai: "#7C3AED",
-  aiSoft: "#F0E8FF",
-  crop: "#16A36A",
-  cropSoft: "#DDF7EA",
-  yield: "#16A36A",
-  revenue: "#0F766E",
-  risk: "#E58A13",
-  riskSoft: "#FFF0D5",
-  competition: "#7C3AED",
-  competitionSoft: "#F0E8FF",
-  demand: "#2563EB",
-  demandSoft: "#E3EDFF",
-  supply: "#0891B2",
-  supplySoft: "#DDF6FA",
-  border: "#DDE5E4",
-  borderStrong: "#9AAEAA",
-  success: "#16A36A",
-  successSoft: "#DDF7EA",
-  danger: "#DC4C4C",
-  dangerSoft: "#FDE7E7",
-  warning: "#D97706",
-  warningSoft: "#FFF0D5",
-  info: "#2563EB",
-  infoSoft: "#E3EDFF",
-  weather: "#0284C7",
-  weatherSoft: "#E0F3FE",
-  market: "#E58A13",
-  marketSoft: "#FFF0D5",
-  prediction: "#7C3AED",
-  predictionSoft: "#F0E8FF",
-  tips: "#0F766E",
-  tipsSoft: "#DDF4F1",
-  news: "#4F46E5",
-  newsSoft: "#E9E8FF",
-  marketUp: "#16A36A",
-  marketUpSoft: "#DDF7EA",
-  marketDown: "#DC4C4C",
-  marketDownSoft: "#FDE7E7",
-  marketFlat: "#71817E",
-  marketFlatSoft: "#EEF2F4",
-  weatherGood: "#16A36A",
-  weatherGoodSoft: "#DDF7EA",
-  weatherWarning: "#D97706",
-  weatherDanger: "#DC4C4C",
-  recommendation: "#0F766E",
-  recommendationSoft: "#DDF4F1",
-  aiBackground: "#F6F1FF",
-  positive: "#16A36A",
-  negative: "#DC4C4C",
-  neutral: "#71817E",
+  secondary: "#77613F",
+  secondarySoft: "#F1EBDF",
+  accent: "#AE7930",
+  accentSoft: "#F8EEDB",
+  ai: "#626B82",
+  aiSoft: "#ECEEF4",
+  crop: "#34805B",
+  cropSoft: "#E4F1E8",
+  yield: "#34805B",
+  revenue: "#1B5A42",
+  risk: "#AE7930",
+  riskSoft: "#F8EEDB",
+  competition: "#626B82",
+  competitionSoft: "#ECEEF4",
+  demand: "#3E718C",
+  demandSoft: "#E8F0F4",
+  supply: "#4B7F83",
+  supplySoft: "#E7F0EE",
+  border: "#E0E5DA",
+  borderStrong: "#A9B8AB",
+  success: "#34805B",
+  successSoft: "#E4F1E8",
+  danger: "#BD4F48",
+  dangerSoft: "#FBECE8",
+  warning: "#A76D24",
+  warningSoft: "#F8EEDB",
+  info: "#3E718C",
+  infoSoft: "#E8F0F4",
+  weather: "#3E718C",
+  weatherSoft: "#E8F0F4",
+  market: "#AE7930",
+  marketSoft: "#F8EEDB",
+  prediction: "#626B82",
+  predictionSoft: "#ECEEF4",
+  tips: "#1B5A42",
+  tipsSoft: "#E5F0E5",
+  news: "#77613F",
+  newsSoft: "#F1EBDF",
+  marketUp: "#34805B",
+  marketUpSoft: "#E4F1E8",
+  marketDown: "#BD4F48",
+  marketDownSoft: "#FBECE8",
+  marketFlat: "#6D7E73",
+  marketFlatSoft: "#EFEEE7",
+  weatherGood: "#34805B",
+  weatherGoodSoft: "#E4F1E8",
+  weatherWarning: "#A76D24",
+  weatherDanger: "#BD4F48",
+  recommendation: "#1B5A42",
+  recommendationSoft: "#E5F0E5",
+  aiBackground: "#F1F2ED",
+  positive: "#34805B",
+  negative: "#BD4F48",
+  neutral: "#6D7E73",
   white: "#FFFFFF",
   black: "#000000",
   overlay: "rgba(8, 27, 25, 0.48)",
@@ -160,25 +162,25 @@ export const lightColors: AppColors = {
 };
 
 export const darkColors: AppColors = {
-  background: "#071312",
-  backgroundAlt: "#0B1D1B",
-  surface: "#102522",
-  surfaceSecondary: "#17312D",
-  text: "#F2FAF8",
-  textSecondary: "#BBD0CC",
-  textMuted: "#829B96",
+  background: "#0B1712",
+  backgroundAlt: "#112219",
+  surface: "#162A20",
+  surfaceSecondary: "#20372B",
+  text: "#F1F5EC",
+  textSecondary: "#C0D0C0",
+  textMuted: "#8FA58F",
   textInverted: "#FFFFFF",
-  primary: "#42D3C5",
-  primaryDark: "#0F766E",
-  primaryLight: "#86E9DF",
-  primarySoft: "rgba(66, 211, 197, 0.16)",
+  primary: "#9CD5AF",
+  primaryDark: "#1B5A42",
+  primaryLight: "#B9E1C4",
+  primarySoft: "rgba(156, 213, 175, 0.12)",
   primaryContrast: "#05201D",
-  secondary: "#9B96FF",
-  secondarySoft: "rgba(155, 150, 255, 0.16)",
-  accent: "#F5B64A",
-  accentSoft: "rgba(245, 182, 74, 0.16)",
-  ai: "#C09BFF",
-  aiSoft: "rgba(192, 155, 255, 0.16)",
+  secondary: "#D5BD8C",
+  secondarySoft: "rgba(213, 189, 140, 0.12)",
+  accent: "#DBB56E",
+  accentSoft: "rgba(219, 181, 110, 0.12)",
+  ai: "#B8BDD4",
+  aiSoft: "rgba(184, 189, 212, 0.12)",
   crop: "#65C486",
   cropSoft: "rgba(101, 196, 134, 0.16)",
   yield: "#65C486",
@@ -191,8 +193,8 @@ export const darkColors: AppColors = {
   demandSoft: "rgba(115, 184, 230, 0.16)",
   supply: "#69B6A0",
   supplySoft: "rgba(105, 182, 160, 0.16)",
-  border: "#24423D",
-  borderStrong: "#50736D",
+  border: "#30473A",
+  borderStrong: "#5B7966",
   success: "#65C486",
   successSoft: "rgba(101, 196, 134, 0.16)",
   danger: "#F08080",
@@ -223,7 +225,7 @@ export const darkColors: AppColors = {
   weatherDanger: "#F08080",
   recommendation: "#65C486",
   recommendationSoft: "rgba(101, 196, 134, 0.16)",
-  aiBackground: "#171C2B",
+  aiBackground: "#202D27",
   positive: "#65C486",
   negative: "#F08080",
   neutral: "#91A596",
@@ -249,7 +251,7 @@ export const spacing = {
 } as const;
 export type Spacing = typeof spacing;
 
-export const radius = { sm: 10, md: 14, lg: 18, xl: 24, pill: 999 } as const;
+export const radius = { sm: 12, md: 16, lg: 22, xl: 28, pill: 999 } as const;
 export type Radius = typeof radius;
 
 export type FontWeight = "900" | "800" | "700" | "600" | "500" | "400";
@@ -301,40 +303,10 @@ export function createTypography(_colors: AppColors): Typography {
   };
 }
 
-export type Shadows = {
-  card: {
-    shadowColor: string;
-    shadowOpacity: number;
-    shadowRadius: number;
-    shadowOffset: { width: number; height: number };
-    elevation: number;
-  };
-  soft: {
-    shadowColor: string;
-    shadowOpacity: number;
-    shadowRadius: number;
-    shadowOffset: { width: number; height: number };
-    elevation: number;
-  };
-};
+export type Shadows = { card: ViewStyle; soft: ViewStyle };
 
 export function createShadows(colors: AppColors): Shadows {
-  return {
-    card: {
-      shadowColor: colors.shadow,
-      shadowOpacity: colors.shadowOpacity,
-      shadowRadius: 18,
-      shadowOffset: { width: 0, height: 7 },
-      elevation: 3,
-    },
-    soft: {
-      shadowColor: colors.shadow,
-      shadowOpacity: colors.shadowOpacity * 0.7,
-      shadowRadius: 10,
-      shadowOffset: { width: 0, height: 5 },
-      elevation: 3,
-    },
-  };
+  return { card: premiumShadow(true, colors === darkColors), soft: premiumShadow(false, colors === darkColors) };
 }
 
 export type AppTheme = {

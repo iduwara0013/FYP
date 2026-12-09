@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -464,7 +465,7 @@ function MetaRow({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   overlay: {
     flex: 1,
     justifyContent: "flex-end",

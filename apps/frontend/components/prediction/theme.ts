@@ -1,3 +1,4 @@
+import { premiumShadow } from "@/theme/premium";
 import { AppColors, darkColors, lightColors } from "../../theme/theme";
 
 export function getPredictionColors(isDark: boolean): AppColors {
@@ -74,19 +75,4 @@ export const predictionRadius = {
   pill: 999,
 } as const;
 
-export const predictionShadow = {
-  card: {
-    shadowColor: "#193642",
-    shadowOpacity: 0.07,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 4,
-  },
-  soft: {
-    shadowColor: "#193642",
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 3,
-  },
-} as const;
+export const predictionShadow = { card: premiumShadow(true), soft: premiumShadow() };

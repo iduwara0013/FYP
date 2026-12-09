@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * ChatBot — A small crop-recommendation chatbot for the AI Recommendation screen.
  *
@@ -15,7 +16,6 @@ import {
   ActivityIndicator,
   FlatList,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -198,7 +198,7 @@ export function ChatBot({ profile, seedOptions, onSelectCrop }: ChatBotProps) {
   );
   }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   container: {
     backgroundColor: predictionColors.card,
     borderRadius: predictionRadius.lg,

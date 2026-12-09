@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, TextInput, TouchableOpacity, View } from "react-native";
+import { TextInput, TouchableOpacity, View } from "react-native";
 
 import { colors, radius, shadow, spacing } from "./theme";
 
@@ -43,7 +44,7 @@ export function SearchBar({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   container: {
     flexDirection: "row",
     alignItems: "center",

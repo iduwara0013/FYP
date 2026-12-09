@@ -1,10 +1,10 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import {
   ActivityIndicator,
   FlatList,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -39,10 +39,10 @@ export function BuyerHeader({
   onSettings,
   unreadCount = 0,
 }: BuyerHeaderProps) {
-  const { colors } = useTheme().theme;
+  const { colors, isDark } = useTheme().theme;
   return (
     <LinearGradient
-      colors={[colors.secondary, colors.primary]}
+      colors={isDark ? [colors.primaryDark, '#3D4329'] : [colors.secondary, colors.primary]}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={styles.hero}
@@ -700,7 +700,7 @@ export function SectionTitle({ title }: { title: string }) {
 /* Styles                                                               */
 /* ------------------------------------------------------------------ */
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   hero: {
     borderRadius: buyerRadius.xl,
     padding: buyerSpacing.xl,

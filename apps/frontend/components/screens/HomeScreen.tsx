@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 import React, {
   useCallback,
   useEffect,
@@ -11,7 +12,10 @@ import {
   Easing,
   RefreshControl,
   ScrollView,
-  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -36,6 +40,8 @@ import { dashboardSpacing } from "../dashboard/theme";
 import { ProfileData } from "./profile-types";
 import { fetchWeatherForCoordinates } from "../../lib/weather";
 import { getCropPlansForFarmer, getLiveMarketPrices, type SavedCropPlan } from "../../lib/spring-api";
+import { cultivationProgress, growthStage, fieldToday, daysBetween } from '@/lib/cultivation';
+import { useFormI18n } from '@/i18n/useFormI18n';
 
 const farmerActionCards: QuickAction[] = [
   {
@@ -135,6 +141,7 @@ type HomeScreenProps = {
   onYieldPrediction?: () => void;
     onCropRecommendation?: () => void;
   onGrowingPlan?: () => void;
+  onOpenCropPlan?: (plan:SavedCropPlan)=>void;
   onNotifications?: () => void;
   onSettings?: () => void;
   onFarmTools?: () => void;
@@ -184,6 +191,7 @@ export function HomeScreen({
   onYieldPrediction,
     onCropRecommendation,
   onGrowingPlan,
+  onOpenCropPlan,
   onNotifications,
   onSettings,
   onFarmTools,
@@ -192,7 +200,10 @@ export function HomeScreen({
 }: HomeScreenProps) {
   const { theme } = useTheme();
   const { colors } = theme;
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const {tx}=useFormI18n();
+  const wideLayout=useWindowDimensions().width>=900;
+  const planCopy=(en:string,si:string)=>language==='si'?si:en;
   const isFarmer = profile?.role !== "buyer";
   const cardOpacity = useRef(new Animated.Value(0)).current;
   const cardOffset = useRef(new Animated.Value(12)).current;
@@ -465,8 +476,10 @@ export function HomeScreen({
           />
         </Animated.View>
 
-        <ProfileCard profile={profile} onPress={() => onProfile?.()} />
+        <View style={{flexDirection:wideLayout?'row':'column',gap:wideLayout?20:0}}>
+        <View style={{flex:wideLayout?1:undefined,minWidth:0}}><ProfileCard profile={profile} onPress={() => onProfile?.()} /></View>
 
+        <View style={{flex:wideLayout?1:undefined,minWidth:0}}>
         <WeatherCard
           region={weatherState?.locationName ?? weatherRegion}
           loading={weatherLoading}
@@ -480,6 +493,7 @@ export function HomeScreen({
           onRefresh={handleWeatherPress}
           onPress={onWeatherUpdate ?? handleWeatherPress}
         />
+        </View></View>
 
         <SectionTitle title={t("quickActions")} />
         <QuickActionGrid
@@ -492,6 +506,20 @@ export function HomeScreen({
           onLearnMore={() => onCropRecommendation?.()}
         />
 
+        {isFarmer ? <View style={{marginVertical:16}}>
+          <SectionTitle title={planCopy('My crop plans','මගේ වගා සැලසුම්')} actionLabel={t('viewAll')} onAction={onGrowingPlan}/>
+          {cropPlans.filter(p=>!p.cultivation?.harvest && (p.status??'active')==='active').slice(0,3).map(p=>{
+            const next=p.cultivation?.activities.find(a=>a.status==='pending');
+            return <TouchableOpacity key={p.id} onPress={()=>onOpenCropPlan?.(p)} style={{backgroundColor:colors.surface,borderRadius:20,padding:18,marginBottom:10,borderWidth:1,borderColor:colors.border}}>
+              <Text style={{fontSize:18,fontWeight:'800',color:colors.text}}>{tx(p.cropName)}</Text>
+              <Text style={{color:colors.textSecondary,marginTop:6}}>{p.cultivation?.plotName||p.location} · {p.cultivation?growthStage(p.cultivation)[language]:planCopy('Set up your calendar','ඔබේ කාලසටහන සකසන්න')}</Text>
+              {p.cultivation?<Text style={{color:colors.primary,marginTop:8}}>{cultivationProgress(p.cultivation)}% · {Math.max(0,daysBetween(fieldToday(),p.cultivation.harvestDate))} {planCopy('days to harvest','අස්වැන්නට දින')}</Text>:null}
+              {next?<Text style={{color:colors.text,marginTop:8}}>{next.title[language]} · {next.dueDate} · {next.time}</Text>:null}
+              <Text style={{color:colors.primary,fontWeight:'700',marginTop:10}}>{planCopy('Open crop plan →','වගා සැලැස්ම විවෘත කරන්න →')}</Text>
+            </TouchableOpacity>;
+          })}
+          {!cropPlans.length?<TouchableOpacity onPress={onCropRecommendation} style={{padding:18,backgroundColor:colors.surface,borderRadius:18}}><Text style={{color:colors.primary}}>{planCopy('Choose a recommended crop to start your plan','සැලැස්ම ඇරඹීමට නිර්දේශිත බෝගයක් තෝරන්න')}</Text></TouchableOpacity>:null}
+        </View>:null}
         {marketPreviewItems.length > 0 ? <>
           <SectionTitle title={t("marketPrices")} actionLabel={t("viewAll")} onAction={onMarketPrices} />
           <MarketPreviewCard items={marketPreviewItems} updatedLabel={marketUpdatedLabel} onViewReport={() => onMarketPrices?.()} />
@@ -508,7 +536,7 @@ export function HomeScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   container: {
     flex: 1,
   },

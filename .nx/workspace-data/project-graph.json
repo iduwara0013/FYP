@@ -14751,22 +14751,22 @@
     "frontend": [
       {
         "source": "frontend",
-        "target": "npm:react",
-        "type": "static"
-      },
-      {
-        "source": "frontend",
-        "target": "npm:react-native",
-        "type": "static"
-      },
-      {
-        "source": "frontend",
         "target": "npm:expo-router",
         "type": "static"
       },
       {
         "source": "frontend",
+        "target": "npm:react",
+        "type": "static"
+      },
+      {
+        "source": "frontend",
         "target": "npm:expo-image",
+        "type": "static"
+      },
+      {
+        "source": "frontend",
+        "target": "npm:react-native",
         "type": "static"
       },
       {
@@ -14782,6 +14782,11 @@
       {
         "source": "frontend",
         "target": "npm:react-native-reanimated",
+        "type": "static"
+      },
+      {
+        "source": "frontend",
+        "target": "npm:react-native-safe-area-context",
         "type": "static"
       },
       {
@@ -14812,11 +14817,6 @@
       {
         "source": "frontend",
         "target": "npm:expo-haptics",
-        "type": "static"
-      },
-      {
-        "source": "frontend",
-        "target": "npm:react-native-safe-area-context",
         "type": "static"
       },
       {
@@ -14857,6 +14857,11 @@
       {
         "source": "frontend",
         "target": "npm:expo",
+        "type": "static"
+      },
+      {
+        "source": "frontend",
+        "target": "npm:expo-constants",
         "type": "static"
       },
       {
@@ -37271,5 +37276,5 @@
   },
   "version": "6.0",
   "errors": [],
-  "computedAt": 1789360351353
+  "computedAt": 1792989283314
 }

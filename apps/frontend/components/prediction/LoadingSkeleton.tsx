@@ -1,5 +1,6 @@
+import { premiumStyles } from "@/theme/premium";
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, View } from "react-native";
+import { Animated, View } from "react-native";
 
 import { predictionRadius, predictionSpacing } from "./theme";
 
@@ -39,7 +40,7 @@ export function PredictionLoadingSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   wrap: {
     gap: predictionSpacing.lg,
   },

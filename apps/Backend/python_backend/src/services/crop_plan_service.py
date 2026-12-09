@@ -32,6 +32,24 @@ def _now_iso() -> str:
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
 
+def normalize_crop_key(value: str | None) -> str:
+    """Normalize crop IDs/names so 'Red pumpkin' and 'red-pumpkin' always match."""
+    text = str(value or "").strip().lower().replace("-", " ").replace("_", " ")
+    return " ".join(text.split())
+
+
+def _plan_matches_crop(plan: dict[str, Any], crop: str) -> bool:
+    target = normalize_crop_key(crop)
+    if not target:
+        return False
+    candidates = (
+        plan.get("cropId"),
+        plan.get("cropName"),
+        plan.get("crop"),
+    )
+    return any(normalize_crop_key(c) == target for c in candidates if c)
+
+
 def get_planned_supply(
     crop: str, season: str, year: int, location: str | None = None
 ) -> dict[str, Any]:
@@ -57,7 +75,8 @@ def get_planned_supply(
     matched = [
         plan
         for plan in plans
-        if str(plan.get("cropId", "")).lower() == str(crop).lower()
+        if _plan_matches_crop(plan, crop)
+        and plan.get("status", "active") == "active"
         and plan.get("season") == season
         and int(plan.get("year") or 0) == int(year)
     ]

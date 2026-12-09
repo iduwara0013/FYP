@@ -1,0 +1,1286 @@
+[
+  {
+    "index": 23,
+    "before": "Farmers make production decisions weeks or months before they know the conditions at harvest. Weather forecasts and current wholesale prices help, but they do not show how a farmer's intended cultivation compares with planned supply or possible demand. This research develops AgriLanka, a mobile-oriented information-technology framework that combines crop forecasting and market coordination in one workflow for Sri Lankan farmers, buyers and administrators.",
+    "after": "Farmers choose crops before knowing harvest conditions. Weather forecasts and current prices help, but do not compare intended cultivation with planned supply and possible demand. This research develops AgriLanka, a mobile information-technology framework connecting crop forecasting and market coordination for Sri Lankan farmers, buyers and administrators.",
+    "saved": 17
+  },
+  {
+    "index": 24,
+    "before": "AgriLanka uses an Expo and React Native client, a Spring Boot operational API, Flask prediction services, a FastAPI recommendation service and Cloud Firestore. Two XGBoost pipelines estimate farm production and baseline price from crop and farm context. Deterministic scoring combines yield, price, estimated demand, planned supply, competition, weather suitability, revenue and risk. Once a farmer selects a recommendation, it becomes a cultivation plan with preparation tasks, fertilizer review dates, weather-aware irrigation advice and reminders through harvest. Buyer discovery and trade workflows help farmers connect with potential market participants.",
+    "after": "AgriLanka combines an Expo/React Native client, Spring Boot operational API, Flask prediction services, FastAPI recommendations and Cloud Firestore. Two XGBoost pipelines estimate production and baseline price. Deterministic scoring combines yield, price, demand, planned supply, competition, weather, revenue and risk. Selected recommendations become cultivation plans with preparation, fertilizer review, weather-aware irrigation and harvest reminders. Discovery and trade workflows connect farmers with buyers.",
+    "saved": 27
+  },
+  {
+    "index": 25,
+    "before": "The evaluation uses repository inspection, automated component and calendar checks, bilingual translation checks, backend unit tests and recorded model holdout results. The recorded synthetic holdout gives production R-squared of 0.9102 and price R-squared of 0.9691. These results show how well the models fit the synthetic dataset. They do not establish the same accuracy on observed farms or end-to-end revenue accuracy. Demand is still a production-derived proxy, and planned supply covers participating users rather than the whole market.",
+    "after": "Evaluation combines repository inspection, automated component and calendar checks, translation checks, backend unit tests and recorded model results. Synthetic holdout R-squared is 0.9102 for production and 0.9691 for price. These describe synthetic fit, not observed-farm or end-to-end revenue accuracy. Demand remains a production-derived proxy; planned supply covers participating users.",
+    "saved": 28
+  },
+  {
+    "index": 26,
+    "before": "The research demonstrates an integrated decision-support artifact that connects recommendations with cultivation activities. It does not establish that AgriLanka reduces national price volatility or improves farmer income. Further work needs to validate forecasts against observed farm records, align demand and supply by geographic scale and harvest period, evaluate the interface with farmers, and strengthen identity and access controls before public deployment.",
+    "after": "The artifact connects recommendations with cultivation activities. Improved farmer income or reduced national price volatility has not been established. Further work requires observed-farm validation, comparable demand and supply periods and locations, farmer usability studies and stronger access controls.",
+    "saved": 23
+  },
+  {
+    "index": 30,
+    "before": "I thank my supervisor, Dr. (Maj) RMM Pradeep (Retd), for supervising this project. I also acknowledge the University and programme staff, the public institutions whose agricultural information informed the work, and the maintainers of the software libraries used to build the prototype.",
+    "after": "I thank my supervisor, Dr. (Maj) RMM Pradeep (Retd), the University and programme staff, public agricultural institutions and the software-library maintainers whose work supported this prototype.",
+    "saved": 16
+  },
+  {
+    "index": 31,
+    "before": "Resources from the Department of Agriculture, the Department of Census and Statistics, HARTI and FAO help explain the local and international context of agricultural information systems. I acknowledge their public information without suggesting that these organizations endorse this implementation.",
+    "after": "Public information from the Department of Agriculture, Department of Census and Statistics, HARTI and FAO informed the agricultural context. This acknowledgement does not imply institutional endorsement.",
+    "saved": 13
+  },
+  {
+    "index": 188,
+    "before": "The agriculture sector impacts the country's food security, the livelihoods of rural population, regional employment and pricing of agricultural products. According to the Department of Census and Statistics, agriculture contributed 8.3 percent to gross domestic product in 2023 and agricultural output increased by 2.6 percent in 2023 [1]. These numbers illustrate the importance of the sector but they do not provide answers to a farmer's questions like what to cultivate, how much land to employ, which season to pick and what market situation to expect.",
+    "after": "Agriculture supports Sri Lanka's food security, rural livelihoods, regional employment and agricultural prices. It contributed 8.3 percent of GDP in 2023, when agricultural output increased by 2.6 percent [1]. National figures do not tell individual farmers what to plant, how much land to use, which season to choose or what market conditions to expect.",
+    "saved": 31
+  },
+  {
+    "index": 189,
+    "before": "The planning process is complicated by the changes in weather, volume of production and price between planting and harvesting the crop. Farmers use their experience, current prices, recommendations of neighbours' farms and of extension services. Such sources of information can be helpful but they are prone to reactive decisions. For example, farmers reacting on the same high price by growing the same crop would have excess supply after harvesting it. The prices would drop, farmers would reduce cultivation in the following growing season, and a shortage of products might arise later. This delayed reaction follows the agricultural cobweb mechanism explained in economic literature [2].",
+    "after": "Weather, production and prices change between planting and harvest. Farmers draw on experience, current prices, neighbours and extension advice, but shared reactions can create oversupply. A high price encourages planting; excess harvest then lowers prices, discouraging the next crop and potentially causing shortages. This delayed response follows the agricultural cobweb mechanism [2].",
+    "saved": 52
+  },
+  {
+    "index": 190,
+    "before": "Digital agriculture allows introducing different sources of information into the planning process. The yield research is typically based on the availability of weather data, temperatures, soil and crop characteristics. But the model is valuable only if its output would help in making a decision on the farm. Only yield information would be insufficient because farmers need an expected price, estimated gross income, supply and demand estimates, potential buyers. Sources of the market and weather data should be transparent for the user to distinguish between the observed and modelled values.",
+    "after": "Digital agriculture can bring weather, soil and crop information into planning. Yield alone is insufficient: farmers also need expected prices, gross income, supply-demand estimates and potential buyers. Clear sources distinguish observations from modelled values.",
+    "saved": 55
+  },
+  {
+    "index": 191,
+    "before": "The AgriLanka was developed to integrate all these decisions into one platform for farmers, buyers and administrators. The farmer application contains such sections as farmer's profile and land information, real-time weather based on location, prices on HARTI markets, two-stage prediction of yields and prices, recommendations on crop selection, growing plans and the Trade Hub. Buyer applications are used to monitor the market situation, manage requirements, find farmers and use trade workflows. Administration dashboard provides operation logs and the status of services. The mobile client provides support for English and Sinhala languages.",
+    "after": "AgriLanka connects farmers, buyers and administrators. The bilingual English/Sinhala client provides profiles, land information, location-based weather, HARTI prices, two-stage production and price prediction, recommendations, growing plans and Trade Hub. Buyers manage requirements, discover farmers and review markets; administrators monitor services and operational logs.",
+    "saved": 48
+  },
+  {
+    "index": 192,
+    "before": "AgriLanka supports coordination of participating users but it does not assume any controlling and optimal balancing of the national agricultural market. Any crop plans submitted by farmers add up to the estimated planned supply. The recommendation service makes comparison of estimated supply and the estimated demand baseline and produces the results in the form of demand gap, level of competition, risks and expected gross income. Farmers could use this information for planning purposes even though they should understand the uncertainty of their predictions.",
+    "after": "Confirmed plans contribute to participating-user supply estimates. Recommendations compare this supply with a demand baseline and show gaps, competition, risk and expected gross income. These are uncertain planning signals; AgriLanka does not control or optimally balance the national market.",
+    "saved": 44
+  },
+  {
+    "index": 194,
+    "before": "Sri Lankan smallholder farmers lack a single accessible tool that combines farm context, forecast production, expected price, live market information, weather, planned supply, estimated demand and buyer connectivity. This information is often spread across government bulletins, weather services, spreadsheets and specialized analytical systems. Farmers have to interpret the sources separately, and the information may arrive too late to affect their cultivation decisions.",
+    "after": "Sri Lankan smallholders lack one accessible tool combining farm context, production and price estimates, live markets, weather, planned supply, estimated demand and buyers. Government bulletins, weather services, spreadsheets and specialist tools provide separate information that farmers must interpret before cultivation decisions.",
+    "saved": 21
+  },
+  {
+    "index": 195,
+    "before": "This creates three related problems. Agronomic prediction and market prediction are often handled separately, so even a technically accurate yield estimate may be of little financial use when the harvest price is low. Price models based only on time or historical averages may also miss the crop-specific production levels that contribute to oversupply. Finally, forecasts alone cannot coordinate decisions unless farmers' intended cultivation is visible and they can connect with buyers.",
+    "after": "Separate yield and price estimates can obscure financial risk. Price models may miss crop-specific production associated with oversupply. Forecasts also need visible cultivation intentions and buyer links to support coordination.",
+    "saved": 41
+  },
+  {
+    "index": 196,
+    "before": "Building a usable system also requires several services to work together: authentication, role-specific profiles, structured operational data, live public information, machine-learning inference, deterministic scoring, bilingual mobile interfaces, intermittent-network handling and administrative oversight. These services need stable data contracts and clear status messages when an external source is unavailable.",
+    "after": "Integration requires authentication, role profiles, operational records, public data, machine-learning inference, deterministic scoring, bilingual interfaces, intermittent-network handling and administrative oversight. Stable contracts and clear failure states are essential.",
+    "saved": 20
+  },
+  {
+    "index": 197,
+    "before": "This research therefore develops an integrated, mobile-oriented decision-support artifact that turns farm, weather, market and planning data into clear recommendations for Sri Lankan farmers. It also supports buyer interaction and distinguishes real, estimated, demonstration and unavailable values.",
+    "after": "This research integrates these functions into a mobile decision-support artifact and distinguishes real, estimated, demonstration and unavailable values.",
+    "saved": 19
+  },
+  {
+    "index": 199,
+    "before": "Crop-yield research has produced many machine-learning models, while agricultural price-forecasting studies have tested statistical, ensemble and deep-learning techniques [3], [4]. Digital extension services and market-information systems also provide advice and prices. The main gap is how these capabilities are brought together when a farmer needs to make a decision.",
+    "after": "Yield and price research offers machine-learning, statistical, ensemble and deep-learning approaches [3], [4]. Extension and market services provide advice and prices. The gap concerns their integration at the point of a farmer's decision.",
+    "saved": 16
+  },
+  {
+    "index": 200,
+    "before": "Few studies and available systems connect land area, location, season and irrigation context to a two-stage production-and-price estimate, then adjust recommendations using other users' planned cultivation, estimated demand, live wholesale prices, weather suitability, competition and risk. Fewer still connect this process with farmer-buyer trading, bilingual delivery and explicit provenance labels for each important value.",
+    "after": "Few reviewed systems connect farm context and two-stage production-price estimates with cultivation intentions, demand, live prices, weather, competition and risk, then provide bilingual delivery, buyer interaction and explicit provenance.",
+    "saved": 25
+  },
+  {
+    "index": 201,
+    "before": "AgriLanka connects prediction, recommendation, planning and trade through a common operational model. The production estimate feeds into price estimation through the engineered relative-supply feature. Confirmed plans provide a supply signal. Documented weights determine the recommendation score, while an optional language model only explains the result and cannot change the numerical ranking.",
+    "after": "AgriLanka links prediction, recommendation, planning and trade. Production feeds price estimation through relative supply; confirmed plans provide a supply signal. Explicit weights control rankings, while an optional language model explains them without changing scores.",
+    "saved": 17
+  },
+  {
+    "index": 209,
+    "before": "This research aims to design, implement and evaluate AgriLanka, an integrated information-technology framework for Sri Lankan crop planning. It combines weather-aware yield prediction, price estimation, supply-demand analysis, market information and farmer-buyer interaction in an accessible bilingual application.",
+    "after": "The aim is to design, implement and evaluate AgriLanka as an accessible bilingual framework combining Sri Lankan crop forecasting, weather, supply-demand analysis, market information and farmer-buyer interaction.",
+    "saved": 10
+  },
+  {
+    "index": 219,
+    "before": "The system covers farmer and buyer registration, profile completion, dashboards, GPS-assisted weather, HARTI price browsing, yield and price prediction, crop recommendations, growing plans, notifications, people discovery, Trade Hub listings and an administrative view. It uses an Expo/React Native client, a Spring Boot API, Cloud Firestore, a Flask prediction service, a FastAPI recommendation service, optional LLM and Neo4j integrations, and a web-based administration dashboard.",
+    "after": "Scope includes registration, profiles, dashboards, GPS-assisted weather, HARTI prices, prediction, recommendations, growing plans, notifications, people discovery, Trade Hub and administration. Services use Expo/React Native, Spring Boot, Firestore, Flask and FastAPI, with optional LLM and Neo4j integrations.",
+    "saved": 27
+  },
+  {
+    "index": 220,
+    "before": "The modelling uses a 20,000-record synthetic but domain-anchored vegetable dataset covering 18 crops, seven districts and the years 2016-2024. The two saved XGBoost pipelines are evaluated on a reproducible 80/20 holdout. HARTI daily bulletins provide live prices and support a separate guarded historical price-forecast process. The platform uses rupees, Yala/Maha seasons, local regions and agricultural terminology suited to Sri Lankan conditions.",
+    "after": "Modelling uses 20,000 domain-anchored synthetic records covering 18 crops, seven districts and 2016–2024, with an 80/20 holdout. HARTI supplies live prices and a separate guarded historical-price process. Units and terminology follow Sri Lankan rupees, regions and Yala/Maha seasons.",
+    "saved": 23
+  },
+  {
+    "index": 221,
+    "before": "The research does not cover national policy simulation, legally binding commodity contracting, payment transfer, clinically validated crop-disease diagnosis, long-horizon climate-change downscaling or a completed field trial with a statistically representative farmer sample. Gross-revenue estimates are not profit unless production costs are supplied.",
+    "after": "Excluded are national policy simulation, binding commodity contracts, payments, clinically validated disease diagnosis, long-horizon climate downscaling and a representative field trial. Revenue excludes profit calculations unless costs are supplied.",
+    "saved": 13
+  },
+  {
+    "index": 224,
+    "before": "For farmers, AgriLanka combines information that would otherwise require several sources and technical interpretations. It shows expected production, price per kilogram, relative supply and gross revenue in a mobile form, then uses these values in recommendations and crop planning. Buyers can more easily find farmer profiles, requirements, listings and communication options. These functions bring information together, although production and market risks remain.",
+    "after": "Farmers can review production, price, relative supply and gross revenue before planning. Buyers can find profiles, requirements, listings and communication options. Bringing these together does not remove production or market risk.",
+    "saved": 31
+  },
+  {
+    "index": 226,
+    "before": "The study shows how design science can connect predictive modelling with a functioning information-system artifact. Its main analytical contribution is the crop-normalized relative-supply feature in a two-stage prediction pipeline, together with the separation of deterministic scoring from optional language generation. The design is reproducible and can be tested, reviewed and improved with field data.",
+    "after": "The academic contribution combines design science with a working artifact: crop-normalized relative supply connects two prediction stages, while deterministic scoring remains separate from optional language generation. Field data can support further testing.",
+    "saved": 22
+  },
+  {
+    "index": 228,
+    "before": "Aggregated plans could help extension officers and agricultural institutions identify concentration by crop, season and region earlier. Clearer market information and direct farmer-buyer contact may also improve community coordination. Institutional use would still require representative adoption, governance, security controls and validation beyond this prototype.",
+    "after": "Aggregated plans could reveal crop, season and regional concentration to extension officers. Institutional use and community coordination still require representative adoption, governance, security and validation.",
+    "saved": 19
+  },
+  {
+    "index": 238,
+    "before": "Chapter 1 introduces the problem, research questions, objectives and scope. Chapter 2 reviews the literature. Chapter 3 explains the research design, data, methods, technologies and evaluation procedures. Chapter 4 presents the system design and proposed solution. Chapter 5 describes implementation and experimental work. Chapter 6 brings software verification and model results together with performance evaluation, comparison and discussion. Chapter 7 concludes the research and identifies future work. References and appendices provide supporting sources, use cases, screenshots, source excerpts and reproducibility information.",
+    "after": "Chapters 2–3 review literature and explain methods. Chapters 4–5 describe design and implementation. Chapter 6 evaluates the evidence; Chapter 7 concludes and prioritizes future work. Appendices contain use cases, screenshots, code and reproduction details.",
+    "saved": 47
+  },
+  {
+    "index": 241,
+    "before": "This chapter reviews the knowledge needed to design an integrated crop-planning platform. It covers the Sri Lankan agricultural and market context, digital agriculture, machine-learning yield prediction, price forecasting, supply-demand coordination, recommendation methods, public data services, mobile accessibility and farmer-buyer platforms. The focus is on how these topics connect, because AgriLanka is an information-system artifact rather than a prediction model on its own.",
+    "after": "This chapter connects agricultural markets, yield and price modelling, supply-demand coordination, public data, mobile access and buyer platforms to the requirements of an integrated crop-planning artifact.",
+    "saved": 36
+  },
+  {
+    "index": 244,
+    "before": "Sri Lankan agriculture includes plantation crops, paddy, field crops, vegetables, fruit, livestock, fisheries and related services. Official national accounts report its economic contribution and the differences between these activities [1]. Vegetable production faces short marketing windows, perishability, regional concentration and rapid price changes. Farmers therefore have to consider agronomic, temporal and market uncertainty when deciding what to plant.",
+    "after": "Sri Lankan agriculture covers plantation crops, paddy, field crops, vegetables, fruit, livestock, fisheries and related services [1]. Vegetable perishability, short marketing windows, regional concentration and price changes create agronomic and market uncertainty.",
+    "saved": 26
+  },
+  {
+    "index": 245,
+    "before": "Public agencies provide useful data, but farmers still have to combine it themselves. The Department of Agriculture publishes production and agronomic statistics. HARTI provides daily market-price information and agricultural marketing research. The Department of Census and Statistics publishes national production and economic series, while the Central Bank reports wider economic conditions. The sources differ in frequency, format and aggregation. A digital artifact needs to preserve each source and date, normalize names and units, and handle missing data clearly.",
+    "after": "The Department of Agriculture, HARTI, Department of Census and Statistics and Central Bank provide agronomic, production, market and economic information at different frequencies and scales. Integration requires source dates, normalized names and units, and explicit missing-data handling.",
+    "saved": 41
+  },
+  {
+    "index": 246,
+    "before": "HARTI research links farmer decision-making and market conditions with vegetable price volatility in Sri Lanka [5]. This supports a system that goes beyond displaying historical prices. A market signal is useful when it can inform a farmer's decisions before planting or during farm planning.",
+    "after": "HARTI links farmer decisions and vegetable-price volatility in Sri Lanka [5], supporting information that can influence planting rather than merely report past prices.",
+    "saved": 21
+  },
+  {
+    "index": 248,
+    "before": "The cobweb theorem describes how production responds to an earlier price because supply takes time to adjust [2]. When farmers independently increase planting after seeing a high price, supply at harvest may exceed demand and push the price down. That lower price can discourage the next planting cycle, leading to a shortage and another increase. Depending on expectations and the relative slopes of supply and demand, the pattern can converge, diverge or persist.",
+    "after": "The cobweb theorem describes delayed supply responses to earlier prices [2]. High prices encourage planting, excess harvest lowers prices, and reduced planting may create shortages. Expectations and supply-demand slopes determine whether cycles converge, diverge or persist.",
+    "saved": 37
+  },
+  {
+    "index": 249,
+    "before": "The theory does not fully explain Sri Lankan agriculture. Quality, transport, imports, weather shocks, market power, storage, holidays and policy also affect prices. It does, however, suggest that forecasts should include a contemporaneous or planned supply signal rather than rely only on previous prices. AgriLanka uses two related quantities for this purpose. Relative supply normalizes farm-level production against the median production for that crop. The recommendation service calculates demand gap as expected demand minus planned supply.",
+    "after": "Weather shocks, quality, transport, imports, storage, market power, holidays and policy also affect prices. AgriLanka adds supply signals through crop-normalized farm production and expected demand minus participating-user planned supply.",
+    "saved": 47
+  },
+  {
+    "index": 252,
+    "before": "A positive demand gap indicates estimated unmet demand, while a negative value indicates potential oversupply. Both are decision aids rather than causal forecasts of market equilibrium.",
+    "after": "Positive gaps suggest unmet demand; negative gaps suggest oversupply. These estimates do not forecast market equilibrium causally.",
+    "saved": 9
+  },
+  {
+    "index": 254,
+    "before": "Digital agricultural extension uses mobile applications, messaging, decision aids and data services to make advice more accessible and timely. FAO guidance emphasizes user needs, local content, institutional capacity and sustainable data processes in smartphone services [6]. Even a technically capable application can fail if it asks for too much input, hides uncertainty or is difficult to use in the field.",
+    "after": "Digital extension uses mobile applications, messaging and decision aids. FAO emphasizes user needs, local content, institutional capacity and sustainable data processes [6]. Excessive inputs, hidden uncertainty or difficult interfaces can undermine usefulness.",
+    "saved": 28
+  },
+  {
+    "index": 255,
+    "before": "Agricultural decision-support systems include crop simulation packages, market-information portals and farm-management applications. DSSAT and AquaCrop model crop growth in detail, while FAO GIEWS monitors food and markets [7]-[9]. These systems show the value of structured data and repeatable analysis. Their users, spatial scale and input requirements differ, however, from those of a smallholder-facing planning application.",
+    "after": "DSSAT and AquaCrop simulate crops, while FAO GIEWS monitors food and markets [7]-[9]. Their users, scales and input requirements differ from smallholder planning applications.",
+    "saved": 31
+  },
+  {
+    "index": 256,
+    "before": "AgriLanka follows a clear decision-support sequence: collect the minimum farm context, retrieve weather and market information, estimate production and price, calculate deterministic factors, rank crops, explain the result, save a plan and support buyer contact. This connects information with an action the farmer can take.",
+    "after": "AgriLanka moves from farm context and external information to prediction, scoring, explanation, saved plans and buyer contact, linking information with action.",
+    "saved": 24
+  },
+  {
+    "index": 259,
+    "before": "In their systematic review, van Klompenburg, Kassahun and Catal found that temperature, rainfall and soil information are common features in machine-learning yield studies. They also found a wide range of algorithms and evaluation procedures [3]. The differences reflect how yield depends on crop, location, weather, soil, management and the scale of measurement.",
+    "after": "Van Klompenburg, Kassahun and Catal identify temperature, rainfall and soil as common yield predictors and report varied algorithms and evaluation methods [3]. Yield depends on crop, location, management and measurement scale.",
+    "saved": 21
+  },
+  {
+    "index": 260,
+    "before": "Linear models are interpretable and provide strong baselines, but they may miss interactions such as crop-by-season or irrigation-by-rainfall effects. Random forests combine many decorrelated trees to reduce variance [10]. Gradient boosting builds an additive ensemble that corrects earlier residuals [11]. XGBoost adds regularized objectives, efficient split finding and systems optimizations to boosted trees [12]. After categorical encoding, these tree-based approaches suit mixed tabular features.",
+    "after": "Linear models provide interpretable baselines but may miss interactions. Random forests reduce variance through decorrelated trees [10]; gradient boosting corrects residuals [11]. XGBoost adds regularization and computational improvements [12]. Encoded tree ensembles suit mixed tabular features.",
+    "saved": 28
+  },
+  {
+    "index": 261,
+    "before": "Deep-learning and sequence models can be suitable for large image, sensor or long time-series datasets. This artifact uses a moderate synthetic tabular dataset with explicit farm attributes, so the model choice needs empirical comparison and a practical deployment reason, not just a newer algorithm. Project records report comparisons of linear regression, ridge regression, random forest, gradient boosting and XGBoost, followed by the selection of XGBoost for the saved yield and price pipelines.",
+    "after": "Deep learning suits large image, sensor or sequence datasets. Project records compare linear regression, ridge regression, random forest, gradient boosting and XGBoost on this moderate synthetic tabular dataset, selecting XGBoost for saved production and price pipelines.",
+    "saved": 36
+  },
+  {
+    "index": 262,
+    "before": "A single accuracy percentage is not enough to evaluate these models. R-squared describes the variation explained relative to a mean baseline. MAE gives average absolute error in the target's unit, while RMSE gives more weight to larger errors. Production and price need separate metrics, interpreted in relation to how the data was generated.",
+    "after": "R-squared measures explained variation relative to a mean baseline. MAE reports average absolute error in target units; RMSE emphasizes larger errors. Interpretation must reflect data generation and separate production from price.",
+    "saved": 22
+  },
+  {
+    "index": 264,
+    "before": "Agricultural-price forecasting uses historical averages, autoregressive models, machine-learning regressors and hybrid approaches. A recent review reports continued use of statistical and machine-learning models and identifies data quality, non-stationarity and shocks as major limitations [13]. A model that fits routine variation may fail when policy changes, extreme weather or sudden logistics disruption occur.",
+    "after": "Agricultural-price methods include historical averages, autoregression, machine-learning regressors and hybrids. Reviews identify data quality, non-stationarity and shocks as persistent limitations [13]; policy, extreme weather and logistics changes can invalidate routine patterns.",
+    "saved": 21
+  },
+  {
+    "index": 265,
+    "before": "Price data differs from farm production data. Wholesale bulletins may contain ranges, market-specific quotations and category labels rather than a clean farmgate series. A production-price model needs to define its target price, normalize crop names and decide how to handle a live bulletin that differs from its estimate. AgriLanka calculates an ML estimate but allows a matched live HARTI value to override the displayed market price. The API labels the source so users can distinguish an observation from a prediction.",
+    "after": "Wholesale bulletins contain market-specific ranges and category labels rather than clean farmgate series. AgriLanka normalizes crop names and labels price sources; a matched live HARTI value can override the displayed ML market estimate.",
+    "saved": 47
+  },
+  {
+    "index": 266,
+    "before": "The HARTI historical model has a separate guarded process. Once enough archived bulletins are available, a candidate model is evaluated using a chronological holdout. It is promoted only when its MAE is no more than two percent worse than the active model. The rule accounts for the risk that retraining can reduce performance and that price data needs to retain its time order.",
+    "after": "The separate HARTI historical process uses a chronological holdout after sufficient archives accumulate. Candidate promotion permits MAE no more than two percent worse than the active model's recorded value, guarding against degradation after retraining.",
+    "saved": 29
+  },
+  {
+    "index": 268,
+    "before": "Recommendation systems combine quantities with different units and meanings. Yield, price and demand indicate opportunity, while oversupply, competition and risk reduce it. Multi-criteria decision analysis offers a way to combine normalized factors, provided the weights and transformations are clear. If an opaque language model controls the ranking, the result is harder to reproduce and may change even when the data stays the same.",
+    "after": "Multi-criteria recommendation combines normalized opportunity and risk factors. Transparent weights make results reproducible; opaque language-model rankings may change despite unchanged data.",
+    "saved": 42
+  },
+  {
+    "index": 269,
+    "before": "AgriLanka uses deterministic scoring. Yield, price, demand and demand gap each contribute a normalized score. Competition depends on existing farmer numbers and the remaining demand gap. Weather suitability depends on crop and season, while revenue uses predicted yield, land area and market price. Oversupply, unsuitable weather and invalid prices add a risk penalty. Backend configuration stores the default weights, whose magnitudes sum to one: yield 15%, price 15%, demand 20%, supply gap 20%, competition 10%, weather 10%, revenue 5% and risk 5%.",
+    "after": "AgriLanka scores yield, price, demand, supply gap, competition, weather and revenue, subtracting risk. Competition reflects farmer numbers and remaining demand; revenue uses yield, area and price. Oversupply, unsuitable weather and invalid prices increase risk. Default weights are yield 15%, price 15%, demand 20%, gap 20%, competition 10%, weather 10%, revenue 5% and risk 5%.",
+    "saved": 28
+  },
+  {
+    "index": 271,
+    "before": "An optional large language model turns the structured result into a short explanation for the farmer. The numerical score and factor values remain the source of truth. Automated safety tests reject reasoning artifacts or malformed output. This separation keeps the results explainable and allows the service to continue when an LLM key or service is unavailable.",
+    "after": "Optional LLM explanations use structured results without altering scores. Tests reject reasoning artifacts and malformed output. Numerical ranking remains available without an LLM key or service.",
+    "saved": 30
+  },
+  {
+    "index": 273,
+    "before": "Weather services reduce the need for users to estimate rainfall, temperature and humidity. Open-Meteo provides geocoding and forecast APIs without requiring private meteorological infrastructure [14]. AgriLanka can use GPS or profile location to retrieve current conditions and fill prediction inputs. These forecasts still come from an external source and may differ from conditions on an individual plot.",
+    "after": "Open-Meteo provides geocoding and forecasts [14]. GPS or profile location supplies current conditions and prediction inputs, although forecasts may differ from an individual plot's weather.",
+    "saved": 32
+  },
+  {
+    "index": 274,
+    "before": "The Spring service retrieves and parses HARTI market bulletins. PDF parsing is fragile because table layouts, Sinhala/English content and metadata can change. The implementation filters bulletin text, normalizes crop names and uses fallback retrieval logic. Data-source metadata follows the recommendation pipeline, and each value is marked REAL, ESTIMATED, DEMO or UNAVAILABLE.",
+    "after": "Spring parses HARTI bulletins using text filtering, normalized crop names and fallback retrieval. Layout, language and metadata changes can break parsing. Recommendations retain source metadata and REAL, ESTIMATED, DEMO or UNAVAILABLE status.",
+    "saved": 19
+  },
+  {
+    "index": 275,
+    "before": "Provenance helps farmers understand what a number means. A catalog default should not look like a live market observation, and an observed wholesale price is not a guaranteed farmgate price. Status labels, timestamps, source URLs and warnings make these differences visible.",
+    "after": "Source URLs, timestamps and warnings distinguish catalog defaults from observations and wholesale prices from guaranteed farmgate prices.",
+    "saved": 24
+  },
+  {
+    "index": 277,
+    "before": "Mobile delivery lets users access information away from a desktop. Expo and React Native support one component model across Android, iOS and web, with native location and notification modules for field use [15]. Cross-platform delivery alone does not ensure usability. Screens still need a clear hierarchy, large touch targets, visible loading states and understandable units.",
+    "after": "Expo and React Native share components across Android, iOS and web and provide native location and notifications [15]. Usability still requires clear layouts, large targets, loading states and readable units.",
+    "saved": 25
+  },
+  {
+    "index": 278,
+    "before": "Language support is part of a complete application. AgriLanka provides English and Sinhala text for its main screens and forms, including Trade Hub, Farmer Toolkit, Profile and Yield Prediction. Centralized translation dictionaries and an automated form-translation check reduce mixed-language interfaces. Sinhala localization is intended to make the application easier to understand, but representative users still need to evaluate it formally.",
+    "after": "Central dictionaries support English and Sinhala across main forms, Trade Hub, Farmer Toolkit, Profile and Yield Prediction. Automated checks reduce mixed-language screens; representative-user evaluation remains necessary.",
+    "saved": 34
+  },
+  {
+    "index": 279,
+    "before": "Offline behavior helps when mobile connectivity is unreliable. Local persistence can retain selected records and pending actions, but synchronization creates conflict and staleness risks. The prototype supports offline-oriented flows in some areas. It does not yet have a complete multi-device conflict-resolution protocol.",
+    "after": "Local persistence supports selected records and pending actions during connectivity loss. Synchronization still risks conflict and stale data; complete multi-device conflict resolution is not implemented.",
+    "saved": 17
+  },
+  {
+    "index": 281,
+    "before": "For a forecast to influence supply, farmers need to turn it into a plan and eventually a market relationship. Digital marketplaces make products, farmers and requirements easier to find, but listings alone do not improve production planning. AgriLanka connects farmer profiles and crop plans with Trade Hub listings, buyer requirements, messages and deal states.",
+    "after": "AgriLanka connects forecasts and crop plans to profiles, Trade Hub listings, buyer requirements, messages and deal states. Listings alone cannot coordinate production unless farmers can act on forecasts.",
+    "saved": 26
+  },
+  {
+    "index": 282,
+    "before": "The platform records workflow and coordination information; it does not transfer money. It is therefore an information system rather than an electronic payment service or legally binding commodity exchange. This keeps payment, invoicing and dispute resolution outside prototype evaluation and leaves them for a later, governed deployment.",
+    "after": "The prototype records coordination rather than transferring money. Payments, invoicing, binding contracts and dispute resolution require later governance and remain outside evaluation.",
+    "saved": 25
+  },
+  {
+    "index": 294,
+    "before": "Agro-Genius is a Sri Lankan research system described in 2019. It uses location and agricultural history to recommend profitable vegetable crops, estimates future prices with ARIMA, and presents cultivation information through an Android application. The study discusses LSTM and Random Forest models and includes linear programming for crop combinations [25]. It is a relevant local example because it connects crop selection with expected prices. The publication does not establish that its recommendations use measured buyer demand or that the system has demonstrated a reduction in market imbalance.",
+    "after": "Agro-Genius, a 2019 Sri Lankan system, recommends profitable vegetables from location and history, forecasts prices with ARIMA and provides Android cultivation information. It discusses LSTM, Random Forest and linear programming for crop combinations [25]. The publication does not establish measured buyer-demand integration or reduced market imbalance.",
+    "saved": 41
+  },
+  {
+    "index": 295,
+    "before": "APDSS is also named in the supplied comparison as a Sri Lankan system associated with De Silva and colleagues in 2014. A matching primary publication or official technical description could not be established during this review. It is therefore retained as an unverified entry in the tables, rather than assigning algorithms, capabilities or deployment details to it. Its author, year and full system name require a traceable source before it can support a research claim.",
+    "after": "The supplied comparison names APDSS, De Silva et al., 2014. No matching primary publication or official description was established. Its identity, algorithms, capabilities and deployment remain unverified pending a traceable source.",
+    "saved": 44
+  },
+  {
+    "index": 297,
+    "before": "DSSAT simulates crop development and yield from weather, soil, cultivar and management information. Its daily crop and soil calculations support questions about planting, irrigation and nutrient management [7]. AquaCrop, developed by FAO, focuses on crop yield response to water and supports analysis where water availability limits production [8]. APSIM combines models of crops, soil and management within a farming systems framework [30]. These tools provide ways to examine the consequences of management choices. Applying their results locally still requires suitable inputs and evaluation against observed conditions.",
+    "after": "DSSAT models crop development and yield using weather, soil, cultivar and management [7]. FAO's AquaCrop examines yield response to water [8]; APSIM integrates crop, soil and management models [30]. Local applications require suitable inputs and observed-condition validation.",
+    "saved": 49
+  },
+  {
+    "index": 298,
+    "before": "The distinction for this project is the decision being supported. A crop simulation can estimate the effect of a management practice, while a market-oriented recommendation must also consider prices, planned production and buyers. The reviewed descriptions of these models do not establish a ready-made Sri Lankan workflow that connects those functions to a farmer dashboard and activity reminders. This is a scope comparison, not evidence that the models cannot be extended or integrated with other services [7], [8], [30].",
+    "after": "Simulation evaluates management choices; market recommendations also need prices, planned production and buyers. Reviewed descriptions do not establish a ready-made Sri Lankan mobile planning and reminder workflow, although these models could be extended or integrated [7], [8], [30].",
+    "saved": 41
+  },
+  {
+    "index": 300,
+    "before": "FAO GIEWS monitors food production, consumption, trade and emerging shortages. It also provides access to food-price information and country cereal balance sheets [9]. These functions make it relevant to both supply and demand at an aggregate level. It would therefore be misleading to describe GIEWS as having no demand-side information. However, national balance monitoring is a different task from tracking the planting commitments and purchase requirements of individual platform users.",
+    "after": "FAO GIEWS monitors production, consumption, trade, shortages, prices and cereal balances [9]. It includes aggregate demand-side information, but national monitoring differs from individual planting commitments and purchase requirements.",
+    "saved": 42
+  },
+  {
+    "index": 301,
+    "before": "CropWatch combines satellite observations and ground information to assess crop conditions, production and agricultural trends at several spatial scales [29]. CCAFS is a programme with a collection of climate and agricultural tools, rather than one forecasting product. Its Regional Agricultural Forecasting Toolbox, CRAFT, supports seasonal production forecasting using climate information and crop modelling [28]. These approaches help explain production risk, but their outputs must be translated into advice that fits a particular farmer and market.",
+    "after": "CropWatch combines satellite and ground information to assess crop conditions and production [29]. CCAFS comprises several tools; CRAFT uses climate and crop models for seasonal production forecasting [28]. Their outputs need translation into farmer- and market-specific advice.",
+    "saved": 38
+  },
+  {
+    "index": 302,
+    "before": "Google Earth Engine provides cloud-based analysis of georeferenced imagery and vector data through APIs and a browser-based coding environment [31]. It can provide the analytical foundation for an agricultural application. Its availability does not, by itself, establish that a crop-yield model, commodity-price forecast or farmer advisory service has been implemented. Those functions depend on the application built on the platform.",
+    "after": "Google Earth Engine supports cloud analysis of imagery and vector data through APIs and browser coding [31]. Crop-yield, price or advisory functions depend on custom applications; the platform alone does not establish them.",
+    "saved": 27
+  },
+  {
+    "index": 304,
+    "before": "eSagu, developed through research at IIIT Hyderabad, provides farm-specific agricultural advice and has been field-tested across several crops [26]. Plantix provides image-based crop-health diagnosis, treatment advice, a fertilizer calculator, cultivation guidance and disease alerts [32]. Both show why advice must be useful during cultivation as well as before planting. Their reviewed descriptions do not establish the same market-balance workflow as AgriLanka; this does not imply that they lack all market-related services.",
+    "after": "IIIT Hyderabad's eSagu supplies farm-specific advice tested across crops [26]. Plantix offers image-based crop-health diagnosis, treatment guidance, fertilizer calculation, cultivation advice and disease alerts [32]. Reviewed descriptions do not establish AgriLanka's market-balance workflow, nor prove absence of all market services.",
+    "saved": 31
+  },
+  {
+    "index": 305,
+    "before": "IBM Watson Decision Platform for Agriculture combines weather, soil, imagery, equipment and farm-operation records to support agricultural decisions. Its published description includes dashboards, alerts and guidance for different stakeholder roles [27]. It is reviewed here as a documented commercial approach; the cited material is not proof of current product availability, pricing or Sri Lankan deployment. The aWhere API documentation describes weather observations, forecasts and agronomic calculations for integration into other software [33]. These data services can support a decision system, but their presence alone does not establish a commodity-price forecast or demand-balancing application.",
+    "after": "IBM Watson Decision Platform combines weather, soil, imagery, equipment and operational data with stakeholder dashboards and alerts [27]. The cited description does not establish current availability, pricing or Sri Lankan deployment. aWhere documents weather and agronomic APIs [33]; these do not alone establish price forecasting or demand balancing.",
+    "saved": 45
+  },
+  {
+    "index": 307,
+    "before": "Table 2.1 retains the broad comparison of representative approaches. Tables 2.2 to 2.4 extend it to the systems identified in the supplied comparison. Provider and access descriptions identify the documented approach, rather than guaranteeing present service availability. The limitations are assessed in relation to this thesis, not presented as general defects in the systems.",
+    "after": "Tables 2.1–2.4 compare documented approaches and thesis-relevant scope. Provider and access descriptions do not guarantee current availability; limitations are relative to this research.",
+    "saved": 31
+  },
+  {
+    "index": 311,
+    "before": "The system categories matter when interpreting the comparison. For example, CCAFS tools cannot be assigned one algorithm, and Google Earth Engine cannot be assigned one crop-prediction model. APDSS remains outside the evidence-based comparison until its source is identified.",
+    "after": "CCAFS is a tool collection and Earth Engine an analytical platform, so neither has one assignable forecasting algorithm. APDSS requires source verification.",
+    "saved": 16
+  },
+  {
+    "index": 313,
+    "before": "Table 2.4 uses D for a documented function, S for a related function at a different scale or through a custom implementation, and NR where the reviewed source does not establish the function. U indicates an unverified system. These labels describe the reviewed evidence, not a numerical score. Market context includes price information and does not necessarily mean a future-price forecast. Demand or balance information includes aggregate consumption and trade, so it should not be interpreted as direct measurement of buyer orders.",
+    "after": "Table 2.4 uses D for documented, S for related functions at another scale or through custom implementation, NR for not established and U for unverified. These are evidence labels, not scores. Market information need not forecast prices; aggregate consumption and trade need not measure buyer orders.",
+    "saved": 36
+  },
+  {
+    "index": 315,
+    "before": "For simulation tools, farmer actions refer to evaluating management choices, not necessarily a farmer-operated mobile interface. DSSAT includes economic-risk analysis, which is related to market decisions but is not the same as a stand-alone commodity-price forecast [7]. Similarly, the IBM material discusses trading and supply-chain use, without establishing a specific short-term price-forecasting model [27].",
+    "after": "Simulation actions represent management analysis rather than necessarily farmer-operated interfaces. DSSAT economic-risk analysis is not a standalone price forecast [7]; IBM trading and supply-chain descriptions do not establish a specific short-term price model [27].",
+    "saved": 20
+  },
+  {
+    "index": 317,
+    "before": "The reviewed systems provide useful foundations in crop simulation, market monitoring, geospatial analysis and agricultural advice. The contribution pursued by AgriLanka is to connect those decisions in a Sri Lankan workflow: a farmer reviews recommendations, selects a crop, confirms a cultivation plan, follows scheduled activities and can reach buyers. Confirmed plans then contribute to the platform's planned-supply signal. The same plan can be reached from the home screen, while reminders support irrigation, fertilizer and other time-dependent activities.",
+    "after": "AgriLanka connects recommendations, crop selection, confirmed plans, scheduled activities and buyers in a Sri Lankan workflow. Confirmed plans update supply signals; Home access and reminders support continuing cultivation.",
+    "saved": 49
+  },
+  {
+    "index": 318,
+    "before": "This integration does not establish that AgriLanka is more accurate than the reviewed systems or that no other integrated platform exists. Its demand estimate is a proxy, and its planned supply covers participating users rather than the entire market. Mobile access, bilingual presentation and notifications are implementation characteristics; their effect on farmer adoption and market outcomes still requires field evaluation. The comparison therefore supports the design requirements and the scope of the research gap, without claiming proven market impact.",
+    "after": "This integration establishes neither superior accuracy nor uniqueness. Demand remains a proxy and supply covers participants. Bilingual mobile access and notifications require field evaluation for adoption and market effects.",
+    "saved": 50
+  },
+  {
+    "index": 320,
+    "before": "The literature shows that machine learning can model non-linear relationships in yield and price data, while data coverage and external validity remain recurring problems. Agricultural DSS research offers robust simulation and monitoring approaches, often for institutional or specialist use. Mobile extension research emphasizes accessibility, but its advice may still be separate from current market saturation and buyer demand.",
+    "after": "Yield and price modelling face data-coverage and external-validity limits. Simulation and monitoring often serve specialists; accessible extension advice may remain separate from market saturation and buyer demand.",
+    "saved": 31
+  },
+  {
+    "index": 321,
+    "before": "The gap is an integrated Sri Lankan artifact that connects farm context, weather-aware production prediction, price and market provenance, planned-supply measurement, demand-aware deterministic ranking, growing-plan feedback, bilingual delivery and farmer-buyer interaction. AgriLanka addresses this gap through its architecture and tested component interactions. It does not claim that one model is universally superior.",
+    "after": "AgriLanka addresses this integration gap through traceable bilingual forecasting, deterministic ranking, planned supply, cultivation feedback and buyer interaction. Its contribution does not establish universal model superiority.",
+    "saved": 26
+  },
+  {
+    "index": 323,
+    "before": "The conceptual framework centres on the farmer's decision. Farm profile, plot, crop, season and weather inform the production estimate. Production, crop identity, season, region and relative supply inform the price estimate. Live prices, demand estimates and confirmed plans provide market context. Deterministic scoring produces recommendations that can be saved as crop plans and made available to buyer workflows. Each new plan updates the planned-supply signal, creating a feedback loop.",
+    "after": "Farm, crop, season and weather inform production; production and relative supply inform price. Market prices, demand proxies and confirmed plans support ranking. Saving recommendations as plans updates supply and connects later buyer workflows.",
+    "saved": 36
+  },
+  {
+    "index": 325,
+    "before": "The literature provides the basis for AgriLanka's design. The cobweb perspective supports using planned-supply signals. Machine-learning research supports evaluating tree ensembles on mixed agricultural data, while price research highlights non-stationarity and chronological validation. Digital-extension and market-platform research point to accessible delivery and connections between forecasts, plans and buyers. Together, these findings support the integration gap addressed by AgriLanka's traceable, bilingual and demand-aware workflow.",
+    "after": "The literature supports supply signals, evaluated tree ensembles, chronological price validation and accessible connections between forecasts, plans and buyers. These requirements guide AgriLanka's design.",
+    "saved": 39
+  },
+  {
+    "index": 329,
+    "before": "This chapter explains how the research problem became an implemented artifact and how evidence was chosen to assess it. Software functionality, model behaviour and agricultural impact need different evidence. A component test can establish a specific software behaviour. A claim about farmer income would need observations across actual cultivation and trading cycles.",
+    "after": "Evaluation distinguishes software behaviour, model fit and agricultural impact. Component tests establish defined behaviour; income claims require observed cultivation and trading cycles.",
+    "saved": 30
+  },
+  {
+    "index": 330,
+    "before": "The project uses a design-science approach because its main output is an information-system artifact intended to address a practical coordination problem. Hevner et al. explain artifact construction and evaluation in information-systems research [16]. The lifecycle used here follows the stages of problem identification, objectives, design, demonstration, evaluation and communication described by Peffers et al. [17].",
+    "after": "Design science suits an artifact addressing a practical coordination problem [16]. The research follows problem identification, objectives, design, demonstration, evaluation and communication [17].",
+    "saved": 32
+  },
+  {
+    "index": 331,
+    "before": "Development involved repeated improvements to forecasting, recommendation, profiles, market information, cultivation and trade. This allowed the implementation to be corrected when it differed from an initial diagram. It does not mean that a formal controlled experiment or external stakeholder workshop took place. The requirements come from the project brief, implemented workflows, existing diagrams and domain literature.",
+    "after": "Iterative development refined prediction, recommendations, profiles, markets, cultivation and trade. Requirements came from the brief, workflows, diagrams and literature, without claiming controlled experiments or external stakeholder workshops.",
+    "saved": 29
+  },
+  {
+    "index": 333,
+    "before": "The first question is whether farm information, external data and model outputs can work together in a coherent farmer-facing workflow. Architecture, API contracts and interaction tests address this. The second asks whether explicit, testable rules make scores and plans reproducible; source excerpts and deterministic tests address that question. The third asks whether the system helps market coordination. Planned-supply aggregation demonstrates a mechanism, but its actual market effects still need empirical study.",
+    "after": "Architecture and interaction tests assess integration. Source excerpts and deterministic tests assess reproducibility. Planned-supply aggregation demonstrates a coordination mechanism; empirical studies must establish its market effects.",
+    "saved": 45
+  },
+  {
+    "index": 334,
+    "before": "An indicative hypothesis is that showing participating-farmer cultivation plans alongside market and farm context can improve the information available at planting time. This thesis does not statistically accept that hypothesis. There is no representative comparison group, longitudinal adoption study or observed income series.",
+    "after": "The hypothesis is that visible cultivation intentions improve planting-time information. No representative comparison, longitudinal adoption or income study statistically tests it here.",
+    "saved": 21
+  },
+  {
+    "index": 338,
+    "before": "Farmers need to register, complete their profiles, check weather and prices, request crop suggestions and predictions, and save a chosen crop as a plan. They must be able to reopen that plan from Home and Growing Plans. Preparation, planting, fertilizer, irrigation, inspection and harvest activities need a date, time, completion state and bilingual instructions. Buyers need profile and requirement management, farmer discovery, market information and trade interaction. Administrators need to see user records, data and service health.",
+    "after": "Farmers need profiles, weather, prices, recommendations, predictions and saved plans accessible from Home and Growing Plans. Bilingual dated tasks cover preparation through harvest. Buyers need requirements, discovery and trade; administrators need records and service health.",
+    "saved": 42
+  },
+  {
+    "index": 339,
+    "before": "Non-functional requirements cover readable mobile layouts, clear units, bilingual text, understandable failure messages and bounded external requests. Responses must show the provenance of each number. The persistence layer must distinguish an empty collection from an unavailable source. Authorization, secure transport and Firestore rules also need deployment evidence; a local development build is not enough.",
+    "after": "Non-functional requirements include readable bilingual layouts, units, bounded requests, failure messages and provenance. Empty data must differ from unavailable sources. Secure transport, authorization and Firestore rules require deployment evidence.",
+    "saved": 25
+  },
+  {
+    "index": 341,
+    "before": "The inputs are farmer profile details, land area in hectares, crop, season, region, district, irrigation, optional fertilizer quantity, rainfall context, stored plans, market bulletins and weather responses. The system validates these inputs, prepares features, runs production and price inference, aggregates active plans, estimates demand and calculates factor scores to rank crops. Plan creation turns a selected crop into dated field activities.",
+    "after": "Inputs include profiles, hectares, crop, season, region, district, irrigation, optional fertilizer, rainfall, stored plans, bulletins and weather. Validation and inference produce production and price estimates; aggregation and demand proxies support ranking and dated activities.",
+    "saved": 27
+  },
+  {
+    "index": 342,
+    "before": "The outputs include predicted production in kilograms, estimated price per kilogram, expected gross revenue, relative supply, ranked crop factors and a cultivation calendar. The system also creates plan records, notifications, buyer requirements and trade records. Forecasts provide advice. Farmers remain responsible for choosing and adapting a plan with local agricultural guidance.",
+    "after": "Outputs include kilograms, price per kilogram, gross revenue, relative supply, ranked factors, calendars, notifications, buyer requirements and trade records. Farmers retain responsibility for adapting advice to local conditions.",
+    "saved": 23
+  },
+  {
+    "index": 344,
+    "before": "The baseline training dataset has 20,000 synthetic records, 14 columns, 18 crops and seven districts, with year values from 2016 to 2024. These dates describe synthetic scenarios, not a verified panel of farm observations. The project describes the dataset as informed by Sri Lankan agricultural statistics. Reproducible modelling still needs an explicit generator, documented assumptions and versioned source statistics. Synthetic data supports development, but it cannot replace evidence of real-world accuracy [18].",
+    "after": "The synthetic dataset contains 20,000 rows, 14 columns, 18 crops, seven districts and 2016–2024 scenarios, not observed farm panels. It is described as informed by Sri Lankan statistics. Reproducibility requires a generator, assumptions and versioned sources; synthetic development data cannot establish field accuracy [18].",
+    "saved": 28
+  },
+  {
+    "index": 345,
+    "before": "The production model uses four numerical variables: land area, fertilizer quantity, rainfall and farmer experience. Its five categorical variables are crop, season, region, district and irrigation. A ColumnTransformer applies scaling and one-hot encoding before passing the features to an XGBRegressor. The encoder ignores unknown categories to prevent an encoding exception. That behaviour does not establish accurate extrapolation.",
+    "after": "Production uses numerical area, fertilizer, rainfall and experience, plus categorical crop, season, region, district and irrigation. A ColumnTransformer scales and one-hot encodes inputs for XGBRegressor. Ignoring unknown categories prevents exceptions, not unreliable extrapolation.",
+    "saved": 24
+  },
+  {
+    "index": 346,
+    "before": "The baseline price model uses production, relative supply and year as numerical inputs, along with crop, season and region. Relative supply is production divided by the crop-specific median production. It normalizes values at farm scale. It is not the sum of planned production across participating farmers and should not be described as national supply.",
+    "after": "Price uses numerical production, relative supply and year, plus crop, season and region. Relative supply divides farm production by the crop median; it does not measure aggregated platform or national supply.",
+    "saved": 23
+  },
+  {
+    "index": 349,
+    "before": "The training script uses an 80 percent training and 20 percent testing split with random_state 42 for each model. The XGBoost settings are 400 estimators, depth 6 and learning rate 0.05 [12]. Preprocessing and estimation are serialized together to reduce training-serving inconsistencies. Feature lists and crop median values are saved as separate artifacts.",
+    "after": "Both models use an 80/20 split, random_state 42, 400 estimators, depth 6 and learning rate 0.05 [12]. Serialized preprocessing accompanies estimation; feature lists and crop medians are separate artifacts.",
+    "saved": 24
+  },
+  {
+    "index": 350,
+    "before": "This split tests interpolation within the synthetic distribution, not future-year forecasting performance. Price training uses the dataset production target, while deployed price inference uses the first-stage production estimate. The stage-two holdout result therefore excludes error passed on by the first model. Crop medians are also computed before splitting. A stricter procedure would fit reference statistics on training data and use out-of-fold first-stage predictions to train the price model.",
+    "after": "The random split tests synthetic interpolation. Stage-two holdout uses known production rather than first-stage estimates, excluding propagated error. Medians are computed before splitting. Stricter training requires fold-specific statistics and out-of-fold production predictions for stage two.",
+    "saved": 33
+  },
+  {
+    "index": 351,
+    "before": "The HARTI daily-price model is a separate optional component. It normalizes archived bulletin entries, creates time features and uses a chronological holdout. Minimum data coverage is required before fitting a Random Forest candidate. The promotion rule compares candidate MAE with a stored previous validation MAE. Since the errors may come from different time windows, the rule is an operational guard, not a controlled comparison on the same future period.",
+    "after": "The optional HARTI Random Forest uses normalized archives, calendar features, minimum coverage and chronological validation. Promotion compares candidate MAE with a stored previous MAE, potentially from another window; it is an operational guard rather than a controlled comparison.",
+    "saved": 31
+  },
+  {
+    "index": 355,
+    "before": "The recommendation engine calls available prediction and data services, normalizes the factors and calculates a deterministic weighted score. The magnitudes of the default coefficients total one, with risk subtracted. Positive coefficients total 0.95, so perfect positive factors and zero risk give a theoretical maximum of 95. The score stays within 0 to 100. It is neither a probability nor a model confidence percentage.",
+    "after": "The deterministic score normalizes factors and subtracts risk. Coefficient magnitudes total one, but positive weights total 0.95, giving a theoretical maximum of 95 at zero risk. Clamping to 0–100 does not make it a probability or confidence percentage.",
+    "saved": 25
+  },
+  {
+    "index": 356,
+    "before": "Demand estimation first uses the local dataset's median production baseline for crop and season, then tries an external production reference and finally a catalog fallback. Production does not directly measure willingness to purchase. This thesis therefore describes these values as demand proxies, even when the API status is REAL. National production cannot be directly subtracted from local participating-user supply unless geography, time and units are aligned.",
+    "after": "Demand falls back from crop-season median production to an external production reference and catalog values. These are proxies even with API status REAL. Production does not measure purchase intent; geography, time and units must match planned supply.",
+    "saved": 29
+  },
+  {
+    "index": 357,
+    "before": "Confirmed active plans provide a separate total of expected tonnes, cultivated hectares and unique farmer count. What-if simulation adds a proposed plan to this estimate without saving it. Farmers can see the estimated effect of their choice, but the result does not mean that the platform covers the whole agricultural market.",
+    "after": "Active plans supply expected tonnes, hectares and unique farmer counts. What-if simulation adds a proposed plan without saving it. Neither calculation covers the whole market.",
+    "saved": 26
+  },
+  {
+    "index": 359,
+    "before": "The selected crop becomes a calendar based on the actual planting date and estimated duration. Preparation starts before planting, and field tasks continue until the estimated harvest date. Farmers can complete or postpone activities, record fertilizer actually used and close the plan with a harvest record. Rescheduling moves pending tasks while retaining completed history.",
+    "after": "Planting date and duration generate preparation-through-harvest tasks. Farmers complete or postpone activities, record fertilizer use and close plans with harvest records. Rescheduling preserves completed history and moves pending tasks.",
+    "saved": 25
+  },
+  {
+    "index": 360,
+    "before": "Weather advice applies to the date of the activity. The client treats forecasts older than twelve hours as stale and only uses dates included in the short forecast response. Heavy rainfall, rain during irrigation and high temperature lead to different guidance. These thresholds are practical software rules, not a calibrated water-balance model. Fertilizer checkpoints for selected crops refer to Department of Agriculture guidance; quantities still need soil, variety and local advice [23].",
+    "after": "Advice uses the activity date and short-range forecasts; data older than twelve hours is stale. Rain and temperature thresholds are software rules, not calibrated water balance. Fertilizer checkpoints refer to Department of Agriculture guidance but require soil, variety and local advice [23].",
+    "saved": 30
+  },
+  {
+    "index": 361,
+    "before": "The Spring worker creates durable in-app reminders without requiring the mobile screen to stay open. Native push delivery needs permission, a valid Expo token and operating-system support. Supported native devices use a local scheduling fallback when server push is unavailable. Running the application in a browser cannot establish reliable native push delivery.",
+    "after": "A Spring worker creates durable reminders. Native push requires permission, a valid Expo token and OS support; supported devices can fall back to local scheduling. Browser execution cannot establish native delivery reliability.",
+    "saved": 20
+  },
+  {
+    "index": 363,
+    "before": "The artifact uses Expo and React Native with TypeScript for the farmer and buyer client, Java 17 and Spring Boot for operational services, Flask for production and price inference, and FastAPI for recommendation services. Firebase Authentication and Cloud Firestore provide client identity and document persistence. The modelling pipeline uses scikit-learn preprocessing, XGBoost estimation and joblib serialization. A separate optional HARTI daily-price component uses Random Forest. TypeScript compilation, Python pytest checks and targeted Spring tests provide technical evaluation tools. Chapter 5 describes the implementation responsibilities and versions recorded in the project.",
+    "after": "Tools include Expo/React Native and TypeScript, Java 17/Spring Boot, Flask, FastAPI, Firebase Authentication, Firestore, scikit-learn, XGBoost and joblib. The optional HARTI component uses Random Forest. TypeScript, pytest and targeted Spring tests support evaluation; Chapter 5 records versions.",
+    "saved": 53
+  },
+  {
+    "index": 365,
+    "before": "Evaluation separates software behaviour, model fit and agricultural impact. Deterministic unit tests check scoring and date rules; component harnesses check cultivation interactions and bilingual states; TypeScript compilation checks client contracts. Saved baseline models are assessed using an 80/20 synthetic holdout with random_state 42 and MAE, RMSE and R-squared. The optional HARTI model uses a chronological holdout. Chapter 6 reports the available outcomes, including interrupted test runs, and discusses validity. Representative field accuracy, farmer usability and market effects require separate empirical studies and are not inferred from these checks.",
+    "after": "Evaluation combines deterministic tests, bilingual component harnesses and TypeScript compilation. Baseline metrics use the seeded 80/20 synthetic holdout; HARTI uses chronological validation. Chapter 6 reports completed and interrupted checks. Field accuracy, usability and market effects require separate studies.",
+    "saved": 50
+  },
+  {
+    "index": 367,
+    "before": "Personal information includes names, contact details, location and farming records. The project should collect only what it needs, explain why directory information is visible and keep server credentials out of client bundles and thesis listings. The thesis contains no service-account keys, private tokens or environment secrets.",
+    "after": "Names, contacts, locations and farm records require limited collection and clear directory disclosure. Server credentials must remain outside clients and listings; no keys, private tokens or environment secrets are included here.",
+    "saved": 15
+  },
+  {
+    "index": 368,
+    "before": "The system may affect decisions with financial and agronomic consequences. It must distinguish estimates from guaranteed outcomes and avoid calling gross revenue profit when costs have not been recorded. No interview quotations, survey percentages, consent records or participant findings are invented. University approval and consent procedures should be followed before recruiting people for human-subject evaluation.",
+    "after": "Advice must distinguish estimates from guarantees and revenue from profit. Human-subject studies require university approval and consent. No quotations, survey percentages, consent records or participant findings are invented.",
+    "saved": 27
+  },
+  {
+    "index": 371,
+    "before": "The design connects user goals with service boundaries and persistent records. Seven supplied diagrams show the conceptual design. They are retained as original project artifacts, with explanations of how they differ from the current implementation. An earlier design choice should not be taken as evidence that the same technology is deployed today.",
+    "after": "Seven supplied diagrams document conceptual design. Explanations distinguish earlier choices from current implementation; diagrams alone do not establish deployed technology.",
+    "saved": 32
+  },
+  {
+    "index": 372,
+    "before": "The farmer workflow starts with identity and profile completion, followed by crop recommendation or direct prediction and a saved cultivation plan. Farmers can change the decision before confirmation. Once saved, the plan can be reopened from Home, Growing Plans or a notification link. Completion and harvest records extend the workflow beyond a one-time prediction.",
+    "after": "Identity and profiles lead to recommendation or prediction, then a saved plan. Farmers may revise choices before confirmation and reopen saved activities through Home, Growing Plans or notifications, continuing through harvest.",
+    "saved": 23
+  },
+  {
+    "index": 373,
+    "before": "The buyer workflow focuses on discovery and procurement. Buyer requirements, farmer profiles, market prices, saved contacts and deal states organize potential exchanges. Administrators can review records and operational availability. Separate role-based interfaces help users navigate, but data protection also requires server-side authorization.",
+    "after": "Buyers use requirements, profiles, prices, contacts and deal states. Administrators review records and availability. Role-specific screens aid navigation but require server authorization for protection.",
+    "saved": 18
+  },
+  {
+    "index": 377,
+    "before": "The frontend uses Spring for operational data, Flask for farm prediction and FastAPI for recommendation and agent workflows. Firebase Authentication handles client identity, while Firestore stores operational documents. Neo4j and language-model providers are optional integrations. The system should report whether they are available rather than assume they are running.",
+    "after": "Spring handles operations, Flask prediction and FastAPI recommendations. Firebase Authentication provides identity; Firestore stores documents. Neo4j and LLM providers are optional and report availability.",
+    "saved": 25
+  },
+  {
+    "index": 378,
+    "before": "The architecture drawing focuses on a Python backend and an agentic AI layer. The current code also includes a Spring operational service. Google Maps appears in the drawing, but the inspected weather and field-location code uses Open-Meteo geocoding and GPS-related client capabilities. Google Maps therefore remains a conceptual integration in this drawing unless a current screen demonstrates its use. Optional LLM explanations do not replace deterministic numerical calculations.",
+    "after": "The drawing emphasizes Python and agents; current services also include Spring. Google Maps is conceptual here: inspected location and weather paths use GPS and Open-Meteo geocoding. LLM explanations leave numerical calculations deterministic.",
+    "saved": 36
+  },
+  {
+    "index": 381,
+    "before": "The original architecture connects clients, databases, forecasting, agent services and real-time updates. Section 4.2 explains the current service responsibilities and optional integrations.",
+    "after": "The drawing connects clients, databases, forecasts, agents and updates; the text above identifies current responsibilities.",
+    "saved": 7
+  },
+  {
+    "index": 387,
+    "before": "Farmers and buyers share authentication, dashboards, market information and notifications. Profile completion collects the information needed for each role. The administrator manages operational records and model-related information. The supplied use case model shows these actors and their main functions.",
+    "after": "Farmers and buyers share authentication, dashboards, market information and notifications. Role profiles collect relevant details; administrators manage records and model information.",
+    "saved": 18
+  },
+  {
+    "index": 388,
+    "before": "Cultivation management and Trade Hub have developed beyond this diagram. Appendix A describes their implemented use cases: selecting a recommendation, configuring a plan, managing pending activities, viewing weather advice, completing tasks and recording harvest. These descriptions show the final artifact's functions that are missing from the original use case diagram.",
+    "after": "Appendix A covers cultivation and Trade Hub extensions beyond the original use-case model, including plan configuration, weather advice, tasks and harvest.",
+    "saved": 29
+  },
+  {
+    "index": 396,
+    "before": "The class model separates User specializations from LandPlot, Crop, WeatherData, HarvestPrediction, MarketPrice, Notification, ForecastService and MLModel. Farmers can own multiple plots, and crops link to production and price information. These domain concepts explain the relationships even when the runtime uses a Firestore document rather than a Java or Python class.",
+    "after": "The class model connects User specializations, LandPlot, Crop, WeatherData, HarvestPrediction, MarketPrice, Notification, ForecastService and MLModel. Farmers may own multiple plots; Firestore documents implement these concepts without requiring matching classes.",
+    "saved": 21
+  },
+  {
+    "index": 397,
+    "before": "ForecastService lists Random Forest and ARIMA in the supplied model. The current baseline training code uses XGBoost for production and price, while a separate HARTI service uses Random Forest. ARIMA remains an earlier conceptual design option. The diagram's confidenceScore attribute also does not establish that the deployed service returns a calibrated probability.",
+    "after": "The drawing lists Random Forest and ARIMA. Current baselines use XGBoost; the separate HARTI component uses Random Forest. ARIMA remains conceptual, and confidenceScore does not establish calibrated probabilities.",
+    "saved": 24
+  },
+  {
+    "index": 400,
+    "before": "This model shows conceptual entities and service responsibilities. Appendix E provides enlarged class and data-model details.",
+    "after": "The model shows conceptual entities and service responsibilities rather than exact runtime classes.",
+    "saved": 3
+  },
+  {
+    "index": 405,
+    "before": "The interface uses role-specific dashboards, clear action cards, consistent forms, readable units and visible loading or failure states. A shared theme controls light and dark appearances. Translation keys and canonical option values keep visible Sinhala text separate from stored API values. This helps prevent translated crop or district labels from changing the values expected by a backend.",
+    "after": "Role dashboards, action cards, forms, units and loading/error states share theme and translation providers. Canonical stored options remain separate from Sinhala labels, protecting API contracts during language changes.",
+    "saved": 29
+  },
+  {
+    "index": 406,
+    "before": "Appendix B presents 30 supplied screenshots of the farmer, buyer and administration interfaces. Each figure identifies the screen and its visible function. The images demonstrate a visible state; automated checks provide more direct evidence for date handling, language changes and interaction behaviour.",
+    "after": "Appendix B contains all 30 supplied farmer, buyer and administration screenshots. Visible states demonstrate interfaces; automated checks provide stronger evidence of dates, translations and interactions.",
+    "saved": 17
+  },
+  {
+    "index": 408,
+    "before": "The supplied ER diagrams show a relational conceptual schema for users, role profiles, plots, crops, predictions, prices, demand records and notifications. The dark version adds a REGION entity and climate-data relationship. The light version includes an ML_MODEL entity. They are therefore design variants, not duplicate exports.",
+    "after": "The relational ER variants cover users, profiles, plots, crops, predictions, prices, demand and notifications. The dark variant adds REGION and climate relationships; the light variant includes ML_MODEL.",
+    "saved": 19
+  },
+  {
+    "index": 409,
+    "before": "The implementation stores data in Firestore collections using document identifiers [19]. Identifiers in documents and application validation maintain the relationships shown as foreign keys in the conceptual diagrams. Firestore does not automatically enforce relational foreign keys. The application needs explicit rules for deletion, duplication, access control and transaction boundaries.",
+    "after": "Firestore uses document identifiers [19]. Application validation maintains conceptual relationships because foreign keys are not enforced automatically. Deletion, duplication, transactions and access require explicit rules.",
+    "saved": 24
+  },
+  {
+    "index": 410,
+    "before": "The cultivation extension stores calendar configuration and activities within a crop plan. Each activity has a stable identifier, kind, due date, time, status, bilingual text and optional completion or quantity information. The plan stores planting and harvest dates, duration, location context, reminder preferences and an optional actual harvest record. Notifications identify the plan and activity so users can reopen the relevant task.",
+    "after": "Plans embed calendar configuration and activities with stable IDs, kind, date, time, status, bilingual text and optional completion or quantity fields. Plan dates, duration, location, reminders and actual harvest support linked notifications.",
+    "saved": 30
+  },
+  {
+    "index": 415,
+    "before": "The light ER model shows conceptual keys and relationships. The implementation maps them to document storage rather than deploying the SQL schema shown here.",
+    "after": "The relational keys map to document storage; the illustrated SQL schema is not deployed.",
+    "saved": 10
+  },
+  {
+    "index": 420,
+    "before": "The alternative ER diagram shows region and climate relationships explicitly. It is retained as a conceptual design variant, with readable detail panels in Appendix E.",
+    "after": "This conceptual variant makes region and climate relationships explicit.",
+    "saved": 16
+  },
+  {
+    "index": 426,
+    "before": "The activity model follows the login-to-forecast workflow through profile completion, data collection, preprocessing, prediction, persistence and notification. Parallel branches show independent data retrieval and model-related processing. The output appears after the required information has been assembled.",
+    "after": "The activity model traces login, profile completion, retrieval, preprocessing, prediction, persistence and notifications. Independent retrieval and processing branches join before output.",
+    "saved": 15
+  },
+  {
+    "index": 427,
+    "before": "The diagram shows automatic hyperparameter retuning when confidence falls below 80 percent. This loop is conceptual. The inspected production inference code loads stored artifacts; it does not demonstrate automatic per-request retuning or a calibrated confidence threshold. Training and inference should remain separate in the implemented service.",
+    "after": "The drawing's retuning below 80 percent confidence is conceptual. Current inference loads stored artifacts without demonstrated per-request retraining or calibrated confidence thresholds; training remains separate.",
+    "saved": 21
+  },
+  {
+    "index": 428,
+    "before": "The sequence model shows exchanges between the client, backend, authentication, forecast, notification and database participants. It describes messages and responsibilities rather than the exact current endpoints. Its SQL statements represent logical data operations, while the runtime uses Firestore calls. Chapter 5 and Appendix C provide code excerpts as implementation evidence.",
+    "after": "The sequence model shows logical client, backend, authentication, forecast, notification and database exchanges. SQL represents operations implemented through Firestore; Chapter 5 and Appendix C show current code.",
+    "saved": 23
+  },
+  {
+    "index": 431,
+    "before": "The original activity model shows user actions, data preparation, forecasting and notification. Its conceptual confidence-based retraining is not claimed as current inference behaviour.",
+    "after": "Confidence-based retraining in the original activity model remains conceptual.",
+    "saved": 14
+  },
+  {
+    "index": 436,
+    "before": "The diagram shows the original login, forecast and notification exchange. Some conceptual labels differ from the current prediction algorithms and storage operations.",
+    "after": "Some original sequence labels differ from current algorithms and storage operations.",
+    "saved": 11
+  },
+  {
+    "index": 441,
+    "before": "After reviewing recommendations, the farmer selects a crop and opens its plan screen. The screen keeps the selected crop, farm context and prediction summary. The farmer enters or confirms the field planting date, duration, plot name, soil information and variety where available. Confirmation saves one plan rather than creating a duplicate on each visit.",
+    "after": "The crop-plan screen retains the recommendation and farm context. Farmers confirm planting date, duration, plot, soil and variety; revisiting a saved plan does not create duplicates.",
+    "saved": 28
+  },
+  {
+    "index": 442,
+    "before": "Preparation tasks cover ground work and seed or soil checks before planting. Where a crop programme is available, it provides fertilizer review dates. Other crops receive clearly estimated checkpoints that require agricultural advice. Irrigation tasks include weather guidance and still require field moisture checks. Weekly inspections continue throughout cultivation.",
+    "after": "Preparation includes ground and seed/soil checks. Available crop programmes set fertilizer reviews; other checkpoints are labelled estimates requiring local advice. Irrigation includes weather and field-moisture checks, with weekly inspections.",
+    "saved": 20
+  },
+  {
+    "index": 443,
+    "before": "Farmers can complete a task with a note and record the amount of fertilizer actually applied. Postponement updates the pending schedule. Changing the planting date moves pending tasks but preserves completed records. Harvest closure records the date, quantity and price, marks the plan completed and removes it from future active-supply calculations. Progress percentage measures task processing, not biological crop growth or expected model accuracy.",
+    "after": "Completion records notes and actual fertilizer quantities. Postponement or planting changes move pending tasks while preserving history. Harvest records date, quantity and price, completes the plan and removes active supply. Progress measures tasks, not crop growth or model accuracy.",
+    "saved": 25
+  },
+  {
+    "index": 445,
+    "before": "Service boundaries separate operational records, prediction and recommendation so each responsibility can be tested and maintained independently. This improves traceability but introduces configuration and availability dependencies. Firestore matches the implemented document-oriented plan and activity structure; application validation must maintain relationships that the conceptual relational diagrams show as foreign keys.",
+    "after": "Separate operational, prediction and recommendation services support testing and maintenance but add dependencies. Firestore fits embedded plans and activities; application validation maintains conceptual relationships.",
+    "saved": 25
+  },
+  {
+    "index": 446,
+    "before": "Deterministic scoring makes rankings repeatable and exposes the contribution of each factor. Optional language generation explains the computed result while leaving numerical ranking under explicit rules. Persisting the selected recommendation as a cultivation plan connects planning with later task and harvest records. English and Sinhala labels share canonical stored values to support local access without changing API contracts.",
+    "after": "Explicit factors make ranking repeatable. Optional language generation explains results; persisted plans link recommendations to tasks and harvest. Canonical stored values support both English and Sinhala without changing contracts.",
+    "saved": 29
+  },
+  {
+    "index": 447,
+    "before": "These choices are justified by the artifact requirements and implementation constraints. They do not establish comparative superiority over alternative architectures. The retained conceptual diagrams are interpreted against the current implementation, including the differences in storage, algorithms and optional integrations.",
+    "after": "These choices meet prototype requirements, without establishing architectural superiority. Diagrams must be read alongside current storage, algorithms and optional integrations.",
+    "saved": 19
+  },
+  {
+    "index": 450,
+    "before": "AgriLanka uses cooperating services within a shared client workflow. This chapter explains the technology choices, data contracts and main execution paths. The code excerpts come from the project source, not hypothetical implementations. Appendix C includes longer excerpts and source line locations.",
+    "after": "This chapter traces implemented services, contracts and execution paths. Source excerpts are from the repository; Appendix C provides longer listings and locations. Listings omit blank lines and wrap for print; execute the repository files.",
+    "saved": 7
+  },
+  {
+    "index": 453,
+    "before": "Table 5.1 records the technologies and versions identified in the implementation. The client, Java service and Python services run as cooperating components with separate configuration and dependency requirements. Model artifacts, Firestore access and external weather or market sources must be available for the corresponding live paths. Appendix D records verification commands and working directories. The available evidence does not define a single reproducible hardware and operating-system benchmark configuration.",
+    "after": "Table 5.1 records technologies and versions. Services need separate dependencies, configuration, model artifacts and external access. Appendix D supplies commands; no single hardware/OS benchmark configuration is established.",
+    "saved": 41
+  },
+  {
+    "index": 455,
+    "before": "Implementation connected identity and profile collection with farm inputs, production and price inference, deterministic crop ranking and confirmed cultivation plans. The saved plan then supports field activities, weather guidance, reminders and harvest closure. Buyer and administrator functions extend the shared operational records. Development involved repeated refinement of these workflows rather than a documented controlled experiment. The following component descriptions trace the resulting execution paths.",
+    "after": "Implementation connected identity, farm inputs, inference and ranking to saved cultivation plans, field tasks, weather, reminders and harvest. Buyer and administrator functions share operational records. Iterative refinement is not a controlled experiment.",
+    "saved": 32
+  },
+  {
+    "index": 458,
+    "before": "The frontend has a central role-aware screen flow and reusable components for dashboard information, prediction, markets, notifications and settings. Typed API modules separate requests from presentation logic. A SafeAreaProvider encloses the application so native and web screens can read inset values safely. Theme and internationalization providers keep visual and language state consistent.",
+    "after": "Role-aware navigation uses reusable screens and typed API modules. SafeAreaProvider supports native/web insets; theme and internationalization providers coordinate appearance and language.",
+    "saved": 31
+  },
+  {
+    "index": 459,
+    "before": "Firebase Authentication establishes client identity. The Spring API retrieves operational profiles using the selected role and account context. In production, the service must verify a bearer token and base authorization on that verified identity. The cultivation update checks a supplied farmer identifier against the plan, but a client-controlled identifier does not prove identity. These record consistency checks therefore do not establish complete security assurance.",
+    "after": "Firebase authenticates clients; Spring retrieves role-specific profiles. Production authorization must use verified bearer identity. Comparing a client-supplied farmer identifier with a plan checks consistency, not proven ownership.",
+    "saved": 37
+  },
+  {
+    "index": 461,
+    "before": "The prediction request includes crop, season, region, district, land area, irrigation and relevant numerical context. The production pipeline builds a DataFrame in the saved feature order and returns total kilograms. A crop median converts production into relative supply for the price pipeline. Production multiplied by price gives expected revenue.",
+    "after": "Saved feature ordering structures crop, season, region, district, area, irrigation and numerical inputs. Production returns kilograms; crop medians derive relative supply for price. Their product gives gross revenue.",
+    "saved": 21
+  },
+  {
+    "index": 462,
+    "before": "When the optional HARTI artifact supplies a price, the farm prediction code blends 80 percent of the daily-model result with 20 percent of the baseline farm-context result. If the artifact is missing or rejects the input, the baseline result remains. This daily price signal is not a validated forecast of the price at harvest. A source label in the response makes that distinction clear.",
+    "after": "An available HARTI artifact contributes 80 percent of the blended price; baseline farm context contributes 20 percent. Missing or rejected input retains baseline price. Source labels distinguish this daily signal from a validated harvest-price forecast.",
+    "saved": 29
+  },
+  {
+    "index": 463,
+    "before": "If fertilizer quantity is left out, the model input defaults to 150 kilograms per hectare multiplied by area. This is a numerical default for the prediction feature pipeline, not agronomic advice to apply that amount. The cultivation screen separately asks for locally approved fertilizer formulation and quantity.",
+    "after": "Omitted fertilizer defaults to 150 kilograms per hectare times area for inference only. This is not an application recommendation; cultivation requires locally approved formulation and quantity.",
+    "saved": 21
+  },
+  {
+    "index": 479,
+    "before": "The calculation estimates production and price separately, then uses them to calculate gross revenue. The optional blend changes the price source, but it does not guarantee a sale or profit.",
+    "after": "The blend estimates gross revenue, without guaranteeing sales or profit.",
+    "saved": 20
+  },
+  {
+    "index": 482,
+    "before": "The service ranks catalog crops eligible for the requested season. For each crop, it retrieves a production estimate, price context, weather information, planned supply and demand proxy. It handles failures at the integration boundary so another available source can be used with an appropriate status. These labels need care: REAL may mean that a configured model or source returned data, not that the value is an observed outcome.",
+    "after": "Season-eligible crops receive production, market, weather, supply and demand factors. Integration failures trigger labelled fallbacks. REAL can indicate a responding source or model rather than an observed outcome.",
+    "saved": 40
+  },
+  {
+    "index": 483,
+    "before": "Yield, price, demand, supply gap, competition, weather and revenue add to the score; risk reduces it. Coefficient settings are defined centrally. After the calculations, an optional LLM turns the structured results into explanatory text. The deterministic result controls the ranking, so unit tests can check score bounds and expected behaviour without a language-model key.",
+    "after": "Centrally configured coefficients combine positive factors and subtract risk. Optional LLM text explains the deterministic result; tests check scores without a language-model key.",
+    "saved": 31
+  },
+  {
+    "index": 504,
+    "before": "With the current coefficients, perfect positive factors and zero risk give a score of 95. This is a decision index on the configured scale, not a calibrated percentage probability of success.",
+    "after": "The current maximum is 95, a decision index rather than success probability.",
+    "saved": 19
+  },
+  {
+    "index": 507,
+    "before": "Crop plans are first saved to Firestore, the authoritative operational store. The Python service only attempts optional Neo4j synchronization after that write succeeds. If graph synchronization fails, the saved plan remains available. The returned synchronization status can be reviewed or used for a later retry.",
+    "after": "Firestore saves plans before optional Neo4j synchronization. Graph failure leaves the authoritative plan intact; synchronization status supports review or retry.",
+    "saved": 25
+  },
+  {
+    "index": 508,
+    "before": "Planned-supply aggregation filters plans by active status, crop, season and year, with optional location matching. It totals cultivated area and predicted tonnes and counts unique farmer identifiers. A successful query with no matching plans returns zero with a source status. A failed read returns an unavailable status. The interface must keep these cases separate because they mean different things.",
+    "after": "Aggregation filters active plans by crop, season and year, optionally location, then totals hectares, predicted tonnes and unique farmers. Successful empty queries return zero; failed reads remain unavailable.",
+    "saved": 31
+  },
+  {
+    "index": 509,
+    "before": "The current aggregation covers a whole season and year. It does not divide expected supply by harvest week, grade, market destination or actual sale commitment. Those details need to be added before the totals can support detailed procurement or regional balance claims.",
+    "after": "Season-year totals do not distinguish harvest week, grade, destination or sale commitment, limiting detailed procurement and regional-balance interpretation.",
+    "saved": 24
+  },
+  {
+    "index": 511,
+    "before": "The cultivation library stores field dates as calendar strings rather than UTC-midnight events. Sri Lankan date conversion uses the local offset, while server reminder validation uses Asia/Colombo. This consistency prevents planting and due dates from shifting when a client or host uses another timezone.",
+    "after": "Calendar strings preserve field dates. Client Sri Lankan conversion and server Asia/Colombo validation prevent timezone-related planting or due-date shifts.",
+    "saved": 25
+  },
+  {
+    "index": 512,
+    "before": "Each activity has a stable identifier and one of three states: pending, completed or skipped. Changing the planting date only shifts pending activities. Recorded completion dates, fertilizer quantities and notes remain a history of what the user entered. A harvest record closes the active workflow. A completed task or progress score does not establish that the field operation was carried out correctly.",
+    "after": "Stable activities are pending, completed or skipped. Planting changes shift pending dates while retaining completion, fertilizer and notes. Harvest closes the workflow; recorded completion does not verify field correctness.",
+    "saved": 33
+  },
+  {
+    "index": 519,
+    "before": "The subtraction is simple, but both inputs must cover the same geography, period and units. Even a mathematically correct demand gap can mislead if demand and planned supply represent different populations.",
+    "after": "Demand and supply must match geography, period and units; correct subtraction alone does not establish economic validity.",
+    "saved": 14
+  },
+  {
+    "index": 522,
+    "before": "The client uses field or profile location to retrieve a seven-day forecast. Advice applies to the selected activity date. If a forecast is missing or stale, the system asks the farmer to check conditions instead of inventing an irrigation instruction. Rainfall thresholds prompt inspection or postponement, and high temperature prompts cooler working times. The system does not calculate irrigation volume in litres or millimetres from soil water storage or evapotranspiration.",
+    "after": "Seven-day forecasts use field/profile location and activity date. Missing or stale forecasts prompt inspection. Rainfall thresholds suggest checks or postponement; heat suggests cooler hours. Advice does not calculate irrigation volume from soil storage or evapotranspiration.",
+    "saved": 35
+  },
+  {
+    "index": 523,
+    "before": "The reminder worker checks pending activities, builds deterministic event references and creates notification documents within a transaction. Before sending a push, it confirms that the plan is active, reminders are enabled and the activity is still pending on the same date. These checks reduce obsolete reminders after rescheduling or harvest. Push tickets are checked, but receiving a ticket does not prove that a farmer saw or acted on the message [24].",
+    "after": "The worker transactionally creates deterministic notification events. Before push it rechecks active status, reminders and pending activity date, reducing obsolete delivery. Push tickets do not prove receipt or action [24].",
+    "saved": 41
+  },
+  {
+    "index": 524,
+    "before": "Native local reminders provide a fallback when there is no server push token. Browser execution skips this scheduling path. Physical-device tests are needed for native notification permission, token registration, delivery while the app is closed and device-specific behaviour.",
+    "after": "Native local reminders provide a no-token fallback; browsers skip scheduling. Physical devices must verify permission, registration, closed-app delivery and OS behaviour.",
+    "saved": 17
+  },
+  {
+    "index": 526,
+    "before": "The buyer interface provides market information, requirements and farmer discovery. Trade Hub supports listings and interactions, and deal screens show the state of an exchange. The platform records coordination but does not implement payment settlement. Expected revenue therefore cannot be treated as an invoice, completed payment or verified farmgate sale.",
+    "after": "Buyers use prices, requirements, discovery, listings and deal states. Coordination excludes payment settlement; expected revenue is neither an invoice nor verified payment or farmgate sale.",
+    "saved": 25
+  },
+  {
+    "index": 527,
+    "before": "The administrative dashboard uses reusable panels, tables and forms to show operational records and service status. Failed backend requests appear as availability issues, with connection details available for diagnosis. A successful frontend build confirms compilation and packaging. It does not confirm database access, external service availability or administrator authorization in deployment.",
+    "after": "Reusable administration panels show records and health. Failed requests expose availability issues. Frontend compilation and packaging do not verify live databases, providers or deployed authorization.",
+    "saved": 26
+  },
+  {
+    "index": 529,
+    "before": "Shared dictionaries, interpolation and canonical options localize visible text. Translation checks cover Trade Hub, Farmer Toolkit, Profile and Yield Prediction forms, including errors and language switching. Cultivation plans store activity text in English and Sinhala so instructions remain available when a record is reopened.",
+    "after": "Shared dictionaries and canonical options cover forms, errors and language switching. Plans retain English and Sinhala activity text for reopening.",
+    "saved": 24
+  },
+  {
+    "index": 530,
+    "before": "The UI refinement uses a shared forest-green palette, warm surfaces, consistent cards and restrained shadows. Mobile action grids and wider desktop layouts use different column arrangements. Light and dark appearances share semantic color tokens. These choices aim to improve consistency, but representative users still need to assess usability and readability. Appendix B presents the supplied screenshots of the current interfaces.",
+    "after": "Shared colours, surfaces, cards, shadows and semantic light/dark tokens coordinate mobile and desktop layouts. Appendix B shows interfaces; representative users must assess readability and usability.",
+    "saved": 35
+  },
+  {
+    "index": 532,
+    "before": "The baseline production and price pipelines use the synthetic dataset and training procedure described in Section 3.4.1. Both use XGBoost with 400 estimators, maximum depth 6, learning rate 0.05 and random_state 42. Serialized preprocessing and feature metadata support inference consistency. Appendix C retains the training excerpts. The recorded baseline results in Chapter 6 concern saved artifacts and are distinct from the optional daily-market component below.",
+    "after": "Both baseline XGBoost pipelines use 400 estimators, depth 6, learning rate 0.05 and random_state 42, with serialized preprocessing and feature metadata. Appendix C shows training; Chapter 6 reports saved-artifact results separately from HARTI.",
+    "saved": 32
+  },
+  {
+    "index": 533,
+    "before": "The Spring service finds HARTI bulletin content and stores dated records. A date-based identity prevents repeated ingestion from duplicating the same bulletin. Parsing crop names and numeric ranges needs to handle layout changes and missing content. Current quotations, normalized daily observations and predicted future prices remain different kinds of evidence.",
+    "after": "Spring archives dated HARTI bulletins using date-based identities to avoid duplicates. Parsing must tolerate crop-name, range and layout changes. Quotations, normalized observations and forecasts remain distinct evidence.",
+    "saved": 23
+  },
+  {
+    "index": 534,
+    "before": "The optional price-learning service turns archived entries into crop-date observations. Training requires enough rows and at least three bulletin dates. A Random Forest estimates price from crop and calendar features. Metadata records data coverage, training time and validation MAE. The promotion rule allows a candidate no more than two percent worse than the stored previous MAE. Stronger validation would test the candidate and active models on the same untouched future block and compare both with a simple persistence baseline.",
+    "after": "The optional Random Forest uses crop/calendar features and requires sufficient rows and three bulletin dates. Metadata records coverage, time and MAE. Promotion permits two percent degradation against stored MAE; stronger evaluation compares both models and persistence on one untouched future block.",
+    "saved": 38
+  },
+  {
+    "index": 536,
+    "before": "Integration depends on multiple local services, network addresses, credentials and optional providers. Source-specific failure states help distinguish a missing service from an empty result. HARTI parsing also depends on bulletin layouts and crop-name normalization. Date handling must preserve Sri Lankan field dates across client and server timezones, while rescheduling must retain completed activity history.",
+    "after": "Local services, addresses, credentials and optional providers create integration dependencies. Failure states separate unavailable services from empty data. HARTI normalization and timezone-safe rescheduling require particular care.",
+    "saved": 28
+  },
+  {
+    "index": 537,
+    "before": "The modelling and data challenges include synthetic training assumptions, first-stage error propagation, pre-split crop reference statistics and demand proxies whose geography or time scale may differ from registered supply. Canonical values must remain stable when interface language changes. Native reminder delivery requires physical-device verification, and deployment needs verified identity, role and ownership enforcement. Chapter 6 evaluates the evidence available for these issues without treating unverified paths as completed tests.",
+    "after": "Other challenges include synthetic assumptions, propagated error, pre-split statistics, mismatched demand scales, stable bilingual options, native reminders and identity/ownership enforcement. Chapter 6 distinguishes verified behaviour from unresolved paths.",
+    "saved": 41
+  },
+  {
+    "index": 540,
+    "before": "Testing checks whether the implementation follows its defined rules. The verification recorded here took place on 20 October 2026 and covered bilingual components, calendar and interaction checks, TypeScript compilation and Python tests. Results need to be read alongside the test environment. A mocked external tool can test response handling without proving that the external service is available.",
+    "after": "Verification on 20 October 2026 covered bilingual components, calendars, interactions, TypeScript and Python. Controlled tools test response handling without establishing external-service availability.",
+    "saved": 35
+  },
+  {
+    "index": 541,
+    "before": "Pure-function tests cover dates, score bounds, supply aggregation and weather advice. Component harnesses exercise the actual cultivation screen logic with controlled host and service dependencies. API tests use controlled clients and mocked sources so they can be repeated. Static TypeScript checks identify incompatible contracts before execution.",
+    "after": "Pure functions test dates, scores, supply and weather. Component harnesses exercise cultivation logic with controlled dependencies; API doubles support repeatability. TypeScript checks incompatible client contracts.",
+    "saved": 21
+  },
+  {
+    "index": 542,
+    "before": "Reminder tests cover date and phase decisions. They do not test native push receipt, which is outside the evidence reported here. Backend controller unit tests also do not establish a complete authenticated deployment. No production load test, penetration test or representative farmer usability study is claimed.",
+    "after": "Reminder-date and controller tests do not establish native receipt or authenticated deployment. No production load, penetration or representative usability study is claimed.",
+    "saved": 24
+  },
+  {
+    "index": 547,
+    "before": "Date tests check that planned harvest equals planting plus duration and that field dates stay valid across month and year boundaries. Rescheduling tests check that pending tasks move while completed history remains unchanged. They also check that confirming a plan and revisiting the cultivation screen does not create a duplicate.",
+    "after": "Tests check planting-plus-duration harvest dates, month/year boundaries, pending-task rescheduling, preserved completed history and duplicate-free confirmation and reopening.",
+    "saved": 33
+  },
+  {
+    "index": 548,
+    "before": "Fertilizer completion tests check that applied quantities are stored as user-entered facts. Postponement tests keep the activity identity while changing due information. Harvest closure tests check the completed lifecycle state and active-plan views. These tests concern application state, not nutrient sufficiency or harvest quality.",
+    "after": "Tests retain user-entered fertilizer quantities and postponed activity IDs, and verify harvest lifecycle and active views. They do not assess nutrient sufficiency or harvest quality.",
+    "saved": 19
+  },
+  {
+    "index": 552,
+    "before": "Scoring tests check positive and negative demand gaps, competition levels and score bounds. Revenue tests check the conversion from tonnes per hectare to total kilograms and distinguish gross revenue from a cost-adjusted label. A perfect factor vector tests the theoretical score ceiling of 95.",
+    "after": "Scoring checks gaps, competition, bounds and the theoretical ceiling of 95. Revenue checks tonnes-per-hectare conversion to kilograms and gross versus cost-adjusted labels.",
+    "saved": 22
+  },
+  {
+    "index": 553,
+    "before": "These contract checks matter because a result can appear reasonable while using the wrong units or interpretation. A tonne-to-kilogram error changes revenue by a factor of one thousand. A demand gap based on mismatched scales can also be reproducible but economically invalid. Unit tests therefore need data-contract and domain validation alongside them.",
+    "after": "A tonne-to-kilogram error changes revenue a thousandfold. Reproducible gaps can still misuse geographic scales. Contract tests therefore need domain validation.",
+    "saved": 32
+  },
+  {
+    "index": 555,
+    "before": "Translation verification checks several visible states while preserving canonical stored options. The cultivation harness exercises six tabs in both supported languages. TypeScript compilation checks client contracts after UI and workflow changes. An earlier isolated browser review covered twelve frontend screens at a 390-pixel viewport, with no page errors or horizontal overflow. It used sample responses, so it is development evidence rather than a new field usability result.",
+    "after": "Checks preserve canonical values while switching language and exercise six cultivation tabs bilingually. TypeScript compilation follows changes. An earlier 390-pixel browser review found no page errors or overflow across twelve sample-response screens; this remains development evidence, not field usability.",
+    "saved": 28
+  },
+  {
+    "index": 556,
+    "before": "Even a valid client may fail to retrieve data because of external credentials, service startup, network addresses, firewall configuration or native permissions. Timeout and empty states should make these problems clear. A rendered placeholder or development screenshot does not demonstrate successful live integration.",
+    "after": "Credentials, startup, LAN addresses, firewalls and native permissions can defeat otherwise valid clients. Clear timeout/empty states help diagnosis; screenshots do not prove live integration.",
+    "saved": 19
+  },
+  {
+    "index": 558,
+    "before": "The project records an evaluation of saved baseline artifacts on a 4,000-row holdout from an 80/20 split with random_state 42. Table 6.3 uses values from that recorded evaluation file, not a new field experiment. Appendix D explains the model evaluation script and how to interpret it. Any rerun should retain the exact dataset and artifact hashes with the result.",
+    "after": "Table 6.3 reports saved artifacts on a recorded 4,000-row synthetic holdout, using an 80/20 split and random_state 42. Appendix D describes reproduction; reruns should preserve dataset and artifact hashes.",
+    "saved": 30
+  },
+  {
+    "index": 559,
+    "before": "Production MAE and RMSE are measured in total kilograms. Since land area and crop scale vary, absolute error also needs to be reviewed per crop and per hectare. Price errors are measured in rupees per kilogram. R-squared describes explained variation within the test distribution, not the percentage of forecasts that are correct.",
+    "after": "Production errors are total kilograms and need crop/per-hectare interpretation; price errors are rupees per kilogram. R-squared is explained variation, not a percentage of correct forecasts.",
+    "saved": 27
+  },
+  {
+    "index": 564,
+    "before": "Training and random holdout examples share the same synthetic generator and feature patterns. The results are useful for checking the pipeline, but may be optimistic for new districts, rare weather, unfamiliar varieties or market shocks. Price evaluation also uses known dataset production instead of first-stage predictions. Its reported error therefore excludes part of the deployed chain.",
+    "after": "Shared synthetic patterns may inflate performance for unfamiliar districts, varieties, weather or shocks. Price holdout uses known production and excludes first-stage propagated error.",
+    "saved": 33
+  },
+  {
+    "index": 565,
+    "before": "Relative-supply medians are calculated before the holdout split. Holdout production values can therefore influence a reference statistic, though not the price target directly. A revised experiment should fit medians on training folds only and generate out-of-fold production estimates for stage-two training. Evaluation should also report a chronological holdout, a held-out district and per-crop error alongside aggregate metrics.",
+    "after": "Pre-split medians allow holdout production to influence reference statistics. Future experiments should fit fold-specific medians, train stage two on out-of-fold predictions and report chronological, district and crop-specific results.",
+    "saved": 29
+  },
+  {
+    "index": 566,
+    "before": "The baseline table does not measure the optional HARTI price blend, which has a different price source, prediction horizon and validation record. Revenue prediction needs end-to-end evaluation against realized production and a comparable realized sale price. Multiplying estimates can amplify error, while leaving out costs, unsold quantities, quality and transport.",
+    "after": "Baseline metrics exclude the differently sourced HARTI blend. Revenue needs end-to-end comparison with realized production and comparable sale prices, accounting for costs, unsold produce, quality and transport.",
+    "saved": 23
+  },
+  {
+    "index": 568,
+    "before": "Bilingual checks show that the tested labels, errors and option values switch correctly. They do not show whether a farmer understands a production estimate, notices a stale forecast or distinguishes revenue from profit. These questions need observation of representative users completing realistic tasks.",
+    "after": "Translation correctness does not establish understanding of forecasts, staleness or revenue versus profit. Representative users must attempt realistic tasks.",
+    "saved": 24
+  },
+  {
+    "index": 569,
+    "before": "A future usability study could recruit farmers and buyers with different experience and digital familiarity, provide consent information and ask them to complete a small set of tasks. These should include finding a recommendation, explaining its ranking, saving a plan, postponing fertilizer after a weather warning and finding a buyer requirement. Task completion, errors, time and participant comments could then be reported separately from model metrics. No such results are invented here.",
+    "after": "With consent, farmers and buyers of varied experience could find and explain recommendations, save plans, postpone fertilizer after warnings and locate buyer requirements. Report completion, errors, time and comments separately from model metrics; no such findings are claimed.",
+    "saved": 34
+  },
+  {
+    "index": 571,
+    "before": "Separate local services make responsibilities easier to maintain, but add configuration and failure points. A working frontend may still face a stopped Spring server, inaccessible LAN address, missing model package or unconfigured external provider. Health reports and source-specific failure messages help identify these problems. Uptime and latency need repeatable timed measurements under a documented workload.",
+    "after": "Stopped services, LAN access, dependencies and missing providers remain operational risks. Health and source-specific errors aid diagnosis; measured uptime and latency require documented workloads.",
+    "saved": 31
+  },
+  {
+    "index": 572,
+    "before": "Security review needs to check token verification at server endpoints, role and ownership authorization, input validation, Firestore rules, rate limits and secret management. Matching a supplied farmerId with a stored value checks consistency, but is insufficient authorization without verified identity. Payment, regulated financial services and production commodity settlement remain outside this prototype.",
+    "after": "Deployment review must verify bearer tokens, roles, ownership, inputs, Firestore rules, rate limits and secrets. A matching supplied farmerId is insufficient authorization. Regulated payments and commodity settlement remain outside scope.",
+    "saved": 22
+  },
+  {
+    "index": 573,
+    "before": "The reminder service uses transactions and checks state before push to reduce duplicate and obsolete reminders. Physical-device delivery still depends on network and operating-system conditions. Receiving a message, acknowledging it and acting in the field are separate outcomes.",
+    "after": "Transactions and pre-push checks reduce duplicate or obsolete reminders. Device/network conditions affect delivery; receipt, acknowledgement and field action are separate outcomes.",
+    "saved": 17
+  },
+  {
+    "index": 575,
+    "before": "The comparative literature review in Section 2.4 distinguishes AgriLanka from crop simulation, water-productivity, early-warning and standalone yield or price approaches. AgriLanka combines prediction, registered cultivation intentions, deterministic ranking, field activities and buyer coordination in one workflow. This is a comparison of functions and scope; the approaches have different users, inputs and evaluation targets.",
+    "after": "Section 2.4 compares scope rather than accuracy. AgriLanka links prediction, cultivation intentions, deterministic ranking, tasks and buyers; simulation and monitoring systems have different users, inputs and evaluation targets.",
+    "saved": 25
+  },
+  {
+    "index": 576,
+    "before": "Project records describe consideration of linear regression, ridge regression, Random Forest, gradient boosting and XGBoost before selecting the saved baseline models. The evidence reported here provides holdout metrics for the selected production and price artifacts, but does not provide a reproducible, comparable results table for every alternative. The thesis therefore does not conclude that XGBoost experimentally outperforms those methods. The R-squared values express fit relative to a constant-mean baseline within the synthetic holdout; they are not a full benchmark study.",
+    "after": "Records mention linear regression, ridge, Random Forest, gradient boosting and XGBoost, but provide comparable holdout results only for selected artifacts. No reproducible benchmark establishes XGBoost superiority. Synthetic R-squared compares fit with a constant-mean baseline.",
+    "saved": 46
+  },
+  {
+    "index": 577,
+    "before": "A controlled comparison should evaluate the selected pipelines and simple crop-specific production and price baselines on identical held-out records. Future-year and district holdouts should fit preprocessing and crop medians using training data only. Stage-two evaluation should receive first-stage predictions, and the optional HARTI model should be compared with a persistence baseline on the same untouched future block. These comparisons remain proposed evaluation work rather than completed results.",
+    "after": "Future benchmarks should use identical held-out records, crop-specific and persistence baselines, future-year/district splits, training-only preprocessing and medians, and first-stage predictions for price evaluation. HARTI candidates need the same untouched future block.",
+    "saved": 36
+  },
+  {
+    "index": 580,
+    "before": "The demand proxy is the main conceptual limitation. Median farm production describes what a typical record produces, not how much buyers intend to purchase in a particular market week. Country production is also different from local demand. These quantities cannot reliably establish a market deficit unless their scale and timing are comparable.",
+    "after": "Median farm production and country production do not directly measure local weekly purchases. A credible deficit requires demand and supply with comparable populations, scales and timing.",
+    "saved": 26
+  },
+  {
+    "index": 581,
+    "before": "Planned supply has a clearer meaning: expected production summed across participating users' active plans. It excludes non-participants and relies on correct crop, area and duration entries. Plans may change or fail, so expected supply needs progress and harvest updates. The current workflow provides a place to collect these records and improve later estimates.",
+    "after": "Planned supply sums participating users' active expected production, excluding non-participants. Accurate crop, area and duration entries and later progress/harvest updates are needed as plans change or fail.",
+    "saved": 26
+  },
+  {
+    "index": 582,
+    "before": "The research contributes a way to collect intended supply and show uncertainty during decision-making. It does not identify an actual national shortage, guarantee a sale opportunity or establish that AgriLanka has corrected the cobweb cycle.",
+    "after": "Recording intentions exposes uncertainty but establishes neither national shortages, guaranteed sales nor correction of cobweb cycles.",
+    "saved": 19
+  },
+  {
+    "index": 586,
+    "before": "The review found that API data status and scientific data quality are different. A model estimate can have REAL status even when its model was trained on synthetic examples. This thesis explains the origin and uncertainty of such values. A future implementation should give source availability, measurement type and validation status separate fields.",
+    "after": "API availability differs from scientific validity: REAL may label synthetic-model estimates. Future metadata should separate source availability, measurement type and validation status.",
+    "saved": 31
+  },
+  {
+    "index": 587,
+    "before": "Remaining concerns include production-based demand proxies, inconsistent geographic aggregation, coarse harvest timing, incomplete server-side identity assurance and optional push dependencies. Passing a calendar test does not resolve these issues. The recommendations give each a separate acceptance condition.",
+    "after": "Residual risks concern demand proxies, geographic mismatch, harvest timing, identity assurance and optional push. Calendar passes do not resolve them; each needs separate acceptance evidence.",
+    "saved": 12
+  },
+  {
+    "index": 589,
+    "before": "Shared synthetic assumptions, pre-split statistics and the two-stage evaluation mismatch limit internal validity. Treating production as demand, current wholesale price as a future selling signal and task completion as progress limits construct validity. The lack of observed multi-season farm records and representative user studies limits external validity. Reliability depends on retaining source revisions, artifact hashes, dependency versions and test logs.",
+    "after": "Synthetic assumptions, pre-split statistics and stage mismatch limit internal validity. Production-as-demand, current-price-as-future-signal and task progress limit construct validity. Missing observed seasons and representative users limit external validity. Reliability requires revisions, hashes, versions and logs.",
+    "saved": 26
+  },
+  {
+    "index": 590,
+    "before": "The diagrams help trace the design, but come from different development stages. Their SQL, ARIMA and confidence-loop labels do not establish current runtime behaviour. This thesis explains the differences so the conceptual design is not confused with the implementation.",
+    "after": "Diagrams span development stages; SQL, ARIMA and confidence loops remain conceptual where current runtime differs.",
+    "saved": 24
+  },
+  {
+    "index": 591,
+    "before": "The results support specific software behaviours and recorded fit within the synthetic dataset. They establish an integrated prototype and a mechanism for recording cultivation intentions, but not real-world forecast accuracy, agronomic effectiveness or improved market outcomes. Chapter 7 summarizes the contribution and prioritizes the evidence required for further development.",
+    "after": "Results establish defined software behaviour, synthetic fit and a cultivation-intention mechanism. Field accuracy, agronomic effectiveness and market outcomes remain unproven.",
+    "saved": 29
+  },
+  {
+    "index": 594,
+    "before": "This research developed Smart Crop Forecasting through AgriLanka as an information-technology framework. It combines farm context, forecasting, market information, deterministic ranking and a dated cultivation workflow. Participating users can make their planting intentions visible and use the platform for farmer-buyer interaction.",
+    "after": "AgriLanka integrates farm context, forecasts, markets, ranking and cultivation activities. Participants can share planting intentions and connect through buyer workflows.",
+    "saved": 21
+  },
+  {
+    "index": 596,
+    "before": "The project combines production and price pipelines in one application flow. Its deterministic recommendation index exposes the factors behind a ranking and links crop selection to a persistent plan. The cultivation extension covers ground preparation, planting, fertilizer checkpoints, weather-aware advice, task completion and harvest closure. Farmers can reopen plans from Home and Growing Plans, and notification links can open a specific activity.",
+    "after": "Production and price pipelines feed transparent rankings and persistent plans. Activities cover preparation, planting, fertilizer, weather, completion and harvest, accessible through Home, Growing Plans and notification links.",
+    "saved": 35
+  },
+  {
+    "index": 597,
+    "before": "English and Sinhala support was verified for the tested forms and cultivation tabs. Buyer and admin interfaces extend the system beyond a farmer prediction screen. These functions connect information with recorded action, but do not prove that farmers choose better crops, obtain higher prices or reduce regional surplus.",
+    "after": "Tested forms and tabs support English and Sinhala; buyer/admin interfaces broaden the workflow. These functions do not establish improved crop choices, prices or regional supply balance.",
+    "saved": 22
+  },
+  {
+    "index": 599,
+    "before": "The contribution is an implemented coordination-oriented design, not a new forecasting algorithm. It separates numerical ranking from optional language-model explanations, uses planned supply as an operational signal and turns recommendations into trackable field plans. This structure allows future experiments to connect recommended choices with actual practices, harvest and sale records.",
+    "after": "The contribution is an implemented coordination design rather than a new forecasting algorithm. Deterministic ranking, optional explanations and persistent plans can connect future experiments to practices, harvest and sales.",
+    "saved": 21
+  },
+  {
+    "index": 600,
+    "before": "The work also shows why definitions matter when combining data. A demand baseline, registered supply total and market price may each be valid on their own but refer to different places, periods or populations. Clear definitions are needed before these quantities can credibly support agricultural decisions.",
+    "after": "Demand, supply and prices must share geography, period and population before combined signals can credibly guide decisions.",
+    "saved": 29
+  },
+  {
+    "index": 602,
+    "before": "The main baseline models learn synthetic relationships rather than a validated sample of observed farms. The current price holdout excludes first-stage error propagation and uses crop reference statistics calculated before splitting. The optional daily HARTI component has a different horizon and is not included in the baseline metrics.",
+    "after": "Synthetic baselines lack observed-farm validation. Price holdout omits propagated error and uses pre-split statistics. Baseline metrics exclude the separate daily HARTI horizon.",
+    "saved": 26
+  },
+  {
+    "index": 603,
+    "before": "Demand is still a proxy, and supply covers platform participants. Weather guidance does not calculate crop water demand or fertilizer prescriptions. Native notifications need device-level evidence. Public deployment requires verified identity, role enforcement and hardened storage policies. Human usability, economic benefit, market stability and agronomic effectiveness have not been measured.",
+    "after": "Demand is a proxy and supply covers participants. Weather rules are not water-demand or fertilizer prescriptions. Native delivery, deployment security, usability, economic benefit, market stability and agronomic effectiveness require further evidence.",
+    "saved": 19
+  },
+  {
+    "index": 607,
+    "before": "The next modelling phase should use observed cultivation and transaction records, fit all preprocessing within folds and compare XGBoost with simple crop-specific and persistence baselines. Prediction intervals and per-crop errors would explain uncertainty more clearly than one uncalibrated confidence field. Models need evaluation on actual future periods before harvest-price forecasting can be claimed.",
+    "after": "Future modelling should use observed records, fold-specific preprocessing, crop/persistence baselines, prediction intervals and per-crop errors. Actual future-period validation must precede harvest-price claims.",
+    "saved": 31
+  },
+  {
+    "index": 608,
+    "before": "Harvest windows, location-aware aggregation, graded quantities and buyer commitments could make supply-demand comparisons more useful. After expert validation, a crop-water model could use soil, evapotranspiration and field irrigation information. Nutrient programmes should stay linked to locally approved recommendations and measured inputs.",
+    "after": "Harvest windows, aligned geography, grades and buyer commitments could improve balance estimates. Expert-validated water models need soil, evapotranspiration and irrigation inputs; nutrient programmes require approved local guidance and measurements.",
+    "saved": 12
+  },
+  {
+    "index": 609,
+    "before": "Operational improvements should cover synchronization, event auditing, access control and notification acknowledgements. Accessibility review needs to go beyond translation dictionary coverage. Each change should answer a specific user or scientific question so its added complexity has a demonstrated benefit.",
+    "after": "Priorities include synchronization, auditing, authorization, notification acknowledgements and accessibility beyond translation coverage. Each addition needs a specific user or scientific purpose.",
+    "saved": 18
+  },
+  {
+    "index": 611,
+    "before": "AgriLanka connects crop forecasting with planning, field activities and market coordination in one bilingual application. It provides explicit calculations, persistent planting intentions and a way to collect future outcome evidence. The current evidence supports implemented software behaviour and recorded synthetic model performance. Establishing that the framework balances agricultural supply and demand will require comparable demand data, representative participation and observation across real cultivation and trading cycles.",
+    "after": "AgriLanka connects forecasting, cultivation and market coordination in a bilingual artifact. Current evidence supports software behaviour and synthetic fit. Establishing improved supply-demand balance requires comparable demand, representative participation and observed cultivation and trading cycles.",
+    "saved": 32
+  },
+  {
+    "index": 686,
+    "before": "This appendix contains 30 application screenshots supplied on 26 October 2026. They show the farmer and buyer interfaces, crop recommendations, cultivation planning and the administration console. The images are retained as captured; displayed values and status labels describe those interface states and are not independent evidence of prediction accuracy, notification delivery or market impact.",
+    "after": "These 30 screenshots were supplied on 26 October 2026. Original images show farmer, buyer, recommendation, cultivation and administration states; displayed values do not independently establish forecast accuracy, notification delivery or market impact.",
+    "saved": 22
+  },
+  {
+    "index": 1045,
+    "before": "The commands below reproduce the checks described in Chapter 6. Install the project dependencies, then run each command from its listed directory. Pure scoring tests do not need external credentials; external-service tests may use controlled doubles. Do not include credential files or environment values in a thesis source bundle.",
+    "after": "Run the listed commands after installing dependencies. Scoring tests need no external credentials; integration tests may use doubles. Exclude credentials and environment secrets from reproduction bundles.",
+    "saved": 23
+  },
+  {
+    "index": 1048,
+    "before": "The complete Python suite and targeted Spring Maven command were interrupted because they did not return a result within the verification session. They are not counted as current passes. A pre-existing Spring CultivationScheduleTest report dated 13 October 2026 records four tests with zero failures or errors, but does not replace a fresh run. The Python scoring subset completed with six tests passing. Historical model metrics are also separate from the 20 October 2026 verification run.",
+    "after": "The complete Python and targeted Maven runs were interrupted and are not current passes. A 13 October 2026 CultivationScheduleTest report records four tests without failures/errors, not a fresh run. Six Python scoring tests passed. Historical model metrics remain separate from 20 October verification.",
+    "saved": 32
+  },
+  {
+    "index": 1050,
+    "before": "The stored evaluation script loads the saved feature lists and pipelines, reads the synthetic CSV and recreates the random 80/20 split with random_state 42. Price evaluation uses dataset production and dataset-derived relative supply, so the reported values describe separate baseline stages. Reproduction should record the dataset hash, all model artifact hashes, package versions and command output. Retraining changes the artifacts and should not be used just to reproduce an existing saved-model result.",
+    "after": "Evaluation loads saved pipelines/features and recreates the seeded 80/20 synthetic split. Price uses known production and dataset relative supply, assessing separate stages. Record dataset/artifact hashes, package versions and outputs; retraining does not reproduce saved-artifact results.",
+    "saved": 37
+  },
+  {
+    "index": 1052,
+    "before": "After ethical approval and consent, collect planting context, actual management, harvest quantity and comparable sale-price records. Reserve future periods and districts before fitting models. Compare predictions with simple baselines, report per-crop and per-hectare errors, and evaluate revenue end to end. Record missing or changed plans so non-completion is not silently excluded from the analysis.",
+    "after": "After ethics approval and consent, collect planting, management, harvest and comparable sale records. Reserve future periods and districts; compare baselines and per-crop/per-hectare errors, evaluating revenue end to end. Include changed and incomplete plans.",
+    "saved": 21
+  },
+  {
+    "index": 810,
+    "before": "These excerpts show the implementation discussed in the thesis; they are not the complete source distribution. Each listing gives the repository file and source lines inspected on 20 October 2026. Secrets and local credentials are excluded. The accompanying author notes retain source hashes for reproducibility.",
+    "after": "These selected excerpts were inspected on 20 October 2026. Listings identify files and lines, omit blank lines and wrap for print; execute the repository files. Secrets are excluded, and author notes retain source hashes.",
+    "saved": 11
+  },
+  {
+    "index": 465,
+    "before": "Source: apps/Backend/python_backend/src/services/prediction_service.py, lines 151-163. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/python_backend/src/services/prediction_service.py, lines 151-163.",
+    "saved": 18
+  },
+  {
+    "index": 485,
+    "before": "Source: apps/Backend/python_backend/src/agent/scoring.py, lines 105-121. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/python_backend/src/agent/scoring.py, lines 105-121.",
+    "saved": 18
+  },
+  {
+    "index": 514,
+    "before": "Source: apps/Backend/python_backend/src/agent/scoring.py, lines 13-15. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/python_backend/src/agent/scoring.py, lines 13-15.",
+    "saved": 18
+  },
+  {
+    "index": 813,
+    "before": "Source: apps/Backend/python_backend/scripts/train_models.py, lines 41-82. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/python_backend/scripts/train_models.py, lines 41-82.",
+    "saved": 18
+  },
+  {
+    "index": 854,
+    "before": "Source: apps/Backend/python_backend/scripts/train_models.py, lines 85-127. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/python_backend/scripts/train_models.py, lines 85-127.",
+    "saved": 18
+  },
+  {
+    "index": 895,
+    "before": "Source: apps/Backend/python_backend/src/agent/scoring.py, lines 25-56. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/python_backend/src/agent/scoring.py, lines 25-56.",
+    "saved": 18
+  },
+  {
+    "index": 929,
+    "before": "Source: apps/Backend/python_backend/src/services/crop_plan_service.py, lines 35-91. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/python_backend/src/services/crop_plan_service.py, lines 35-91.",
+    "saved": 18
+  },
+  {
+    "index": 988,
+    "before": "Source: apps/frontend/lib/cultivation.ts, lines 110-115. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/frontend/lib/cultivation.ts, lines 110-115.",
+    "saved": 18
+  },
+  {
+    "index": 1002,
+    "before": "Source: apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/CultivationSchedule.java, lines 39-48. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/CultivationSchedule.java, lines 39-48.",
+    "saved": 18
+  },
+  {
+    "index": 1021,
+    "before": "Source: apps/Backend/python_backend/src/services/harti_price_forecast.py, lines 81-98. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.",
+    "after": "Source: apps/Backend/python_backend/src/services/harti_price_forecast.py, lines 81-98.",
+    "saved": 18
+  }
+]

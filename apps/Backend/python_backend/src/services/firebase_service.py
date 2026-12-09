@@ -102,10 +102,22 @@ def _authorized_request(url: str) -> dict[str, Any]:
 
 
 def get_collection_documents(collection_name: str) -> list[dict[str, Any]]:
-    url = f"{_firestore_base_url()}/{quote(collection_name)}"
-    response = _authorized_request(url)
-    documents = response.get("documents") or []
-    return [_decode_firestore_document(document) for document in documents]
+    base_url = f"{_firestore_base_url()}/{quote(collection_name)}"
+    results: list[dict[str, Any]] = []
+    page_token: str | None = None
+
+    while True:
+        url = f"{base_url}?pageSize=300"
+        if page_token:
+            url += f"&pageToken={quote(page_token)}"
+        response = _authorized_request(url)
+        documents = response.get("documents") or []
+        results.extend(_decode_firestore_document(document) for document in documents)
+        page_token = response.get("nextPageToken")
+        if not page_token:
+            break
+
+    return results
 
 
 def _encode_firestore_value(value: Any) -> dict[str, Any]:

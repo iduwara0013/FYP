@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * PremiumNotificationCards — Category-specific notification cards
  * with premium styling, animations, and data-aware content.
@@ -5,7 +6,7 @@
 
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, Text, View } from "react-native";
+import { Animated, Text, View } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
 import { useI18n } from "@/i18n";
 
@@ -466,7 +467,7 @@ export function StatisticsDashboard({
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   // Cards
   premiumCard: {
     backgroundColor: notificationColors.card,

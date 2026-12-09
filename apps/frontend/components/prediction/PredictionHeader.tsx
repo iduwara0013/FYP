@@ -1,7 +1,8 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import {
     predictionColors,
@@ -70,7 +71,7 @@ export function PredictionHeader({ onBackToHome }: PredictionHeaderProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   hero: {
     borderRadius: predictionRadius.xl,
     padding: predictionSpacing.xl,

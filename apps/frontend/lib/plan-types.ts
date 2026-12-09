@@ -54,6 +54,8 @@ export type PlanTimelineItem = { month: string; activity: string };
 
 /** A full, displayable growing plan synthesized for a selected crop. */
 export type CropPlanDraft = {
+  cultivation?: import('./cultivation').CultivationPlan;
+  saved?: boolean;
   id: string;
   farmerId?: string | null;
   cropName: string;

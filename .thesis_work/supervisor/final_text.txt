@@ -1,0 +1,2993 @@
+PAGE 1
+SMART CROP FORECASTING AN IT FRAMEWORK
+FOR CROP PLANNING AND MARKET
+COORDINATION
+A thesis by
+HMPI Dissanayaka
+D/BIT/23/0033
+Supervised by
+Dr. (Maj) RMM Pradeep (Retd)
+Submitted in partial fulfilment of the requirements for the award of the BSc (Hons) in
+Information Technology
+GENERAL SIR JOHN KOTELAWALA DEFENCE UNIVERSITY
+2026
+PAGE 2
+ii
+AUTHOR DECLARATION
+I, HMPI Dissanayaka, declare that this thesis, Smart Crop Forecasting An IT Framework for
+Crop Planning and Market Coordination, is my own work. Sources of ideas, published
+material, software libraries and external data are acknowledged in the text and references.
+No part of this thesis has previously been submitted for another degree or qualification.
+I take responsibility for the content of this thesis and for acknowledging the sources and
+assistance used in preparing it.
+Student signature ........................................ Date ........................
+Supervisor endorsement
+Supervisor signature ..................................... Date ........................
+PAGE 3
+iii
+ABSTRACT
+Farmers choose crops weeks or months before harvest, when future production and selling
+prices remain uncertain. This research developed AgriLanka, a mobile information system
+that connects crop forecasting, market information and cultivation planning for Sri Lankan
+farmers, buyers and administrators. The implementation combines an Expo and React Native
+client, a Spring Boot operational API, Flask prediction services, a FastAPI recommendation
+service and Cloud Firestore. Two XGBoost pipelines estimate farm production and baseline
+price from crop and farm attributes. A deterministic recommendation index combines yield,
+price, a production-based demand proxy, registered planned supply, competition, weather
+suitability, gross revenue and risk. Farmers can save a selected crop as a dated cultivation
+plan and record subsequent activities and harvest details. Evaluation used repository
+inspection, automated scoring, calendar, interface and translation checks, stored backend
+unit-test reports and reproduction of saved-model holdout results. On 4,000 held-out
+synthetic records per stage, production achieved R-squared 0.9102, MAE 1,327.7 kg and
+RMSE 2,331.6 kg; price achieved R-squared 0.9691, MAE Rs. 6.15/kg and RMSE Rs.
+8.52/kg. These results describe separate-stage fit within a synthetic dataset. Completed
+component checks support specific scoring, date, state and language behaviours, while full-
+suite and live integration verification remain incomplete. Relative supply accounts for
+approximately 1.7% of the price model's grouped feature importance. The principal
+contribution is an integrated, bilingual prototype linking explicit recommendation
+calculations with persistent cultivation records. Further evaluation requires observed farm
+and transaction data, comparable demand and supply definitions, authenticated integration
+tests and a representative user study.
+Keywords: crop forecasting, agricultural markets, decision support, XGBoost, cultivation
+planning, Sri Lanka
+PAGE 4
+iv
+ACKNOWLEDGEMENT
+I thank my supervisor, Dr. (Maj) RMM Pradeep (Retd), for supervising this project, and the
+staff of the University and programme for their support. I also acknowledge the developers
+and maintainers of the software libraries used to build AgriLanka.
+Publications and public information from the Department of Agriculture, the Department of
+Census and Statistics, HARTI and FAO informed the agricultural background and system
+requirements. HARTI bulletins also provide the market information used by the application.
+The baseline production and price models were trained on a synthetic dataset; these
+institutional publications are acknowledged as contextual resources rather than as an
+observed farm-level training dataset.
+PAGE 5
+v
+TABLE OF CONTENTS
+AUTHOR DECLARATION........................................................................................................................... ii
+ABSTRACT................................................................................................................................................... iii
+ACKNOWLEDGEMENT..............................................................................................................................iv
+TABLE OF CONTENTS................................................................................................................................ v
+LIST OF FIGURES.......................................................................................................................................vii
+LIST OF TABLES....................................................................................................................................... viii
+LIST OF CODE LISTINGS........................................................................................................................... ix
+LIST OF ABBREVIATIONS......................................................................................................................... x
+CHAPTER 1 INTRODUCTION....................................................................................................................1
+1.1 Background.......................................................................................................................................1
+1.2 Problem Statement............................................................................................................................1
+1.3 Research Questions.......................................................................................................................... 2
+1.4 Aim and Objectives.......................................................................................................................... 2
+1.5 Scope and Significance.................................................................................................................... 3
+1.6 Thesis Organization..........................................................................................................................4
+CHAPTER 2 LITERATURE REVIEW.........................................................................................................5
+2.1 Introduction...................................................................................................................................... 5
+2.2 Theoretical and Technical Background............................................................................................5
+2.3 Review of Existing Studies.............................................................................................................. 6
+2.4 Existing Technologies and Systems.................................................................................................8
+2.5 Research Gap..................................................................................................................................15
+2.6 Chapter Summary...........................................................................................................................15
+CHAPTER 3 RESEARCH METHODOLOGY...........................................................................................16
+3.1 Research Design............................................................................................................................. 16
+3.2 Proposed Research Approach.........................................................................................................16
+3.3 Data Collection and Preparation.................................................................................................... 17
+3.4 Methods and Algorithms................................................................................................................ 18
+3.5 Tools and Technologies..................................................................................................................19
+3.6 Evaluation Methods........................................................................................................................19
+3.7 Ethical Considerations....................................................................................................................19
+CHAPTER 4 SYSTEM DESIGN AND PROPOSED SOLUTION............................................................20
+4.1 Requirements and Research Framework........................................................................................20
+4.2 Overall Architecture....................................................................................................................... 20
+4.3 Detailed Design.............................................................................................................................. 22
+4.4 Database and Model Design...........................................................................................................26
+4.5 Algorithms and Workflow..............................................................................................................29
+4.6 Design Justification........................................................................................................................ 32
+CHAPTER 5 IMPLEMENTATION AND EXPERIMENTAL WORK..................................................... 33
+5.1 Development Environment.............................................................................................................33
+5.2 Implementation Process................................................................................................................. 33
+5.3 Major Components......................................................................................................................... 33
+5.4 Model Training and System Configuration....................................................................................37
+5.5 Technical Challenges......................................................................................................................38
+CHAPTER 6 RESULTS AND EVALUATION..........................................................................................39
+6.1 Evaluation Setup.............................................................................................................................39
+6.2 Results............................................................................................................................................ 40
+6.3 Performance Evaluation................................................................................................................. 42
+6.4 Comparison with Existing Methods...............................................................................................43
+PAGE 6
+vi
+6.5 Discussion.......................................................................................................................................43
+CHAPTER 7 CONCLUSION AND FUTURE WORK.............................................................................. 45
+7.1 Summary.........................................................................................................................................45
+7.2 Achievement of Objectives............................................................................................................ 45
+7.3 Research Contribution....................................................................................................................45
+7.4 Limitations......................................................................................................................................45
+7.5 Future Work....................................................................................................................................47
+REFERENCES.............................................................................................................................................. 48
+APPENDIX A USE CASE DESCRIPTIONS............................................................................................. 50
+A.1 Obtain crop recommendations.......................................................................................................50
+A.2 Create a cultivation plan................................................................................................................50
+A.3 Manage field activities.................................................................................................................. 50
+A.4 Receive an activity reminder......................................................................................................... 50
+A.5 Record harvest............................................................................................................................... 51
+A.6 Browse requirements and trade..................................................................................................... 51
+APPENDIX B APPLICATION SCREENSHOTS...................................................................................... 52
+APPENDIX C SELECTED SOURCE CODE.............................................................................................67
+APPENDIX D REPRODUCIBILITY AND EVIDENCE...........................................................................74
+D.1 Model evaluation protocol.............................................................................................................74
+D.2 Proposed field evaluation.............................................................................................................. 74
+APPENDIX E FUNCTIONAL TEST-CASE SPECIFICATION............................................................... 75
+E.1 Scope and evidence........................................................................................................................75
+E.2 Scoring and numerical checks....................................................................................................... 76
+E.3 Cultivation and language checks................................................................................................... 77
+E.4 Historical reminder and cancellation checks................................................................................. 78
+E.5 Integration scenarios without completed results........................................................................... 79
+APPENDIX F ADDITIONAL MACHINE LEARNING EVALUATION FIGURES...............................80
+F.1 Diagnostic scope and reproduction................................................................................................ 80
+F.2 Synthetic dataset distributions....................................................................................................... 81
+F.3 Crop and district coverage............................................................................................................. 82
+F.4 Pearson correlation heatmap.......................................................................................................... 83
+F.5 Grouped XGBoost feature importance.......................................................................................... 84
+F.6 Actual versus predicted values.......................................................................................................85
+F.7 Residual diagnostics.......................................................................................................................86
+F.8 Mean absolute error by crop.......................................................................................................... 87
+PAGE 7
+vii
+LIST OF FIGURES
+Figure 4.1 Supplied conceptual system architecture
+Figure 4.2 Supplied use case diagram
+Figure 4.3 Supplied domain class diagram
+Figure 4.4 Supplied relational ER model
+Figure 4.5 Supplied alternative ER model
+Figure 4.6 Supplied activity diagram
+Figure 4.7 Supplied sequence diagram
+Figure B.1 Application splash screen
+Figure B.2 Login and language selection
+Figure B.3 Farmer dashboard
+Figure B.4 Farmer quick actions
+Figure B.5 Crop recommendations and AgriBot
+Figure B.6 Carrot recommendation
+Figure B.7 Tomato recommendation
+Figure B.8 Cultivation plan setup
+Figure B.9 Cultivation plan overview
+Figure B.10 Activities for today
+Figure B.11 Cultivation activity timeline
+Figure B.12 Yield prediction form
+Figure B.13 Weather details
+Figure B.14 Farmer profile
+Figure B.15 Notification centre
+Figure B.16 Account and appearance settings
+Figure B.17 Language and notification preferences
+Figure B.18 Farmer toolkit
+Figure B.19 Farmer Trade Hub empty state
+Figure B.20 Agreed trade records
+Figure B.21 Buyer dashboard
+Figure B.22 Buyer quick actions
+Figure B.23 People directory
+Figure B.24 Buyer marketplace empty state
+Figure B.25 Administration overview
+Figure B.26 Administration farmer records
+Figure B.27 Administration buyer records
+Figure B.28 Administration crop plans
+Figure B.29 Administration prediction records
+Figure B.30 Administration market prices
+Figure F.1 Synthetic dataset distributions
+Figure F.2 Crop and district coverage
+Figure F.3 Pearson correlation heatmap
+Figure F.4 Grouped XGBoost feature importance
+Figure F.5 Actual versus predicted values
+Figure F.6 Residual diagnostics
+Figure F.7 Mean absolute error by crop
+PAGE 8
+viii
+LIST OF TABLES
+Table 2.1 Comparison of representative approaches
+Table 2.2 Existing systems and their documented scope
+Table 2.3 Methods and information used by existing systems
+Table 2.4 Comparison of forecasting and coordination functions
+Table 3.1 Design science activities
+Table 3.2 Evaluation quantities
+Table 4.1 Functional acceptance criteria
+Table 4.2 Implemented document responsibilities
+Table 5.1 Implemented technology stack
+Table 6.1 Verification record
+Table 6.2 Requirements traceability and recorded evidence
+Table 6.3 Representative cultivation cases
+Table 6.4 Recorded synthetic holdout performance
+Table 6.5 Research objective evaluation
+Table 7.1 Prioritized recommendations
+Table D.1 Verification commands
+Table E.1 Supplementary verification record
+Table E.2 Scoring and numerical test cases
+Table E.3 Cultivation and language test cases
+Table E.4 Historical Spring test cases
+Table E.5 Unexecuted integration test specifications
+Table F.1 Reproduced separate-stage holdout metrics
+PAGE 9
+ix
+LIST OF CODE LISTINGS
+Listing 5.1 Optional HARTI price blend and revenue calculation
+Listing 5.2 Weighted crop score
+Listing 5.3 Demand gap calculation
+Listing C.1 Production model training
+Listing C.2 Price model training
+Listing C.3 Competition scoring
+Listing C.4 Planned supply aggregation
+Listing C.5 Preserve completed history when planting changes
+Listing C.6 Sri Lankan reminder phase selection
+Listing C.7 HARTI chronological validation and promotion gate
+PAGE 10
+x
+LIST OF ABBREVIATIONS
+Abbreviations
+Term Meaning
+API Application Programming Interface
+ARIMA Autoregressive Integrated Moving Average
+CORS Cross-Origin Resource Sharing
+CSV Comma-Separated Values
+DSR Design Science Research
+DSSAT Decision Support System for Agrotechnology Transfer
+FAO Food and Agriculture Organization of the United Nations
+FR Functional Requirement
+GIEWS Global Information and Early Warning System on Food and Agriculture
+GPS Global Positioning System
+HARTI Hector Kobbekaduwa Agrarian Research and Training Institute
+HTTPS Hypertext Transfer Protocol Secure
+IPO Input Process Output
+LLM Large Language Model
+LSTM Long Short-Term Memory
+MAE Mean Absolute Error
+ML Machine Learning
+RMSE Root Mean Squared Error
+SDK Software Development Kit
+UI User Interface
+UTC Coordinated Universal Time
+XGBoost Extreme Gradient Boosting
+PAGE 11
+1
+CHAPTER 1 INTRODUCTION
+1.1 Background
+Agriculture contributes to food security, rural livelihoods, regional employment and agricultural prices in Sri
+Lanka. It accounted for 8.3 percent of gross domestic product in 2023, when agricultural output increased by
+2.6 percent [1]. Farmers also need practical information about which crops to grow, how much land to
+allocate and what market conditions to expect at harvest.
+The delay between planting and harvest makes these decisions difficult. Farmers draw on experience,
+current prices, neighbouring farms and extension advice. If many respond to the same high price by planting
+the same crop, supply may increase by harvest and prices may fall. Reduced planting in the following season
+can then contribute to shortages. This delayed response resembles the agricultural cobweb mechanism [2].
+Digital agriculture brings weather, crop and market information into the planning process. Yield models
+commonly use weather, soil and crop characteristics, while farmers also need price estimates, gross-revenue
+calculations and access to potential buyers. Clear source labels help users distinguish observed market
+values, weather forecasts and model estimates.
+AgriLanka brings these functions into one platform for farmers, buyers and administrators. Farmers can
+manage profiles and land information, view location-based weather and HARTI prices, request production
+and price estimates, compare crop recommendations, create cultivation plans and use Trade Hub. Buyers can
+manage requirements, find farmers and follow trade discussions. The administration dashboard presents
+operational records and service status. The mobile client supports English and Sinhala.
+The recommendation service compares expected demand with the expected production recorded in
+participating farmers' active plans. It uses the resulting gap, competition, weather, risk and gross-revenue
+estimates as inputs to crop ranking. This workflow provides a structured way to record cultivation intentions
+alongside farm and market information.
+1.2 Problem Statement
+Smallholder crop planning requires information that is distributed across public bulletins, weather services,
+spreadsheets and specialist systems. AgriLanka addresses the practical problem of combining farm attributes,
+production and price estimates, planned cultivation and buyer information in an accessible mobile workflow.
+Three related problems motivate the work. First, agronomic and market forecasts are often separate,
+although a high yield can still produce low revenue at a poor selling price. Second, previous prices alone
+provide limited information about current planting intentions. Third, forecasts need a practical connection to
+cultivation plans and potential buyers if users are to act on them.
+The application also depends on coordination between authentication, role-specific profiles, operational
+records, public information, machine-learning inference, scoring and a bilingual interface. Stable data
+contracts and clear availability messages are needed when services or external sources fail.
+PAGE 12
+2
+The study therefore develops an integrated mobile decision-support prototype for crop planning in Sri Lanka.
+It combines farm, weather, market and planning information, supports buyer interaction and labels values by
+their source status.
+1.2.1 Research Gap
+Crop-yield and agricultural-price studies have evaluated statistical, ensemble and deep-learning methods [3,
+4]. Digital extension and market-information services provide further advice and price data. This project
+examines how these functions can be connected within the farmer's decision process.
+The integration requirements cover land area, location, season and irrigation; production and price
+estimation; registered cultivation intentions; market and weather information; and farmer-buyer interaction.
+Bilingual delivery and explicit source labels are also part of the intended workflow.
+AgriLanka connects prediction, recommendation, planning and trade through shared operational records.
+The price pipeline receives production and crop-normalized relative supply as inputs. A separate aggregation
+calculates expected supply from active plans. Documented weights determine the recommendation score,
+while optional language generation explains the computed result.
+1.3 Research Questions
+• RQ1: How can farm, crop, weather and market attributes be used in a two-stage production and price
+prediction pipeline?
+• RQ2: How can registered cultivation plans be aggregated and incorporated into supply-gap, competition,
+risk and revenue calculations?
+• RQ3: What architecture can connect mobile users, Firestore records, Spring business services, machine-
+learning inference and optional language-model explanations?
+• RQ4: To what extent does AgriLanka meet its functional and technical requirements, based on model
+evaluation and software testing?
+1.4 Aim and Objectives
+1.4.1 Research Aim
+The aim is to design, develop and evaluate AgriLanka as an integrated information system for crop planning
+in Sri Lanka. The system combines production and price estimates, weather and market information,
+registered cultivation plans and farmer-buyer interaction in a bilingual application.
+1.4.2 Research Objectives
+• To review crop forecasting, agricultural decision-support and digital market solutions applicable for
+smallholder farming in Sri Lanka.
+• To implement a reproducible two-stage machine-learning pipeline for production and price estimation
+using farm, crop, season and regional attributes.
+PAGE 13
+3
+• To implement deterministic crop ranking using predicted yield, price, estimated demand, planned supply,
+competition, weather suitability, gross revenue and risk.
+• To connect the mobile client, operational backend, prediction and recommendation services, and managed
+persistence for farmer, buyer and administrator workflows.
+• To label the origin and availability of returned values, including HARTI market information and Open-
+Meteo weather.
+• To evaluate the prototype using reproducible model metrics, component tests, available backend reports
+and documented verification outcomes.
+1.5 Scope and Significance
+1.5.1 Scope
+The implementation covers farmer and buyer registration, profile completion, role-specific dashboards,
+location-based weather, HARTI price browsing, production and price prediction, crop recommendations,
+cultivation plans, notifications, people discovery, Trade Hub and administration. It uses an Expo and React
+Native client, Spring Boot, Cloud Firestore, Flask and FastAPI services, with optional language-model
+integration.
+The baseline models use 20,000 synthetic vegetable records covering 18 crops, seven districts and scenarios
+dated 2016–2024. Evaluation recreates an 80/20 split for the saved XGBoost pipelines. HARTI bulletins
+provide dated market prices and support a separate optional historical-price learning component. The
+application uses Sri Lankan rupees and Yala and Maha seasons.
+The research scope covers information provision, calculation and workflow management. Section 7.4
+consolidates the boundaries of the evaluation and deployment.
+1.5.2 Significance
+1.5.2.1 Practical Significance
+AgriLanka presents production, price per kilogram, relative supply and gross revenue in a mobile interface
+and connects these values to recommendations and cultivation plans. Profiles, buyer requirements, listings
+and communication screens provide additional routes for users to find potential trading partners.
+1.5.2.2 Academic Significance
+The academic contribution is the design and implementation of an integrated decision-support prototype
+with explicit calculations and persistent cultivation records. Relative supply is an engineered price-model
+input, defined as predicted production divided by the crop-specific median. Its approximately 1.7% grouped
+importance in the saved price model makes it a secondary input in the reported diagnostics. The main
+contribution is the connection between forecasting, deterministic ranking and cultivation records.
+PAGE 14
+4
+1.5.2.3 Institutional and Social Significance
+Aggregated cultivation records offer a basis for future research on crop, season and location patterns among
+participating users. The shared farmer and buyer workflows also provide a structure for studying how
+information and direct contact support coordination.
+1.5.3 Evaluation Boundaries
+Section 7.4 brings together the limitations concerning synthetic data, demand proxies, participant coverage,
+integration testing, agronomic guidance, security and user evaluation.
+1.6 Thesis Organization
+Chapter 1 introduces the problem, questions, objectives and scope. Chapter 2 reviews the literature and
+existing systems. Chapter 3 explains the research design, data, methods and evaluation approach. Chapter 4
+presents the system design, and Chapter 5 describes its implementation. Chapter 6 reports software
+verification and model results. Chapter 7 draws the conclusions, consolidates limitations and identifies
+future work. The appendices provide use cases, screenshots, code excerpts, reproduction details, test
+specifications and model diagnostics.
+PAGE 15
+5
+CHAPTER 2 LITERATURE REVIEW
+2.1 Introduction
+This chapter reviews the agricultural and technical foundations of AgriLanka. It covers crop and market
+uncertainty, yield prediction, price forecasting, recommendation methods, public data services, mobile
+access and farmer-buyer platforms. The review focuses on how these functions inform an integrated crop-
+planning system.
+2.2 Theoretical and Technical Background
+2.2.1 Sri Lankan Agriculture and the Planning Problem
+Sri Lankan agriculture includes plantation crops, paddy, field crops, vegetables, fruit, livestock, fisheries and
+related services. Official national accounts describe their economic contribution [1]. Vegetable production
+presents particular planning challenges because produce is perishable, harvest windows are short, production
+is regionally concentrated and prices vary. Crop selection therefore involves agronomic, timing and market
+considerations.
+Relevant information is published by several agencies. The Department of Agriculture provides agronomic
+and production resources; HARTI publishes market information and marketing research; the Department of
+Census and Statistics reports production and economic series; and the Central Bank reports broader
+indicators. These sources differ in frequency, format and geographic scale. A digital system needs consistent
+crop names and units, source dates and explicit handling of missing data.
+HARTI research connects farmer decisions with vegetable-price volatility in Sri Lanka [5]. This supports
+examining market information in relation to planting decisions, rather than presenting prices only as a
+historical chart.
+2.2.2 Market Cycles and the Cobweb Perspective
+The cobweb theorem describes how production responds to earlier prices when supply adjusts with a delay
+[2]. High prices may encourage additional planting, increasing supply at harvest and reducing prices. Lower
+prices can discourage the next planting cycle. Depending on expectations and the slopes of supply and
+demand, these movements may converge, diverge or persist.
+Weather, quality, transport, imports, storage, market power and policy also affect agricultural prices. The
+cobweb perspective nevertheless motivates examining supply-related information alongside prices.
+AgriLanka uses two distinct quantities: farm-level production normalized by a crop median, and a
+recommendation gap calculated from expected demand and registered planned supply.
+Relative supply = predicted production / crop-specific median production
+Demand gap = expected demand - planned supply
+PAGE 16
+6
+A positive demand gap indicates that the selected demand estimate exceeds planned supply; a negative gap
+indicates the reverse. The meaning of this comparison depends on the definitions, units, location and period
+of both inputs.
+2.2.3 Digital Agriculture and Decision Support
+Digital agricultural extension delivers advice through mobile applications, messaging and data services.
+FAO guidance emphasizes user needs, local content, institutional capacity and sustainable data management
+[6]. Clear inputs, understandable uncertainty and practical navigation are central design requirements.
+Agricultural decision-support systems include crop simulators, market-information portals and farm-
+management applications. DSSAT models crop growth, while FAO GIEWS monitors food supply and
+markets [7]-[9]. Their users, geographic scales and input requirements help define which functions are
+relevant to a smallholder planning application.
+AgriLanka follows a defined process: collect farm attributes, retrieve weather and market information,
+estimate production and price, calculate factor scores, rank crops, explain the result, save a plan and support
+buyer contact. Each step links information to a possible user action.
+2.3 Review of Existing Studies
+2.3.1 Machine Learning for Crop Yield Prediction
+In their systematic review, van Klompenburg et al. identified temperature, rainfall and soil information as
+common inputs to machine-learning yield studies and described a wide range of algorithms and evaluation
+methods [3]. Yield relationships vary with crop, location, climate, soil, management and measurement scale.
+Linear models provide interpretable baselines, although interactions such as irrigation with rainfall or crop
+with season may require more flexible methods. Random forests combine decorrelated trees to reduce
+variance [10]. Gradient boosting fits successive models to correct residual errors [11]. XGBoost adds
+regularization, efficient split finding and computational optimizations [12]. These methods can process
+mixed agricultural tabular features after suitable encoding.
+Deep-learning and sequence methods are also relevant where large image, sensor or time-series datasets are
+available. AgriLanka uses a moderate-sized synthetic tabular dataset with explicit farm attributes. Project
+records describe consideration of linear regression, ridge regression, Random Forest, gradient boosting and
+XGBoost; the saved baseline pipelines use XGBoost.
+R-squared measures explained variation relative to a mean-based prediction. Mean absolute error (MAE)
+reports the average absolute prediction error, while root mean squared error (RMSE) gives greater weight to
+larger errors. Production and price errors are reported separately in their respective units.
+2.3.2 Agricultural Price Forecasting
+Agricultural-price forecasting uses averages, autoregressive models, machine-learning regressors and hybrid
+approaches. A recent review describes continuing use of statistical and machine-learning methods and
+PAGE 17
+7
+highlights data quality, non-stationarity and shocks [13]. Policy changes, extreme weather and transport
+disruption can alter relationships learned from earlier data.
+Wholesale bulletins may report market-specific ranges and commodity categories, whereas farm records
+describe individual production. Connecting these sources requires a defined price target, consistent crop
+names and explicit handling of missing or changed reports. AgriLanka returns a baseline model estimate and
+can incorporate an optional HARTI-derived daily price signal. Response metadata identifies the source used
+in the calculation.
+The separate HARTI learning component evaluates a candidate after sufficient archived bulletin data are
+available. It promotes the candidate when its validation MAE is no more than 2% higher than the stored
+MAE of the active model. Training and validation records are ordered chronologically.
+2.3.3 Demand Aware Recommendation
+A recommendation system combines quantities with different units and meanings. Multi-criteria scoring
+provides a repeatable way to combine normalized factors when the transformations and weights are explicit.
+AgriLanka uses numerical rules to determine ranking and an optional language model to explain the
+resulting factors.
+AgriLanka uses deterministic scoring. Yield, price, demand and demand gap each contribute a normalized
+score. Competition depends on existing farmer numbers and the remaining demand gap. Weather suitability
+depends on crop and season, while revenue uses predicted yield, land area and market price. Oversupply,
+unsuitable weather and invalid prices add a risk penalty. Backend configuration stores the default weights,
+whose magnitudes sum to one: yield 15%, price 15%, demand 20%, supply gap 20%, competition 10%,
+weather 10%, revenue 5% and risk 5%.
+Final score = 0.15Y + 0.15P + 0.20D + 0.20G + 0.10C + 0.10W + 0.05R - 0.05K
+The optional language model turns structured factor values into a short explanation. Output checks reject
+malformed responses or exposed reasoning artifacts. Numerical scores remain available when language
+generation is unavailable.
+2.3.4 Market Information Weather and Data Provenance
+Open-Meteo provides geocoding and forecast APIs [14]. AgriLanka uses GPS or a stored profile location to
+retrieve conditions and populate weather-related inputs. Each response carries source and freshness
+information.
+The Spring service retrieves and parses HARTI market bulletins. PDF parsing is fragile because table
+layouts, Sinhala/English content and metadata can change. The implementation filters bulletin text,
+normalizes crop names and uses fallback retrieval logic. Data-source metadata follows the recommendation
+pipeline, and each value is marked REAL, ESTIMATED, DEMO or UNAVAILABLE.
+Status labels, timestamps, source URLs and warnings distinguish catalog values, observed wholesale prices
+and model estimates. They allow the interface to show how a displayed value was obtained.
+PAGE 18
+8
+2.3.5 Mobile Accessibility Language and Offline Operation
+Expo and React Native support shared application components across Android, iOS and web, with location
+and notification modules for supported devices [15]. The interface design uses clear hierarchy, large touch
+targets, visible loading states and readable units.
+AgriLanka provides English and Sinhala text for main screens and forms, including Trade Hub, Farmer
+Toolkit, Profile and Yield Prediction. Centralized dictionaries and automated form checks support consistent
+labels, errors and language switching.
+Selected records and pending actions can be retained locally during interrupted connectivity.
+Synchronization reconnects these local actions with the operational store when a connection becomes
+available.
+2.3.6 Farmer Buyer Platforms and Market Coordination
+Digital marketplaces make products, farmers and buyer requirements easier to find. AgriLanka connects
+profiles and crop plans with Trade Hub listings, requirements, messages and deal states so that planning and
+potential exchanges share an operational workflow.
+Trade Hub records listings, discussions and agreed-trade states as coordination information. Its implemented
+scope is described through the farmer and buyer use cases in Appendix A.
+2.4 Existing Technologies and Systems
+Feature /
+Attribute
+Agro-
+Genius
+(SL, 2019)
+APDSS
+(SL, 2014)
+FAO/GIE
+WS
+(Global)
+eSagu
+(India)
+IBM
+Watson
+Agricult
+ure
+CCAFS
+Tools
+(CGIAR)
+CropWat
+ch
+(China/F
+AO)
+DSSAT
+(USA)
+AquaC
+rop
+(FAO)
+APSIM
+(Australi
+a)
+Google
+Earth
+Engine
+plantix
+(Germa
+ny)
+aWhere
+Platform
+General
+Informati
+on
+Develope
+r
+SLIIT, SL De Silva et
+al., SL
+FAO / UN IIIT
+Hyderabad
+IBM
+Corp.
+CGIAR CARSIAE
+/ FAO
+IBSNAT /
+USDA
+FAO APSRU,
+Australia
+Google
+LLC
+Praxis
+AI,
+German
+y
+aWhere
+Inc.,
+USA
+Platform
+Mobile+Cl
+oud
+Server/Data
+WH Web
+Web+SMS+
+Kiosk
+IBM
+Cloud Web
+Web+Des
+ktop
+Desktop/
+Web Web
+Desktop/
+CLI
+Cloud/
+API Mobile
+Cloud
+API+We
+b
+Target
+Region
+Sri Lanka Dry Zone,
+SL
+Global India Global
+(comm.)
+Global/So
+uth Asia
+Global Global Global Global Global Global Global
+Year
+Introduce
+d 2019 2014 1975+ 2004 2016 2011 2000 1989 2009 1991 2010 2018 2006
+Forecasti
+ng
+Capabiliti
+es
+Crop
+Yield
+Predictio ✓ Partial ✗ ✗ ✓ Partial ✓ ✓ ✓ ✓ Partial ✗ ✓
+PAGE 19
+9
+n
+Feature /
+Attribute
+Agro-
+Genius
+(SL, 2019)
+APDSS
+(SL, 2014)
+FAO/GIE
+WS
+(Global)
+eSagu
+(India)
+IBM
+Watson
+Agricult
+ure
+CCAFS
+Tools
+(CGIAR)
+CropWat
+ch
+(China/F
+AO)
+DSSAT
+(USA)
+AquaC
+rop
+(FAO)
+APSIM
+(Australi
+a)
+Google
+Earth
+Engine
+plantix
+(Germa
+ny)
+aWhere
+Platform
+Market
+Price
+Forecasti
+ng
+✓ ✗ Partial ✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+Demand-
+Side
+Analysis ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Supply-
+Demand
+Integratio
+n
+✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Seasonal
+Forecasti
+ng ✓ ✓ ✓ ✗ ✓ ✓ ✓ ✓ ✓ ✓ Partial ✗ ✓
+Short-
+Term
+Price
+Forecast
+✓ ✗ Partial ✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+Models &
+Algorith
+ms
+ARIMA /
+Time-
+Series
+✓ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+Random
+Forest
+✓ ✗ ✗ ✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+LSTM /
+Deep
+Learning
+✓ ✗ ✗ ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✗ Partial ✗
+Regressio
+n Models
+✓ ✓ ✗ ✗ ✓ ✗ ✓ ✓ ✓ ✓ ✗ ✗ ✓
+Process-
+Based
+Simulatio
+n
+✗ ✗ ✗ ✗ ✗ ✓ ✓ ✓ ✓ ✓ ✗ ✗ ✗
+Ensemble
+/ Hybrid
+ML
+✗ ✗ ✗ ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Optimiza
+tion
+Algorith
+m
+Lin. Prog. Knapsack ✗ ✗ AI-
+driven
+Scenario ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Data
+Inputs
+Climate /
+Weather
+PAGE 20
+10
+Data ✗ ✓ ✓ ✗ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✗ ✓
+Soil Data
+Integratio
+n ✗ ✗ Partial ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✗ ✓
+Remote
+Sensing /
+Satellite ✗ ✗ ✓ ✗ Partial ✓ ✓ ✗ ✗ ✗ ✓ ✗ ✗
+Market /
+Price
+Data ✓ ✗ Partial ✗ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓
+Historical
+Yield
+Data ✓ ✓ ✓ ✗ ✓ ✓ ✓ ✓ ✓ ✓ ✗ ✗ ✓
+Access &
+Deployme
+nt
+Farmer-
+Accessibl
+e UI ✓ ✗ ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✓ ✗
+Multi-
+Stakehold
+er
+Dashboar
+d
+✗ ✗ Partial ✗ Partial ✗ Partial ✗ ✗ ✗ ✗ ✗ Partial
+Feature /
+Attribute
+Agro-
+Genius
+(SL, 2019)
+APDSS
+(SL, 2014)
+FAO/GIE
+WS
+(Global)
+eSagu
+(India)
+IBM
+Watson
+Agricult
+ure
+CCAFS
+Tools
+(CGIAR)
+CropWat
+ch
+(China/F
+AO)
+DSSAT
+(USA)
+AquaC
+rop
+(FAO)
+APSIM
+(Australi
+a)
+Google
+Earth
+Engine
+plantix
+(Germa
+ny)
+aWhere
+Platform
+Mobile
+Support
+✓ ✗ ✗ ✓ Partial ✗ ✗ ✗ ✗ ✗ ✗ ✓ ✗
+Cloud-
+Based
+✓ ✗ Partial Partial ✓ ✗ Partial ✗ ✗ ✗ ✓ ✓ ✓
+API /
+Integratio
+n Support
+✗ ✗ Partial ✗ ✓ ✗ ✗ ✗ ✗ ✗ ✓ ✓ ✓
+Open /
+Low-Cost
+✓ ✓ ✓ ✓ ✗ ✓ Partial ✓ ✓ ✓ Partial ✗ ✗
+Sri Lanka
+Context
+✓ ✓ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Key
+Limitatio
+n
+Main
+Limitatio
+n
+No
+demand
+integration
+Dry zone
+only;
+outdated
+Too
+coarse for
+district
+level
+Reactive; not
+predictive
+High
+cost; not
+SL
+context
+Long-
+term
+only; no
+market
+Global
+scale; no
+market
+data
+Complex
+setup; no
+market
+Water
+focus;
+no
+market
+data
+Technical
+; no
+market/pr
+ice
+No
+forecast
+ing
+models
+built-in
+Pest
+focus;
+no
+yield/pri
+ce
+Commerc
+ial; costly
+API
+PAGE 21
+11
+2.4.1 Sri Lankan Crop Planning Research
+Agro-Genius is a Sri Lankan research system described in 2019. It uses location and agricultural history to
+recommend profitable vegetable crops, estimates prices with ARIMA and presents cultivation information
+through an Android application. The study discusses LSTM and Random Forest and includes linear
+programming for crop combinations [25]. It provides a local example of connecting crop selection with
+expected prices.
+APDSS is also named in the supplied comparison as a Sri Lankan system associated with De Silva and
+colleagues in 2014. A matching primary publication or official technical description could not be established
+during this review. It is therefore retained as an unverified entry in the tables, rather than assigning
+algorithms, capabilities or deployment details to it. Its author, year and full system name require a traceable
+source before it can support a research claim.
+2.4.2 Crop Growth and Farming Systems Models
+DSSAT simulates crop development and yield from weather, soil, cultivar and management information. Its
+daily crop and soil calculations support questions about planting, irrigation and nutrient management [7].
+AquaCrop, developed by FAO, focuses on crop yield response to water and supports analysis where water
+availability limits production [8]. APSIM combines models of crops, soil and management within a farming
+systems framework [30]. These tools provide ways to examine the consequences of management choices.
+Applying their results locally still requires suitable inputs and evaluation against observed conditions.
+These simulation systems support analysis of management choices. AgriLanka instead connects production
+and price estimates with registered plans, buyer information and a farmer dashboard. This functional
+distinction frames the comparison in Tables 2.1–2.4 [7], [8], [30].
+2.4.3 Food Security Monitoring and Geospatial Platforms
+FAO GIEWS monitors food production, consumption, trade and emerging shortages and provides food-price
+information and country cereal balance sheets [9]. Its aggregate supply and demand perspective
+complements the participant-level planting and purchase records considered in this project.
+CropWatch combines satellite observations and ground information to assess crop conditions, production
+and agricultural trends at several spatial scales [29]. CCAFS is a programme with a collection of climate and
+agricultural tools, rather than one forecasting product. Its Regional Agricultural Forecasting Toolbox,
+CRAFT, supports seasonal production forecasting using climate information and crop modelling [28]. These
+approaches help explain production risk, but their outputs must be translated into advice that fits a particular
+farmer and market.
+Google Earth Engine provides cloud analysis of georeferenced imagery and vector data through APIs and a
+browser-based coding environment [31]. Agricultural applications can use it as an analytical platform and
+implement their own prediction or advisory functions.
+PAGE 22
+12
+2.4.4 Advisory and Agricultural Data Services
+eSagu, developed through research at IIIT Hyderabad, provides farm-specific agricultural advice and has
+been field-tested across several crops [26]. Plantix provides image-based crop-health diagnosis, treatment
+information, a fertilizer calculator, cultivation guidance and alerts [32]. These services illustrate the
+importance of support during cultivation as well as at crop selection.
+IBM Watson Decision Platform for Agriculture is described as combining weather, soil, imagery, equipment
+and farm-operation records, with dashboards and alerts for different stakeholders [27]. The aWhere
+documentation describes weather observations, forecasts and agronomic calculations for integration into
+other software [33]. The comparison uses these documented functions and access approaches.
+2.4.5 Comparison of System Scope and Capabilities
+Table 2.1 compares representative approaches. Tables 2.2–2.4 describe the systems identified in the supplied
+comparison, using the cited publications and provider documentation. The comparison focuses on functions
+relevant to this thesis.
+Table 2.1 Comparison of representative approaches
+Approach Useful contribution Gap addressed by AgriLanka
+DSSAT [7] Crop-system simulation Connect farm context with price, plans and buyer
+workflows
+AquaCrop [8] Water and crop productivity Combine agronomic information with market
+decisions
+GIEWS [9] Food supply and early
+warning Provide a participating-farmer planning workflow
+Yield ML studies [3] Estimate production Expose market context and follow-through activities
+Price forecasting [4],
+[13] Estimate price changes Integrate farm-scale production and planned supply
+AgriLanka prototype Prediction, ranking,
+cultivation and trade Requires field validation and deployment hardening
+Table 2.2 Existing systems and their documented scope
+System Provider or context Main purpose and access
+Agro-Genius [25] SLIIT; Sri Lankan
+research prototype
+Android crop and price recommendation with crop-
+combination optimization.
+APDSS Unverified entry in
+supplied comparison
+Primary source needed; developer, date and
+implementation not established.
+FAO GIEWS [9] FAO; global food-
+security monitoring
+Web reports and data on production, consumption, trade
+and prices.
+eSagu [26] IIIT Hyderabad; Indian
+advisory research
+Farm-specific agricultural advice through an IT-supported
+service.
+PAGE 23
+13
+System Provider or context Main purpose and access
+IBM Watson
+Agriculture [27]
+IBM; documented
+commercial platform
+Electronic field records, analytics, dashboards and
+stakeholder guidance.
+CCAFS tools and
+CRAFT [28]
+CGIAR CCAFS; climate
+and agriculture research
+Tool collection; CRAFT addresses seasonal crop-
+production forecasting.
+CropWatch [29]
+Chinese Academy of
+Sciences research
+context
+Web-based crop monitoring and bulletins using satellite
+and ground data.
+DSSAT [7] DSSAT research
+community
+Desktop crop simulation and management analysis using
+crop, soil and weather data.
+AquaCrop [8] FAO Crop-water productivity model; GUI and programmatic or
+batch implementations.
+APSIM [30] APSIM Initiative;
+farming systems research
+Modular simulation software; Next Generation supports
+multiple operating systems.
+Google Earth
+Engine [31] Google Cloud geospatial analysis with APIs and a browser-based
+Code Editor.
+Plantix [32] Plantix Android crop-health diagnosis, cultivation advice and
+disease alerts.
+aWhere [33] aWhere; documented
+API platform
+Weather and agronomic data access, including an R
+integration library.
+The system categories matter when interpreting the comparison. For example, CCAFS tools cannot be
+assigned one algorithm, and Google Earth Engine cannot be assigned one crop-prediction model. APDSS
+remains outside the evidence-based comparison until its source is identified.
+Table 2.3 Methods and information used by existing systems
+System Documented methods or inputs Relevance and boundary
+Agro-Genius [25]
+LSTM, Random Forest, ARIMA and linear
+programming; crop, location and price
+history.
+Connects crop choice and expected
+price; buyer-demand measurement not
+established.
+APDSS Not verified. No method or input claims made.
+FAO GIEWS [9] Production, consumption, trade, food
+prices and earth-observation information.
+Aggregate food-security and market
+monitoring; not a participant planting
+calendar.
+eSagu [26] Farm-specific information and agricultural
+advisory knowledge.
+Personalized advice; specific forecasting
+algorithms not established here.
+IBM Watson
+Agriculture [27]
+AI and analytics over weather, soil,
+imagery, IoT and farm records.
+Field and stakeholder insights; no
+specific model family assumed.
+CCAFS and
+CRAFT [28]
+Seasonal climate forecasts, crop simulation
+and spatial analysis.
+Production forecasting and climate risk;
+capabilities vary across tools.
+CropWatch [29] Satellite and ground indicators of weather,
+crop conditions and production.
+Regional monitoring; not evidence of
+farm-level buyer matching.
+PAGE 24
+14
+System Documented methods or inputs Relevance and boundary
+DSSAT [7] Process-based crop simulation; daily
+weather, soil, cultivar and management.
+Evaluates management scenarios; needs
+suitable local inputs and validation.
+AquaCrop [8] Crop-water response modelling with
+environment and management inputs.
+Useful for water-limited production
+analysis; not a commodity-price model.
+APSIM [30] Connected farming-system models. Supports simulation; results depend on
+selected models and configuration.
+Google Earth
+Engine [31]
+Geospatial algorithms, imagery, vectors
+and user-defined analysis.
+Infrastructure for custom models; no
+universal forecasting output.
+Plantix [32] Crop images, diagnosis and crop-specific
+advisory functions.
+Crop-health and cultivation support;
+demand balancing not established.
+aWhere [33] Weather observations, forecasts and
+agronomic calculations.
+Data for downstream applications; price
+forecasting not established.
+Table 2.4 uses D for a documented function, S for a related function at a different scale or through a custom
+implementation, and NR where the reviewed source does not establish the function. U indicates an
+unverified system. These labels describe the reviewed evidence, not a numerical score. Market context
+includes price information and does not necessarily mean a future-price forecast. Demand or balance
+information includes aggregate consumption and trade, so it should not be interpreted as direct measurement
+of buyer orders.
+Table 2.4 Comparison of forecasting and coordination functions
+System
+Crop or
+production
+estimate
+Price or market
+context
+Demand or
+balance
+information
+Farmer advice or
+actions
+Agro-Genius [25] D D NR D
+APDSS U U U U
+FAO GIEWS [9] D D D S
+eSagu [26] NR NR NR D
+IBM Watson
+Agriculture [27] D S NR D
+CCAFS and CRAFT
+[28] D NR NR S
+CropWatch [29] D NR NR S
+DSSAT [7] D S NR D
+AquaCrop [8] D NR NR D
+APSIM [30] D NR NR D
+Google Earth Engine
+[31] S NR NR S
+PAGE 25
+15
+System
+Crop or
+production
+estimate
+Price or market
+context
+Demand or
+balance
+information
+Farmer advice or
+actions
+Plantix [32] NR NR NR D
+aWhere [33] NR NR NR S
+AgriLanka prototype D D S D
+For simulation tools, farmer actions mean analysis of management choices. DSSAT includes economic-risk
+analysis [7], and the IBM material discusses trading and supply-chain applications [27]. These functions are
+identified separately from a documented commodity-price forecasting model.
+2.4.6 Implications for AgriLanka
+The reviewed systems inform AgriLanka's crop, market, geospatial and advisory functions. The proposed
+integration connects recommendation, crop selection, registered cultivation plans, dated activities and buyer
+contact. Saved plans are inputs to the planned-supply aggregation, and users can reopen plans from the home
+screen.
+The comparison establishes the design requirements for this project: accessible delivery, explicit data
+sources, persistent cultivation records and connected farmer and buyer workflows.
+2.5 Research Gap
+The literature identifies methods for modelling yield and price, simulation tools for agricultural decisions,
+and mobile services for advice and market information. The integration question is how to connect these
+functions at the point where a farmer chooses and manages a crop.
+AgriLanka addresses this question through an architecture connecting farm attributes, production and price
+estimation, source metadata, cultivation records, deterministic ranking and bilingual farmer-buyer interfaces.
+The evaluation reports model metrics and completed component checks for this implementation.
+2.5.1 Conceptual Framework
+The conceptual framework centres on the farmer's decision. Farm, crop, season and weather attributes
+inform production estimation. Production, crop, season, region and relative supply inform price estimation.
+Market data and registered plans feed the recommendation calculation. A selected recommendation becomes
+a saved cultivation plan, providing records for subsequent activities and proposed feedback to planned-
+supply calculations.
+2.6 Chapter Summary
+The literature supports examining supply-related information alongside price, evaluating prediction methods
+on agricultural data and providing accessible advice tied to practical actions. These findings inform
+AgriLanka's forecasting, explicit ranking rules, dated plans and farmer-buyer workflows.
+PAGE 26
+16
+CHAPTER 3 RESEARCH METHODOLOGY
+3.1 Research Design
+This chapter explains how the research problem was translated into an implemented information-system
+prototype and how evidence was selected to evaluate it. The evaluation distinguishes component behaviour,
+model fit and potential field outcomes.
+The project uses a design-science approach because its main output is an information-system artifact
+intended to address a practical coordination problem. Hevner et al. explain artifact construction and
+evaluation in information-systems research [16]. The lifecycle used here follows the stages of problem
+identification, objectives, design, demonstration, evaluation and communication described by Peffers et al.
+[17].
+Development involved iterative improvements to forecasting, recommendation, profiles, market information,
+cultivation and trade. Requirements were drawn from the project brief, implemented workflows, existing
+diagrams and domain literature.
+3.2 Proposed Research Approach
+The research approach examines how farm information, external sources and model outputs can be
+combined in one workflow, and how explicit rules support repeatable scores and calendars. Architecture and
+source inspection describe the integration; component tests evaluate selected numerical and interface
+behaviours.
+The working proposition is that displaying registered cultivation intentions alongside farm and market
+information could improve the information available at planting. This proposition motivates the prototype
+and the field evaluation proposed in Appendix D.
+Table 3.1 Design science activities
+Stage Artifact or activity Evaluation evidence
+Problem definition Farm planning and market coordination
+brief Literature and scope analysis
+Design Roles, conceptual diagrams, data
+contracts Consistency review against code
+Construction Clients, services, models and calendar Source inspection and executable checks
+Demonstration Recommendation to cultivation
+workflow
+Component interactions and
+recorded screenshots
+Evaluation Model and software checks
+Recorded component outcomes and
+model metrics
+PAGE 27
+17
+3.2.1 Requirements and Users
+Farmers need to register, complete their profiles, check weather and prices, request crop suggestions and
+predictions, and save a chosen crop as a plan. They must be able to reopen that plan from Home and
+Growing Plans. Preparation, planting, fertilizer, irrigation, inspection and harvest activities need a date, time,
+completion state and bilingual instructions. Buyers need profile and requirement management, farmer
+discovery, market information and trade interaction. Administrators need to see user records, data and
+service health.
+Non-functional requirements include readable mobile layouts, clear units, bilingual text, understandable
+failures and bounded external requests. Responses identify the source of each number. The persistence
+interface distinguishes an empty result from an unavailable source.
+3.2.2 Input Process Output Model
+The inputs are farmer profile details, land area in hectares, crop, season, region, district, irrigation, optional
+fertilizer quantity, rainfall context, stored plans, market bulletins and weather responses. The system
+validates these inputs, prepares features, runs production and price inference, aggregates active plans,
+estimates demand and calculates factor scores to rank crops. Plan creation turns a selected crop into dated
+field activities.
+The outputs include predicted production in kilograms, estimated price per kilogram, expected gross revenue,
+relative supply, ranked crop factors and a cultivation calendar. The system also creates plan records,
+notifications, buyer requirements and trade records. Forecasts provide advice. Farmers remain responsible
+for choosing and adapting a plan with local agricultural guidance.
+3.3 Data Collection and Preparation
+The baseline dataset contains 20,000 synthetic records and 14 columns, covering 18 crops, seven districts
+and scenarios dated 2016–2024. Project documentation describes it as informed by Sri Lankan agricultural
+statistics. Synthetic data supports the development and examination of model pipelines [18]. The dataset and
+saved artifacts are identified by hashes in Appendix F.
+The production pipeline uses four numerical inputs: land area, fertilizer quantity, rainfall and farmer
+experience. Its categorical inputs are crop, season, region, district and irrigation. A ColumnTransformer
+scales numerical inputs and one-hot encodes categories before an XGBRegressor. Unknown categories are
+ignored by the encoder.
+The price pipeline uses production, relative supply and year as numerical inputs, with crop, season and
+region as categorical inputs. Relative supply divides farm production by the crop-specific median production.
+Planned supply is calculated separately from registered plans.
+PAGE 28
+18
+3.4 Methods and Algorithms
+3.4.1 Model Training and Validation
+The training script uses an 80 percent training and 20 percent testing split with random_state 42 for each
+model. The XGBoost settings are 400 estimators, depth 6 and learning rate 0.05 [12]. Preprocessing and
+estimation are serialized together to reduce training-serving inconsistencies. Feature lists and crop median
+values are saved as separate artifacts.
+The recorded price holdout uses dataset production and crop-relative supply as inputs. The deployment path
+instead obtains production from the first model. The reference medians used in the recorded evaluation were
+calculated before splitting; Section 7.4 explains the implications for interpretation.
+The optional HARTI component normalizes archived bulletin entries, constructs time features and uses a
+chronological holdout. A Random Forest candidate is fitted after the minimum data requirements are met.
+Promotion compares its MAE with the previously stored validation MAE.
+Table 3.2 Evaluation quantities
+Quantity Definition Interpretation
+MAE Mean absolute difference between predicted
+and observed target Typical absolute error in target units
+RMSE Square root of mean squared prediction error Greater penalty for large errors
+R-squared One minus residual sum of squares divided by
+total sum of squares
+Relative fit against a constant-mean
+baseline
+Gross revenue Production in kg multiplied by price per kg Revenue before production and
+transaction costs
+3.4.2 Recommendation and Demand
+The recommendation engine retrieves available predictions and data, normalizes factors and applies
+documented weights. Positive weights sum to 0.95 and risk is subtracted, producing a theoretical maximum
+of 95 when positive factors are perfect and risk is zero. The returned decision index is bounded between 0
+and 100.
+The demand input follows a fallback sequence: a crop-and-season median production baseline from the local
+dataset, an external production reference and a catalog default. These values are treated as production-based
+demand proxies in the recommendation calculation.
+The aggregation calculates expected tonnes, cultivated hectares and unique farmer counts from matching
+active plans. A what-if calculation adds a proposed plan without saving it. These are implemented
+calculations whose live multi-user evaluation remains specified in Section 7.4.
+PAGE 29
+19
+3.4.3 Cultivation and Notifications
+The selected crop becomes a calendar based on the actual planting date and estimated duration. Preparation
+starts before planting, and field tasks continue until the estimated harvest date. Farmers can complete or
+postpone activities, record fertilizer actually used and close the plan with a harvest record. Rescheduling
+moves pending tasks while retaining completed history.
+Weather advice is matched to the activity date. Forecasts older than twelve hours are treated as stale, and
+advice uses dates included in the short-range response. Rainfall and temperature thresholds select practical
+guidance. Fertilizer checkpoints for selected crops refer to Department of Agriculture guidance [23].
+The Spring worker is designed to create durable in-app reminders independently of the mobile screen.
+Native push uses permission and an Expo token, and supported native clients include a local scheduling
+fallback. Section 7.4 records the outstanding device and navigation evaluation.
+3.5 Tools and Technologies
+The artifact uses Expo and React Native with TypeScript for the farmer and buyer client, Java 17 and Spring
+Boot for operational services, Flask for production and price inference, and FastAPI for recommendation
+services. Firebase Authentication and Cloud Firestore provide client identity and document persistence. The
+modelling pipeline uses scikit-learn preprocessing, XGBoost estimation and joblib serialization. A separate
+optional HARTI daily-price component uses Random Forest. TypeScript compilation, Python pytest checks
+and targeted Spring tests provide technical evaluation tools. Chapter 5 describes the implementation
+responsibilities and versions recorded in the project.
+3.6 Evaluation Methods
+Evaluation combines deterministic scoring and calendar tests, component harnesses for cultivation and
+bilingual states, TypeScript compilation and saved-model metrics. The baseline evaluation recreates an
+80/20 synthetic holdout with random_state 42 and reports MAE, RMSE and R-squared. The optional
+HARTI component uses chronological validation. Chapter 6 and Appendix E distinguish completed,
+historical, interrupted and unexecuted checks.
+3.7 Ethical Considerations
+The application handles names, contact details, locations and farming records. Data collection should be
+limited to the purpose explained to users, including the visibility of directory information. Server credentials
+must remain outside client bundles and thesis listings.
+Prediction and advice can influence financial and agricultural decisions. The interface should explain
+estimates and distinguish gross revenue from profit. Recruitment for field or usability evaluation requires the
+relevant ethical approval and informed consent procedures.
+PAGE 30
+20
+CHAPTER 4 SYSTEM DESIGN AND PROPOSED SOLUTION
+4.1 Requirements and Research Framework
+The design connects user goals with service responsibilities and persistent records. The seven supplied
+conceptual diagrams document the original design. The following sections identify how their entities and
+processes map to the current implementation.
+The farmer workflow begins with identity and profile completion, followed by recommendation or direct
+prediction and a saved cultivation plan. Users can revise their choice before confirmation and reopen a saved
+plan from Home or Growing Plans. Activity and harvest records extend the plan across cultivation.
+The buyer workflow supports discovery and procurement through requirements, farmer profiles, market
+information, saved contacts and deal states. Administrators review operational records and service
+availability through a separate interface.
+Table 4.1 Functional acceptance criteria
+ID Requirement Acceptance condition
+FR01 Identity and profiles Role-appropriate profile is loaded after sign-in
+FR02 Production and price prediction Valid input returns quantities with units and source context
+FR03 Demand-aware crop ranking Deterministic scores and factors are returned
+FR04 Plan creation One confirmed crop creates a reusable plan
+FR05 Field activity tracking Pending, completed and postponed tasks remain consistent
+FR06 Weather and fertilizer guidance Date-specific advice exposes missing data and local
+guidance needs
+FR07 Notifications Due events identify the plan and activity
+FR08 Buyer and trade functions Records identify counterparties and workflow state
+FR09 Language selection English and Sinhala labels change consistently
+4.2 Overall Architecture
+The frontend uses Spring for operational data, Flask for farm prediction and FastAPI for recommendation
+and agent workflows. Firebase Authentication handles client identity, while Firestore stores operational
+documents. Neo4j and language-model providers are optional integrations. The system should report
+whether they are available rather than assume they are running.
+The conceptual architecture emphasizes a Python backend and agentic layer. The implementation adds
+Spring operational services and uses Open-Meteo geocoding and client GPS capabilities for the inspected
+weather and location workflows. Optional language generation receives the calculated result as structured
+input.
+PAGE 31
+21
+The original architecture connects clients, databases, forecasting, agent services and real-time updates.
+Section 4.2 explains the current service responsibilities and optional integrations.
+Figure 4.1 Supplied conceptual system architecture
+PAGE 32
+22
+4.3 Detailed Design
+4.3.1 Use Case Model
+Farmers and buyers share authentication, dashboards, market information and notifications. Profile
+completion collects the information needed for each role. The administrator manages operational records
+and model-related information. The supplied use case model shows these actors and their main functions.
+Cultivation management and Trade Hub have developed beyond this diagram. Appendix A describes their
+implemented use cases: selecting a recommendation, configuring a plan, managing pending activities,
+viewing weather advice, completing tasks and recording harvest. These descriptions show the final artifact's
+functions that are missing from the original use case diagram.
+PAGE 33
+23
+The diagram shows farmer, buyer and administrator responsibilities. The use-case descriptions cover the
+cultivation and trade extensions separately.
+Figure 4.2 Supplied use case diagram
+PAGE 34
+24
+4.3.2 Class and Domain Model
+The domain model distinguishes User and its role specializations from LandPlot, Crop, WeatherData,
+HarvestPrediction, MarketPrice, Notification, ForecastService and MLModel. A farmer can own multiple
+plots, and crop records connect production with price information. These relationships are mapped to
+Firestore documents in the implementation.
+The supplied ForecastService model lists Random Forest and ARIMA as conceptual options. The current
+baseline pipelines use XGBoost for production and price, while the separate HARTI learning component
+uses Random Forest. Section 7.4 addresses the interpretation of legacy diagram labels.
+PAGE 35
+25
+This model shows conceptual entities and service responsibilities.
+Figure 4.3 Supplied domain class diagram
+PAGE 36
+26
+4.3.3 Interface Design Principles
+The interface uses role-specific dashboards, clear action cards, consistent forms, readable units and visible
+loading or failure states. A shared theme controls light and dark appearances. Translation keys and canonical
+option values keep visible Sinhala text separate from stored API values. This helps prevent translated crop
+or district labels from changing the values expected by a backend.
+Appendix B contains 30 supplied screenshots arranged in pairs. Figures B.5–B.12 illustrate the
+recommendation, cultivation and prediction interfaces, while Figures B.21–B.30 show buyer and
+administration screens.
+4.4 Database and Model Design
+The supplied ER diagrams show a relational conceptual schema for users, role profiles, plots, crops,
+predictions, prices, demand records and notifications. The dark version adds a REGION entity and climate-
+data relationship. The light version includes an ML_MODEL entity. They are therefore design variants, not
+duplicate exports.
+The implementation uses Firestore collections and document identifiers [19]. References between
+documents and application validation represent the relationships shown as conceptual foreign keys. Deletion,
+duplication, authorization and transactions are handled through application and storage rules.
+Each crop plan stores calendar configuration, planting and harvest dates, duration, location, reminder
+preferences and an optional actual harvest record. Activities have stable identifiers, kinds, due dates, times,
+states and bilingual text, with optional completion and quantity information. Notification records include
+plan and activity identifiers for the intended navigation route.
+Table 4.2 Implemented document responsibilities
+Document group Key information Relationship or control
+farmer and buyer
+profiles
+Identity reference, role and farm or
+business context
+Linked to authenticated identity in the
+intended deployment
+cropPlans Crop, season, year, hectares and
+predicted tonnes
+Farmer identifier; active or completed
+status
+cultivation
+subdocument
+Dates, activities, weather and harvest
+record
+Owned by a crop plan; validated update
+transaction
+notifications Plan, activity, phase and deep link Deterministic event identity reduces
+duplicates
+market records Bulletin date, entries and source
+context
+Date-based ingestion supports repeated
+retrieval
+trade records Participants, requirements, messages
+and deal state
+Workflow and authorization checks are
+required
+PAGE 37
+27
+The light ER model shows conceptual keys and relationships. The implementation maps them to document
+storage rather than deploying the SQL schema shown here.
+Figure 4.4 Supplied relational ER model
+PAGE 38
+28
+The alternative ER diagram shows region and climate relationships explicitly. It is retained as a conceptual
+design variant.
+Figure 4.5 Supplied alternative ER model
+
+PAGE 39
+29
+4.5 Algorithms and Workflow
+4.5.1 Activity and Sequence Analysis
+The activity model follows the login-to-forecast workflow through profile completion, data collection,
+preprocessing, prediction, persistence and notification. Parallel branches show independent data retrieval
+and model-related processing. The output appears after the required information has been assembled.
+The activity diagram includes an earlier confidence-based retuning concept. The implemented inference path
+loads saved model artifacts and runs prediction. Training and inference are separate processes in the current
+service.
+The sequence model shows exchanges between the client, backend, authentication, forecast, notification and
+database participants. It describes messages and responsibilities rather than the exact current endpoints. Its
+SQL statements represent logical data operations, while the runtime uses Firestore calls. Chapter 5 and
+Appendix C provide code excerpts as implementation evidence.
+PAGE 40
+30
+The original activity model presents user actions, data preparation, forecasting and notification.
+Figure 4.6 Supplied activity diagram
+PAGE 41
+31
+The diagram shows the original login, forecast and notification exchange. Some conceptual labels differ
+from the current prediction algorithms and storage operations.
+Figure 4.7 Supplied sequence diagram
+PAGE 42
+32
+4.5.2 Cultivation Workflow
+After reviewing recommendations, the farmer selects a crop and opens its plan screen. The screen keeps the
+selected crop, farm context and prediction summary. The farmer enters or confirms the field planting date,
+duration, plot name, soil information and variety where available. Confirmation saves one plan rather than
+creating a duplicate on each visit.
+Preparation tasks cover ground work and seed or soil checks before planting. Where a crop programme is
+available, it provides fertilizer review dates. Other crops receive clearly estimated checkpoints that require
+agricultural advice. Irrigation tasks include weather guidance and still require field moisture checks. Weekly
+inspections continue throughout cultivation.
+Farmers can complete an activity with a note and record the quantity of fertilizer applied. Postponement
+updates pending dates. Changing the planting date preserves completed records and moves pending tasks.
+Harvest closure stores the date, quantity and price and changes the plan state to completed. Progress reflects
+recorded task states.
+4.6 Design Justification
+Service boundaries separate operational records, prediction and recommendation so each responsibility can
+be maintained and evaluated independently. Firestore stores the implemented plan and activity documents,
+while validation maintains references between them.
+Deterministic scoring makes rankings repeatable and exposes the contribution of each factor. Optional
+language generation explains the computed result while leaving numerical ranking under explicit rules.
+Persisting the selected recommendation as a cultivation plan connects planning with later task and harvest
+records. English and Sinhala labels share canonical stored values to support local access without changing
+API contracts.
+These design choices follow the prototype's workflow and persistence requirements. The conceptual
+diagrams are interpreted alongside the implemented service, storage and algorithm responsibilities.
+PAGE 43
+33
+CHAPTER 5 IMPLEMENTATION AND EXPERIMENTAL WORK
+5.1 Development Environment
+This chapter describes AgriLanka's technology choices, data contracts and main execution paths. The
+excerpts are taken from project source files; Appendix C provides longer listings and source locations.
+Table 5.1 Implemented technology stack
+Layer Technology in project Responsibility
+Farmer and
+buyer client
+Expo SDK 54, React Native 0.81.5,
+TypeScript
+Forms, dashboards, bilingual navigation and
+device capabilities
+Operational API Java 17, Spring Boot 3.4.4 Profiles, collections, market ingestion,
+cultivation and reminders
+Prediction API Python and Flask Farm production and price inference
+Recommendatio
+n API Python and FastAPI Ranking, simulation and optional agent
+explanation
+Storage and
+identity
+Cloud Firestore and Firebase
+Authentication Operational documents and client identity
+Models scikit-learn pipelines, XGBoost and
+joblib
+Preprocessing, baseline estimation and saved
+artifacts
+Daily market
+model Random Forest Optional forecast using archived HARTI
+entries
+Administration React with Vinext and Vite Operational dashboard and service status
+Table 5.1 records the implemented technologies and versions. The client, Java service and Python services
+have separate configuration and dependency requirements. Prediction paths load model artifacts, operational
+paths access Firestore, and weather and market functions query external sources. Appendix D lists
+verification commands and their working directories.
+5.2 Implementation Process
+Implementation connected identity and profile collection with farm inputs, production and price inference,
+crop ranking and saved cultivation plans. The plan supports dated activities, weather guidance, reminders
+and harvest closure. Buyer and administration screens use shared operational records. Figures B.3–B.12
+show the main farmer interfaces and Figures B.21–B.30 show buyer and administration views.
+5.3 Major Components
+5.3.1 Client Structure and Identity
+The frontend has a central role-aware screen flow and reusable components for dashboard information,
+prediction, markets, notifications and settings. Typed API modules separate requests from presentation logic.
+PAGE 44
+34
+A SafeAreaProvider encloses the application so native and web screens can read inset values safely. Theme
+and internationalization providers keep visual and language state consistent.
+Firebase Authentication provides client identity. The Spring API retrieves role-specific operational profiles
+using the account context. Cultivation updates compare a supplied farmer identifier with the plan record.
+Section 7.4 distinguishes this consistency check from verified server authorization.
+5.3.2 Production and Price Inference
+The prediction request includes crop, season, region, district, land area, irrigation and relevant numerical
+context. The production pipeline builds a DataFrame in the saved feature order and returns total kilograms.
+A crop median converts production into relative supply for the price pipeline. Production multiplied by price
+gives expected revenue.
+When an optional HARTI artifact supplies a daily-model price, the prediction code blends 80% of that result
+with 20% of the baseline farm-context result. The baseline is retained if the artifact is missing or rejects the
+input. Response metadata identifies the price source.
+If fertilizer quantity is omitted, the feature pipeline inserts 150 kilograms per hectare multiplied by area as a
+numerical default. The cultivation interface separately records fertilizer formulation and quantities entered
+by the user.
+Source: apps/Backend/python_backend/src/services/prediction_service.py, lines 151-163. Blank lines are
+omitted and long lines wrap for print; use the repository file to execute the code.
+Listing 5.1 Optional HARTI price blend and revenue calculation
+price_rs_per_kg = float(price_model.predict(x2)[0])
+price_source = "baseline farm price model"
+harti_model = None
+try:
+from src.services.harti_price_forecast import predict_price
+harti_model = predict_price(crop, 1)
+price_rs_per_kg = 0.8 * float(harti_model["predictedPriceRsPerKg"]) + 0.2 *
+price_rs_per_kg
+price_source = "HARTI daily model + farm context"
+except (FileNotFoundError, ValueError):
+pass
+revenue_rs = production_kg * price_rs_per_kg
+The service calculates gross revenue by multiplying estimated production by estimated price. The optional
+blend changes the price input and its source metadata.
+PAGE 45
+35
+5.3.3 Deterministic Recommendation Scoring
+The service ranks catalog crops eligible for the selected season. For each crop, it retrieves production, price,
+weather, planned-supply and demand-proxy inputs. Source failures are handled at the integration boundary,
+and returned values carry a source status.
+Yield, price, demand, supply gap, competition, weather and revenue add to the score; risk reduces it.
+Coefficient settings are defined centrally. After the calculations, an optional LLM turns the structured results
+into explanatory text. The deterministic result controls the ranking, so unit tests can check score bounds and
+expected behaviour without a language-model key.
+Source: apps/Backend/python_backend/src/agent/scoring.py, lines 105-121. Blank lines are omitted and
+long lines wrap for print; use the repository file to execute the code.
+Listing 5.2 Weighted crop score
+def calculate_crop_score(
+factors: FactorScores,
+weights: ScoringWeights | None = None,
+) -> float:
+"""Weighted, normalized final score in 0..100. LLM must not touch this."""
+w = weights or ScoringWeights()
+raw = (
+factors.yield_score * w.YIELD_WEIGHT
++ factors.price_score * w.PRICE_WEIGHT
++ factors.demand_score * w.DEMAND_WEIGHT
++ factors.supply_gap_score * w.SUPPLY_GAP_WEIGHT
++ factors.competition_score * w.COMPETITION_WEIGHT
++ factors.weather_score * w.WEATHER_WEIGHT
++ factors.revenue_score * w.REVENUE_WEIGHT
+- factors.risk_score * w.RISK_WEIGHT
+)
+return max(0.0, min(100.0, round(raw, 1)))
+With the current coefficients, perfect positive factors and zero risk give a decision-index score of 95.
+PAGE 46
+36
+5.3.4 Plan Persistence and Supply Aggregation
+Crop plans are first saved to Firestore, the authoritative operational store. The Python service only attempts
+optional Neo4j synchronization after that write succeeds. If graph synchronization fails, the saved plan
+remains available. The returned synchronization status can be reviewed or used for a later retry.
+Planned-supply aggregation filters plans by active status, crop, season and year, with optional location
+matching. It totals cultivated area and predicted tonnes and counts unique farmer identifiers. A successful
+query with no matching plans returns zero with a source status. A failed read returns an unavailable status.
+The interface must keep these cases separate because they mean different things.
+Aggregation groups expected production by season and year, with the filters described above. The saved
+crop-plan fields and active-state handling provide the structure for this calculation.
+5.3.5 Field Calendar and Task State
+The cultivation library stores field dates as calendar strings rather than UTC-midnight events. Sri Lankan
+date conversion uses the local offset, while server reminder validation uses Asia/Colombo. This consistency
+prevents planting and due dates from shifting when a client or host uses another timezone.
+Each activity has a stable identifier and a pending, completed or skipped state. Changing the planting date
+moves pending activities while retaining recorded completion dates, quantities and notes. Harvest closure
+completes the active workflow. Figures B.9–B.11 show the overview and dated task views.
+Source: apps/Backend/python_backend/src/agent/scoring.py, lines 13-15. Blank lines are omitted and long
+lines wrap for print; use the repository file to execute the code.
+Listing 5.3 Demand gap calculation
+def demand_gap(expected_demand: float, expected_supply: float) -> float:
+"""positive => unmet demand; negative => potential oversupply."""
+return expected_demand - expected_supply
+Demand-gap calculation subtracts expected supply from expected demand. The interpretation depends on
+compatible geography, time and units, as discussed in Section 7.4.
+PAGE 47
+37
+5.3.6 Weather Guidance and Reminders
+The client retrieves a seven-day forecast using field or profile location and matches advice to the selected
+activity date. Missing or stale forecasts prompt a field-condition check. Rainfall thresholds can prompt
+inspection or postponement, while high temperature prompts cooler working times. Figure B.13 shows the
+weather interface.
+The reminder worker checks pending activities, creates deterministic event references and writes notification
+documents transactionally. Before requesting push delivery, it checks active plan state, reminder settings,
+activity state and due date. Push-ticket handling is implemented through the notification provider [24].
+Supported native clients include local scheduling when a server push token is unavailable. Browser
+execution skips that path. Figure B.15 shows the notification centre, and scenario E21 specifies the
+outstanding device-delivery and navigation checks.
+5.3.7 Buyer Workflows and Administration
+The buyer interface provides market information, requirements and farmer discovery. Trade Hub records
+listings, discussions and agreed-trade states. Figures B.19–B.24 show the farmer and buyer trade views and
+directory.
+The administration dashboard presents operational records and service status through reusable panels, tables
+and forms. Backend failures appear as availability issues with diagnostic connection information. Figures
+B.25–B.30 show the recorded administration screens.
+5.3.8 Localization and Visual Consistency
+Shared dictionaries, interpolation and canonical options localize visible text. Translation checks cover Trade
+Hub, Farmer Toolkit, Profile and Yield Prediction forms, including errors and language switching.
+Cultivation plans store activity text in English and Sinhala so instructions remain available when a record is
+reopened.
+The interface uses a shared forest-green palette, warm surfaces, consistent cards and restrained shadows.
+Mobile action grids and desktop layouts use different column arrangements. Semantic color tokens support
+light and dark appearances. Figures B.16–B.17 show account, language and notification settings.
+5.4 Model Training and System Configuration
+Both baseline XGBoost pipelines use 400 estimators, maximum depth 6, learning rate 0.05 and
+random_state 42. Serialized preprocessing and feature metadata support inference consistency. Appendix C
+provides the training excerpts; Chapter 6 and Appendix F report the saved-model results.
+The Spring service finds HARTI bulletin content and stores dated records. A date-based identity prevents
+repeated ingestion from duplicating the same bulletin. Parsing crop names and numeric ranges needs to
+handle layout changes and missing content. Current quotations, normalized daily observations and predicted
+future prices remain different kinds of evidence.
+PAGE 48
+38
+The optional learning service converts archived bulletin entries into crop-date observations. Training
+requires sufficient rows and at least three bulletin dates. A Random Forest estimates price using crop and
+calendar features. Metadata records coverage, training time and validation MAE. Promotion permits a
+candidate MAE no more than 2% higher than the stored previous MAE.
+5.5 Technical Challenges
+Integration depends on multiple local services, network addresses, credentials and optional providers.
+Source-specific failure states help distinguish a missing service from an empty result. HARTI parsing also
+depends on bulletin layouts and crop-name normalization. Date handling must preserve Sri Lankan field
+dates across client and server timezones, while rescheduling must retain completed activity history.
+Implementation addressed model and API contracts, service configuration, changing bulletin layouts, field-
+date handling, language options and task-state preservation. Source-specific availability messages and
+repeatable component checks support diagnosis. Chapter 6 reports the evidence collected for these paths.
+PAGE 49
+39
+CHAPTER 6 RESULTS AND EVALUATION
+6.1 Evaluation Setup
+The verification record dated 20 October 2026 covers bilingual components, calendar and interaction checks,
+TypeScript compilation and Python tests. A supplementary run dated 29 October 2026 completed the
+scoring, cultivation and translation checks in Appendix E. Stored Spring reports are identified separately by
+date.
+Pure-function tests cover dates, score bounds, supply aggregation and weather advice. Component harnesses
+exercise the actual cultivation screen logic with controlled host and service dependencies. API tests use
+controlled clients and mocked sources so they can be repeated. Static TypeScript checks identify
+incompatible contracts before execution.
+The reminder checks cover date and phase selection. Appendix E identifies which outcomes come from
+component harnesses, stored backend reports and integration specifications awaiting execution.
+Table 6.1 Verification record
+Test group Check Recorded outcome
+Sinhala forms 68 component scenarios and 31 canonical
+options
+Passed; switching, interpolation
+and localized errors checked
+Cultivation
+calendar
+Rollover, rescheduling, completion history and
+fertilizer timing Passed
+Cultivation
+interactions
+Creation, quantities, postponement, closure and
+six bilingual tabs Passed
+Frontend types tsc --noEmit using frontend tsconfig Passed
+Python scoring pytest tests/test_scoring.py -q 6 tests passed
+Python complete
+suite pytest -q Interrupted without a result; not
+counted as passed
+Spring calendar CultivationScheduleTest Current run interrupted; earlier
+report has four passing tests
+Appendix E provides functional test-case specifications and a supplementary component verification run
+dated 29 October 2026. Table 6.1 retains the earlier verification record; the appendix distinguishes the new
+run from historical Spring reports and unexecuted integration scenarios.
+6.1.1 Requirements Traceability
+Table 6.2 maps Table 4.1 requirements to recorded evidence. Reported pass identifies a completed relevant
+component check; partial identifies coverage of part of a requirement; and not recorded identifies a full
+scenario without a completed result.
+PAGE 50
+40
+Table 6.2 Requirements traceability and recorded evidence
+ID Test scenario Expected result Recorded result and evidence Status
+FR01
+Sign in and load the
+selected farmer or
+buyer profile.
+Load the matching role
+profile and restrict
+access to authorised
+records.
+No completed role/profile or server-authorization test
+result is reported. Source discussion: Sections 5.3.1 and
+6.3.3.
+Not recorded
+FR02
+Submit valid farm
+inputs for production
+and price prediction.
+Return production and
+price with units and
+source information.
+Table 6.4 reports saved-model holdout metrics, not an
+end-to-end API pass. No completed live request result
+is recorded.
+Partial
+FR03
+Calculate crop scores
+using fixed factors and
+demand gaps.
+Return repeatable
+bounded scores and
+factor values.
+Table 6.1 records six scoring tests passed; Section 6.2.2
+covers gaps, competition, bounds and the ceiling of 95.
+Full live ranking is not established.
+Partial
+FR04
+Confirm a crop plan
+and reopen the
+cultivation screen.
+Retain one saved plan
+without duplication.
+The cultivation interaction checks are reported as
+passed in Table 6.1. Section 6.2.1 describes
+confirmation and duplicate-prevention checks.
+Reported
+pass
+FR05
+Complete or postpone
+a task and change the
+planting date.
+Move pending tasks
+while retaining task
+identity and completed
+history.
+Table 6.1 reports calendar and interaction checks
+passed. Section 6.2.1 records rescheduling, completion,
+quantity and postponement checks.
+Reported
+pass
+FR06
+Review an activity
+with missing, stale or
+heavy-rain weather
+data.
+Show date-specific
+advice, missing-data
+warnings and local
+fertilizer guidance
+needs.
+Sections 6.1 and 6.2.1 describe weather-rule checks
+and representative cases in Table 6.3. Agronomic
+effectiveness is not evaluated.
+Partial
+FR07
+Check a pending
+reminder and open its
+linked activity.
+Identify the correct
+plan/activity and avoid
+obsolete reminders.
+Date/phase checks are described, but the current Spring
+run was interrupted (Table 6.1). Native push receipt
+and the complete reminder/deep-link scenario are not
+verified.
+Partial
+FR08
+Review a buyer
+requirement or listing
+and use the trade
+workflow.
+Retain counterpart
+details and the correct
+workflow state.
+Sections 5.3.7 and Appendix B describe interfaces. No
+completed end-to-end buyer/trade test result is
+reported.
+Not recorded
+FR09
+Switch English/Sinhala
+in forms and
+cultivation tabs.
+Translate visible labels
+and errors without
+changing canonical
+options.
+Table 6.1 reports 68 component scenarios and 31
+canonical options passed, plus interaction checks
+across six bilingual tabs.
+Reported
+pass
+6.2 Results
+6.2.1 Calendar and State Results
+Date tests check that planned harvest equals planting plus duration and that field dates stay valid across
+month and year boundaries. Rescheduling tests check that pending tasks move while completed history
+remains unchanged. They also check that confirming a plan and revisiting the cultivation screen does not
+create a duplicate.
+Fertilizer-completion checks verify storage of entered quantities. Postponement preserves the activity
+identity while updating its due date. Harvest-closure checks verify the completed lifecycle state and active-
+plan views.
+PAGE 51
+41
+Table 6.3 Representative cultivation cases
+Case Action or input Expected behaviour
+TC01 Select crop and confirm plan One persistent plan is available from navigation
+TC02 Change planting date Pending dates shift; completed records remain
+TC03 Complete fertilizer task Amount and completion state are retained
+TC04 Postpone pending activity Updated date remains linked to the same task
+TC05 Missing or stale forecast Advice explicitly requests field/weather checks
+TC06 Heavy rainfall on task date Guidance identifies drainage and postponement
+TC07 Record actual harvest Plan closes and active-supply contribution ends
+TC08 Switch English to Sinhala Visible labels change without corrupting canonical values
+6.2.2 Numerical and Recommendation Checks
+Scoring tests check positive and negative demand gaps, competition levels and score bounds. Revenue tests
+check the conversion from tonnes per hectare to total kilograms and distinguish gross revenue from a cost-
+adjusted label. A perfect factor vector tests the theoretical score ceiling of 95.
+Unit conversions and input definitions are central to numerical correctness. In particular, converting tonnes
+to kilograms changes the revenue calculation by a factor of one thousand. The checks verify these
+calculations against expected values.
+6.2.3 Interface and Integration Results
+Translation checks exercise visible states and preserve canonical stored options. The cultivation harness
+covers six tabs in English and Sinhala, and TypeScript checks assess client contracts. An earlier browser
+review used sample responses across twelve screens at a 390-pixel viewport and recorded no page errors or
+horizontal overflow. Figures B.5–B.12 illustrate the interfaces associated with these workflows.
+The interface includes loading, empty, timeout and unavailable states for source failures. Appendix E
+separates these controlled-response checks from live service scenarios.
+6.2.4 Recorded Baseline Model Results
+The saved baseline artifacts were evaluated on 4,000 test records per stage from an 80/20 split with
+random_state 42. Table 6.4 gives the recorded values, reproduced on 29 October 2026 for Appendix F.
+Dataset and artifact hashes accompany the reproduced results.
+Production MAE and RMSE are measured in total kilograms, and price errors in rupees per kilogram. Per-
+crop diagnostics in Appendix F provide additional context for differences in production scale. R-squared
+measures explained variation within the test distribution.
+PAGE 52
+42
+Table 6.4 Recorded synthetic holdout performance
+Baseline stage Rows R-squared MAE RMSE
+Production 4,000 0.9102 1,327.7 kg 2,331.6 kg
+Price 4,000 0.9691 Rs 6.15/kg Rs 8.52/kg
+Appendix F presents dataset distributions, correlations, feature importance, actual-versus-predicted plots,
+residuals and per-crop MAE for the two saved baseline models.
+6.3 Performance Evaluation
+6.3.1 Model Performance and Error Propagation
+The reproduced synthetic holdout gives production R-squared 0.9102 and price R-squared 0.9691, with the
+errors in Table 6.4. Figure F.5 shows agreement between predictions and targets, and Figure F.6 shows
+residual spread.
+Grouped feature importance is dominated by crop: approximately 44.9% for production and 93.2% for price.
+Relative supply contributes approximately 1.7% in the price model. These diagnostics describe the saved
+models' use of the encoded inputs.
+Production residuals spread more widely at larger output scales. Figure F.7 reports per-crop MAE with
+sample counts to make those differences visible. The baseline metrics cover the production and price stages
+separately.
+6.3.2 Interface and Accessibility
+The tested labels, errors and canonical options switch between English and Sinhala. The cultivation checks
+cover the six supported tabs, and the translation harness exercises the recorded form scenarios. Figures B.9–
+B.11 and B.16–B.17 illustrate cultivation and language-related screens.
+The proposed user evaluation asks farmers and buyers to complete realistic tasks, including interpreting a
+recommendation, saving a plan, responding to a weather warning and finding a buyer requirement. Task
+completion, errors, time and participant comments should be recorded separately from model metrics.
+Appendix D describes the field-evaluation plan.
+6.3.3 Operational and Security Evaluation
+Operational services have separate configuration and availability dependencies. Health indicators and
+source-specific errors distinguish stopped services, inaccessible addresses, missing model packages and
+unavailable providers. Figures B.25–B.30 illustrate the administration views used to inspect records and
+service status.
+The implementation review identifies identity verification, role and ownership authorization, validation,
+Firestore rules, rate limiting and secret management as the key controls for deployment assessment. Their
+evaluation requirements are consolidated in Section 7.4.
+PAGE 53
+43
+The reminder worker uses transactions and plan-state checks to control event creation. Scenario E21 defines
+the physical-device delivery, acknowledgement and navigation evidence to collect.
+6.4 Comparison with Existing Methods
+The comparative literature review in Section 2.4 distinguishes AgriLanka from crop simulation, water-
+productivity, early-warning and standalone yield or price approaches. AgriLanka combines prediction,
+registered cultivation intentions, deterministic ranking, field activities and buyer coordination in one
+workflow. This is a comparison of functions and scope; the approaches have different users, inputs and
+evaluation targets.
+Project records describe consideration of linear regression, ridge regression, Random Forest, gradient
+boosting and XGBoost. The reported metrics evaluate the selected XGBoost artifacts against the constant-
+mean reference represented by R-squared. Section 7.4 defines the boundary of this model comparison.
+A controlled follow-up comparison would use identical test records for XGBoost and crop-specific or
+persistence baselines, with chronological and district holdouts. It would fit preprocessing within training
+folds and pass first-stage predictions into price evaluation.
+6.5 Discussion
+6.5.1 Demand and Supply Definitions
+The recommendation input called demand is derived from production references. Planned supply is expected
+production summed from matching active participant plans. These distinct definitions explain the calculation
+and its data requirements.
+The active-plan store records crop, cultivated area, expected production and participant identity. Progress
+and harvest updates provide additional observations that could inform later estimates. An integrated create-
+update-cancel-harvest scenario is proposed in Section 7.5.
+The principal finding is that the prototype gives cultivation intentions a persistent place in the same
+application as predictions and recommendations. Table 6.5 maps this implemented structure and its recorded
+evidence to the research objectives.
+Table 6.5 Research objective evaluation
+Objective Implemented evidence Conclusion and boundary
+Combine farm and public
+data
+Typed client requests, weather and
+HARTI services
+Shared client and service
+workflow
+Estimate production and
+price
+Saved pipelines and recorded
+holdout
+Reproduced separate-stage
+synthetic holdout metrics
+Rank crops transparently Weighted scoring and unit tests
+Explicit weighted decision index
+with completed scoring checks
+PAGE 54
+44
+Objective Implemented evidence Conclusion and boundary
+Make a decision
+actionable
+Cultivation calendar and interaction
+checks
+Completed date and state checks
+in controlled components
+Connect farmers and
+buyers
+Profiles, requirements and trade
+screens
+Profile, requirement and trade
+interfaces
+Support local accessibility English/Sinhala checks and shared
+visual system
+Completed English and Sinhala
+component checks
+6.5.2 Source Status and Interpretation
+API availability status and measurement type describe different properties. REAL can identify an available
+model response even when training used synthetic examples. Recording source availability, measurement
+type and validation status as separate fields would make this distinction clearer.
+Table 7.1 assigns acceptance evidence to the main modelling, data-definition and deployment priorities.
+6.5.3 Interpretation of Evidence
+Component outcomes, saved-model diagnostics and integration status are reported separately. Retained
+commands, dates, artifact hashes and package versions support reproduction. Section 7.4 consolidates the
+threats to validity.
+The conceptual diagrams document earlier design decisions. Chapters 4–5 relate their entities and processes
+to the current Firestore, XGBoost and service implementation.
+The evaluation establishes completed component outcomes and reproduced synthetic holdout metrics. These
+findings support the documented prototype and define the starting point for the next evaluation phase.
+PAGE 55
+45
+CHAPTER 7 CONCLUSION AND FUTURE WORK
+7.1 Summary
+This research developed AgriLanka as a bilingual information-system prototype for crop planning and
+market coordination. It combines farm attributes, production and price estimation, market information,
+deterministic ranking and dated cultivation records. Farmer and buyer interfaces connect planning
+information with potential trade interactions.
+7.2 Achievement of Objectives
+The implementation connects production and price pipelines, explicit ranking factors and persistent
+cultivation plans. The cultivation workflow covers ground preparation, planting, fertilizer checkpoints,
+weather guidance, task completion and harvest closure. Component checks support the calendar and state
+behaviours specified in Appendix E. Reminder records include plan and activity identifiers for the intended
+navigation route specified in E21.
+English and Sinhala checks completed for the tested forms and cultivation tabs. Buyer and administrator
+interfaces extend the prototype to discovery, trade records and operational review. The evidence for each
+functional requirement is identified in Table 6.2.
+7.3 Research Contribution
+The contribution is an integrated design connecting numerical prediction, explicit crop-ranking rules and
+trackable cultivation records. The code includes active-plan aggregation as a proposed input to
+recommendations, with an acceptance scenario described in Section 7.5.
+A second contribution is the explicit separation of farm-level relative supply, participant-level planned
+supply, production-based demand proxies and market prices. These definitions clarify the records needed for
+a later empirical study of coordination.
+7.4 Limitations
+The production and price models were trained and evaluated on synthetic data. The random holdout
+measures interpolation within that construction; observed-farm accuracy, future-period forecasting, district
+transfer and robustness to shocks remain unmeasured. The available record does not include a fully specified
+generator and versioned source-statistic chain. Price evaluation uses known production rather than first-stage
+predictions, and crop medians were calculated before splitting. Consequently, the price metrics exclude
+propagated production error and include a reference statistic influenced by test records. The optional HARTI
+blend has a different price source and horizon and is outside the baseline metrics. Alternative algorithms
+lack a reproducible common-test benchmark, and feature importance describes the fitted model rather than
+causal agricultural effects.
+Demand is a production-based proxy rather than measured buyer demand. Planned supply covers matching
+active participant plans, with coarse seasonal timing and no complete representation of harvest week, grade,
+market destination or sale commitments. Geographic, temporal and unit mismatches limit interpretation of
+PAGE 56
+46
+the computed gap. The live create-update-cancel-harvest effect on aggregation and recommendation has not
+been demonstrated. The prototype therefore provides a mechanism for studying coordination; effects on
+income, prices and market balance remain unmeasured.
+Evaluation coverage. The full Python suite and the targeted Maven run in the earlier verification session
+were interrupted. The later scoring, cultivation and translation component checks completed, and the Spring
+results cited in Appendix E are stored unit-test reports. Live authenticated role workflows, the complete
+prediction-service chain and buyer-trade integration have no completed end-to-end results. E21 was not
+executed, so native push receipt and navigation to a particular activity remain unverified. Component
+harnesses and screenshots show selected software states, rather than complete deployed behaviour.
+Hardware benchmarking, load, latency, uptime and penetration-testing results are also unavailable.
+Agronomic interpretation. Weather guidance uses practical thresholds and a short forecast window rather
+than a calibrated crop-water model. Field conditions can differ from an external forecast. Fertilizer
+checkpoints and the numerical fertilizer default require local agronomic interpretation; the default is a
+prediction input rather than an application prescription. Task progress records user actions, not measured
+crop growth or biological effectiveness. Gross revenue excludes production costs, transport, unsold
+quantities and other deductions.
+Deployment and usability. Public deployment requires verified bearer-token identity, server-side role and
+ownership enforcement, appropriate CORS and HTTPS configuration, hardened Firestore rules, rate limits
+and protected secrets. A supplied farmer identifier is insufficient identity assurance. HARTI ingestion
+depends on public availability and bulletin layouts, and optional providers add availability dependencies.
+Complete multi-device offline conflict resolution remains unfinished. Translation and screen checks do not
+measure comprehension or accessibility among representative users; no completed post-pilot usability,
+adoption, income or market-impact results are available. Payment settlement, binding commodity contracts,
+validated disease diagnosis, national policy simulation and long-term climate downscaling are outside the
+scope.
+Design and reproducibility. Some retained diagrams contain earlier SQL, ARIMA, Google Maps and
+confidence-loop concepts. Current storage uses Firestore and baseline inference uses saved XGBoost
+artifacts; a diagram label is not evidence of a deployed component or a calibrated probability. The optional
+HARTI promotion rule compares stored MAEs that may cover different periods. The model loader emitted a
+compatibility warning during reproduction, although the reported metrics were reproduced. These factors,
+together with synthetic-data assumptions, proxy definitions and incomplete integration, limit internal,
+construct and external validity.
+Table 7.1 Prioritized recommendations
+Priority Recommendation Evidence required before acceptance
+1 Collect observed farm and sale records with
+consent
+Provenance, units, missingness and crop/season
+coverage audited
+1 Align demand and supply definitions Comparable market area, harvest week, grade and
+quantity
+PAGE 57
+47
+Priority Recommendation Evidence required before acceptance
+1 Harden server authorization Token, role and ownership tests including
+negative cases
+2 Evaluate the full prediction chain Chronological and district holdouts; revenue and
+baseline comparisons
+2 Validate agronomic guidance Local officer review of crop, soil and weather
+rules
+2 Test native reminders Documented physical-device delivery and
+reschedule scenarios
+3 Conduct farmer and buyer usability study Consent, task measures and analyzed participant
+feedback
+3 Extend deployment monitoring Latency, error rates, source freshness and
+recovery records
+7.5 Future Work
+The next modelling phase should collect consented farm and transaction records, fit reference statistics and
+preprocessing within training folds and compare the pipelines with simple crop-specific and persistence
+baselines. Chronological and district holdouts, end-to-end revenue error and prediction intervals should
+complement per-crop diagnostics.
+A priority integration scenario should create a plan, record the supply total and recommendation factors,
+then amend, cancel and complete the plan with harvest details. Each step should verify the saved state,
+included tonnes, farmer count and resulting scores against known expectations. An unavailable query and a
+successful empty query should also be distinguished. Dated logs and snapshots would provide the missing
+evidence for the proposed planned-supply feedback.
+Further operational work should address authenticated access, synchronization, event auditing and native
+notification acknowledgement. A consented role-based pilot should evaluate realistic tasks, readability and
+interpretation of forecasts. Local agricultural review should guide any extension to crop-water calculations
+and nutrient programmes.
+7.5.1 Final Conclusion
+AgriLanka provides an integrated prototype for production and price estimation, crop ranking, cultivation
+records and farmer-buyer coordination. The evaluation reproduced the reported synthetic holdout metrics
+and completed specified scoring, calendar, interface and language checks. These results provide a
+documented basis for the integration and field evaluations proposed above.
+PAGE 58
+48
+REFERENCES
+[1] Department of Census and Statistics, Sri Lanka, National Accounts of Sri Lanka 2023, Colombo, 2024. [Online]. Available:
+https://www.statistics.gov.lk/Resource/en/NationalAccounts/2010/reports/AnnualReports/Annual2023.pdf
+[2] M. Ezekiel, 'The Cobweb Theorem,' Quarterly Journal of Economics, vol. 52, no. 2, pp. 255-280, 1938, doi: 10.2307/1881734.
+[3] T. van Klompenburg, A. Kassahun and C. Catal, 'Crop yield prediction using machine learning: A systematic literature
+review,' Computers and Electronics in Agriculture, vol. 177, art. 105709, 2020, doi: 10.1016/j.compag.2020.105709.
+[4] L. G. Guindani, G. A. Oliveirai, M. H. D. M. Ribeiro, G. V. Gonzalez and J. de Lima, 'Exploring current trends in agricultural
+commodities forecasting methods through text mining: Developments in statistical and artificial intelligence methods,' Heliyon,
+vol. 10, no. 23, art. e40568, 2024, doi: 10.1016/j.heliyon.2024.e40568.
+[5] Hector Kobbekaduwa Agrarian Research and Training Institute, An Analysis of Farmer Decision Making and Its Effects on
+Price Volatility in Mid Country Vegetable Sector, Research Report No. 194, Colombo. [Online]. Available:
+https://www.harti.gov.lk/assets/pdf/publications/1/report_194.pdf
+[6] Food and Agriculture Organization of the United Nations, Guide on Digital Agricultural Extension and Advisory Services:
+Use of Smartphone Applications by Smallholder Farmers, Rome. [Online]. Available: https://www.fao.org/science-technology-
+and-innovation/resources/publications/guide-on-digital-agricultural-extension-and-advisory-services-use-of-smartphone-
+applications-by-smallholder-farmers/en
+[7] DSSAT Foundation, 'Decision Support System for Agrotechnology Transfer.' [Online]. Available: https://dssat.net/
+[8] Food and Agriculture Organization of the United Nations, 'AquaCrop.' [Online]. Available: https://www.fao.org/aquacrop/en/
+[9] Food and Agriculture Organization of the United Nations, 'Global Information and Early Warning System.' [Online]. Available:
+https://www.fao.org/giews/en/
+[10] L. Breiman, 'Random Forests,' Machine Learning, vol. 45, pp. 5-32, 2001, doi: 10.1023/A:1010933404324.
+[11] J. H. Friedman, 'Greedy function approximation: A gradient boosting machine,' Annals of Statistics, vol. 29, no. 5, pp. 1189-
+1232, 2001, doi: 10.1214/aos/1013203451.
+[12] T. Chen and C. Guestrin, 'XGBoost: A scalable tree boosting system,' in Proc. 22nd ACM SIGKDD Int. Conf. Knowledge
+Discovery and Data Mining, 2016, pp. 785-794, doi: 10.1145/2939672.2939785.
+[13] A. Theofilou, S. A. Nastis, A. Michailidis, T. Bournaris and K. Mattas, 'Predicting prices of staple crops using machine
+learning: A systematic review of studies on wheat, corn, and rice,' Sustainability, vol. 17, no. 12, art. 5456, 2025, doi:
+10.3390/su17125456.
+[14] Open-Meteo, 'Weather Forecast API and Geocoding API Documentation.' [Online]. Available: https://open-
+meteo.com/en/docs
+[15] Expo, 'Expo Documentation.' [Online]. Available: https://docs.expo.dev/
+[16] A. R. Hevner, S. T. March, J. Park and S. Ram, 'Design Science in Information Systems Research,' MIS Quarterly, vol. 28,
+no. 1, pp. 75-105, 2004, doi: 10.2307/25148625.
+[17] K. Peffers, T. Tuunanen, M. A. Rothenberger and S. Chatterjee, 'A Design Science Research Methodology for Information
+Systems Research,' Journal of Management Information Systems, vol. 24, no. 3, pp. 45-77, 2007, doi: 10.2753/MIS0742-
+1222240302.
+[18] J. Jordon, L. Szpruch, F. Houssiau et al., Synthetic Data - what, why and how?, 2022, arXiv:2205.03257. Available:
+https://arxiv.org/abs/2205.03257
+[19] Google, 'Cloud Firestore Documentation.' [Online]. Available: https://firebase.google.com/docs/firestore
+[20] Spring, 'Spring Boot Reference Documentation.' [Online]. Available: https://docs.spring.io/spring-boot/
+[21] Hector Kobbekaduwa Agrarian Research and Training Institute, 'Daily Food Commodities Bulletin.' [Online]. Available:
+https://www.harti.gov.lk/
+[22] Department of Agriculture, Sri Lanka, Agricultural Statistics, Vol. XV, Peradeniya, 2018.
+PAGE 59
+49
+[23] Department of Agriculture, Sri Lanka, HORDI Crop Tomato. Available: https://doa.gov.lk/hordi-crop-tomato/ (accessed 20
+October 2026).
+[24] Expo, Notifications and push notification documentation. Available: https://docs.expo.dev/push-notifications/overview/
+(accessed 20 October 2026).
+[25] T. Selvanayagam, S. Sinnaththambi, P. Palendrarajah, M. P. Manogarathash, A. Gamage and D. Kasthurirathna, 'Agro-
+Genius: Crop Prediction Using Machine Learning,' International Journal of Innovative Science and Research Technology, vol. 4,
+no. 10, 2019. [Online]. Available: https://rda.sliit.lk/bitstreams/1d6e1ec3-0c88-4896-a646-d79950d934a8/download (accessed 26
+October 2026).
+[26] IIIT Hyderabad, 'Prof. P Krishna Reddy,' institutional account of eSagu farm-specific agro-advisory research. [Online].
+Available: https://blogs.iiit.ac.in/monthly_news/prof-p-krishna-reddy-3/ (accessed 26 October 2026).
+[27] IBM, Watson Decision Platform for Agriculture, 2019. [Online]. Available: https://www.ibm.com/downloads/documents/us-
+en/107a02e949c8f555 (accessed 26 October 2026).
+[28] CGIAR Research Program on Climate Change, Agriculture and Food Security, 'Climate Services and Safety Nets Tools,' and
+Theme 2 Technical Report 2012. [Online]. Available: https://ccafs.cgiar.org/research/climate-services-and-safety-nets/tools and
+https://ccafs.cgiar.org/sites/default/files/assets/docs/TL_2_Technical_report_2012.pdf (accessed 26 October 2026).
+[29] CropWatch, 'CropWatch Cloud: Methodology.' [Online]. Available: https://cloud.cropwatch.com.cn/web/method (accessed
+26 October 2026).
+[30] APSIM Initiative, 'The next generation of APSIM,' APSIM Documentation. [Online]. Available:
+https://docs.apsim.info/docs/ (accessed 26 October 2026).
+[31] Google, 'Get Started with Earth Engine,' Google Earth Engine Documentation. [Online]. Available:
+https://developers.google.com/earth-engine/guides/getstarted (accessed 26 October 2026).
+[32] Plantix, 'How to Download Plantix App to your Android Phone.' [Online]. Available: https://plantix.net/en/download/
+(accessed 26 October 2026).
+[33] aWhere, 'aWhere API R Package: Complete Documentation.' [Online]. Available: https://github.com/aWhereAPI/aWhere-R-
+Library/blob/master/documentation/complete-documentation.md (accessed 26 October 2026).
+PAGE 60
+50
+APPENDIX A USE CASE DESCRIPTIONS
+A.1 Obtain crop recommendations
+Actor: Farmer
+Precondition: A completed profile and farm context are available.
+Main flow: The farmer enters region, season, area and irrigation, requests recommendations, reviews the
+factors and selects a crop.
+Postcondition: A ranked result and a selected crop draft are available.
+Alternative flow: If a source is unavailable, the response identifies the fallback or missing value. The farmer
+can change inputs before saving.
+A.2 Create a cultivation plan
+Actor: Farmer
+Precondition: A crop has been selected.
+Main flow: Confirm planting date, duration and plot information, then save the calendar.
+Postcondition: One saved crop plan can be opened from Home or Growing Plans.
+Alternative flow: Validation rejects invalid dates or duration. A failed remote write must not appear as a
+successfully confirmed plan.
+A.3 Manage field activities
+Actor: Farmer
+Precondition: An active saved cultivation plan exists.
+Main flow: Open an activity, check the weather advice, and complete it with a note or postpone it. Record
+fertilizer quantity where applicable.
+Postcondition: The activity status and historical information are retained.
+Alternative flow: Missing forecasts prompt a field check. Postponement keeps the same activity identity.
+A.4 Receive an activity reminder
+Actor: Farmer and reminder service
+Precondition: An active pending task is eligible and reminders are enabled.
+Main flow: The worker checks the field date, creates an in-app event and optionally requests native push
+delivery.
+Intended postcondition: The notification event carries the plan and activity identifiers for navigation.
+Scenario E21 specifies the unexecuted device and activity-navigation check.
+PAGE 61
+51
+Alternative flow: Disabled reminders, completion, harvest or changed dates prevent obsolete delivery. A
+permission or token failure does not establish message receipt.
+A.5 Record harvest
+Actor: Farmer
+Precondition: The planting date has occurred and the plan remains available.
+Main flow: Enter actual harvest date, quantity and price, then close the plan.
+Postcondition: The harvest record is saved and the plan leaves active-supply aggregation.
+Alternative flow: Validation rejects future harvest dates, negative values and invalid records.
+A.6 Browse requirements and trade
+Actor: Farmer or buyer
+Precondition: The relevant role profile exists.
+Main flow: Review listings or requirements, check counterpart information and move through the deal
+workflow.
+Postcondition: The platform records coordination and workflow state.
+Alternative flow: The system shows unavailable services or incomplete data. Payment settlement is outside
+the implemented workflow.
+PAGE 62
+52
+APPENDIX B APPLICATION SCREENSHOTS
+This appendix presents 30 screenshots supplied on 26 October 2026, arranged two per A4 page. Each
+caption identifies the recorded interface state. Chapters 5 and 6 cite the screens relevant to implementation
+and evaluation.
+Figure B.1 Application splash screen
+AgriLanka branding and the application loading screen.
+Figure B.2 Login and language selection
+Email and password login with English and Sinhala
+language options.
+PAGE 63
+53
+Figure B.3 Farmer dashboard
+Farmer profile summary, farm characteristics and the
+weather card.
+Figure B.4 Farmer quick actions
+Navigation to weather, market prices, recommendations,
+growing plans, prediction, the toolkit and Trade Hub.
+PAGE 64
+54
+Figure B.5 Crop recommendations and AgriBot
+The recommendation screen with the conversational
+assistant and suggested crops.
+Figure B.6 Carrot recommendation
+A ranked carrot recommendation with yield, revenue,
+demand and supply gap, and factor breakdown.
+PAGE 65
+55
+Figure B.7 Tomato recommendation
+A ranked tomato recommendation with factor scores and
+an explanation of the result.
+Figure B.8 Cultivation plan setup
+Crop-plan inputs for land area, location, irrigation, planting
+date, duration, plot name, soil type and seed variety.
+PAGE 66
+56
+Figure B.9 Cultivation plan overview
+The saved carrot plan showing expected harvest, progress,
+the next activity and plot details.
+Figure B.10 Activities for today
+The Today tab showing the scheduled ground-preparation
+activity.
+PAGE 67
+57
+Figure B.11 Cultivation activity timeline
+The timeline from ground preparation and seed checks to
+fertilizer, planting and irrigation checks.
+Figure B.12 Yield prediction form
+The prediction screen with farm context and crop, season
+and region inputs.
+PAGE 68
+58
+Figure B.13 Weather details
+The location-based weather display with temperature,
+humidity, wind speed and coordinates.
+Figure B.14 Farmer profile
+The farmer account, contact details and farm-profile
+information.
+PAGE 69
+59
+Figure B.15 Notification centre
+Notification totals, categories and recent updates as
+displayed in the captured interface.
+Figure B.16 Account and appearance settings
+Account settings and the Light, Dark and System
+appearance choices.
+PAGE 70
+60
+Figure B.17 Language and notification preferences
+Language choices, notification switches and application
+settings.
+Figure B.18 Farmer toolkit
+The toolkit navigation for farm records, calendar, alerts,
+finance, inventory and other tools.
+PAGE 71
+61
+Figure B.19 Farmer Trade Hub empty state
+The My harvests tab when no active harvest listings are
+available.
+Figure B.20 Agreed trade records
+The Agreed tab showing recorded tomato trade entries.
+PAGE 72
+62
+Figure B.21 Buyer dashboard
+The buyer account summary and weather display.
+Figure B.22 Buyer quick actions
+Buyer navigation for farmer discovery, requirements,
+purchase history and saved farmers.
+PAGE 73
+63
+Figure B.23 People directory
+The searchable directory displaying buyer and farmer
+profile cards.
+Figure B.24 Buyer marketplace empty state
+The Trade Hub marketplace when no harvest listings are
+available.
+PAGE 74
+64
+Figure B.25 Administration overview
+The admin overview with user counts, active crop plans, market entries and service-status information.
+Figure B.26 Administration farmer records
+The farmer search and record table in the administration console.
+PAGE 75
+65
+Figure B.27 Administration buyer records
+The buyer search and record table in the administration console.
+Figure B.28 Administration crop plans
+The administration table showing saved crop plans, crops, seasons, areas and statuses.
+PAGE 76
+66
+Figure B.29 Administration prediction records
+The administration table showing prediction records and displayed yield values.
+Figure B.30 Administration market prices
+Market selection, bulletin filters, price summaries, bulletin archives and market comparisons.
+PAGE 77
+67
+APPENDIX C SELECTED SOURCE CODE
+These excerpts show the implementation discussed in the thesis; they are not the complete source
+distribution. Each listing gives the repository file and source lines inspected on 20 October 2026. Secrets and
+local credentials are excluded. The accompanying author notes retain source hashes for reproducibility.
+Source: apps/Backend/python_backend/scripts/train_models.py, lines 41-82. Blank lines are omitted and
+long lines wrap for print; use the repository file to execute the code.
+Listing C.1 Production model training
+def train_yield_model(df: pd.DataFrame) -> tuple[Pipeline, list[str]]:
+"""Production (kg) from land area + farming context."""
+features_num = [
+"land_area_ha",
+"fertilizer_kg",
+"rainfall_mm",
+"farmer_experience_yrs",
+]
+features_cat = ["crop", "season", "region", "district", "irrigation"]
+target = "production_kg"
+x = df[features_num + features_cat]
+y = df[target]
+x_train, x_test, y_train, y_test = train_test_split(
+x, y, test_size=0.2, random_state=42
+)
+preprocess = ColumnTransformer(
+transformers=[
+("num", StandardScaler(), features_num),
+("cat", OneHotEncoder(handle_unknown="ignore"), features_cat),
+]
+)
+model = XGBRegressor(
+n_estimators=400,
+max_depth=6,
+learning_rate=0.05,
+random_state=42,
+n_jobs=-1,
+)
+pipeline = Pipeline([("prep", preprocess), ("model", model)])
+pipeline.fit(x_train, y_train)
+prediction = pipeline.predict(x_test)
+r2 = r2_score(y_test, prediction)
+mae = mean_absolute_error(y_test, prediction)
+rmse = np.sqrt(mean_squared_error(y_test, prediction))
+print(f"[Yield model] R2={r2:.4f} MAE={mae:.1f} kg RMSE={rmse:.1f} kg")
+return pipeline, features_num + features_cat
+The preprocessing pipeline sets the categorical and numerical transformation during training. The random
+holdout tests synthetic interpolation, not future performance.
+PAGE 78
+68
+Source: apps/Backend/python_backend/scripts/train_models.py, lines 85-127. Blank lines are omitted and
+long lines wrap for print; use the repository file to execute the code.
+Listing C.2 Price model training
+def train_price_model(df: pd.DataFrame) -> tuple[Pipeline, list[str], dict[str,
+float]]:
+"""Price (Rs/kg) from production + market context."""
+crop_median_prod = df.groupby("crop")["production_kg"].transform("median")
+df = df.copy()
+df["relative_supply"] = df["production_kg"] / crop_median_prod
+features_num = ["production_kg", "relative_supply", "year"]
+features_cat = ["crop", "season", "region"]
+target = "price_rs_per_kg"
+x = df[features_num + features_cat]
+y = df[target]
+x_train, x_test, y_train, y_test = train_test_split(
+x, y, test_size=0.2, random_state=42
+)
+preprocess = ColumnTransformer(
+transformers=[
+("num", StandardScaler(), features_num),
+("cat", OneHotEncoder(handle_unknown="ignore"), features_cat),
+]
+)
+model = XGBRegressor(
+n_estimators=400,
+max_depth=6,
+learning_rate=0.05,
+random_state=42,
+n_jobs=-1,
+)
+pipeline = Pipeline([("prep", preprocess), ("model", model)])
+pipeline.fit(x_train, y_train)
+prediction = pipeline.predict(x_test)
+r2 = r2_score(y_test, prediction)
+mae = mean_absolute_error(y_test, prediction)
+rmse = np.sqrt(mean_squared_error(y_test, prediction))
+print(f"[Price model] R2={r2:.4f} MAE={mae:.2f} Rs/kg RMSE={rmse:.2f} Rs/kg")
+crop_median_lookup = df.groupby("crop")["production_kg"].median().to_dict()
+return pipeline, features_num + features_cat, crop_median_lookup
+The price stage uses observed dataset production in training and evaluation. A revised experiment should fit
+crop medians within training folds and use out-of-fold first-stage production estimates.
+PAGE 79
+69
+Source: apps/Backend/python_backend/src/agent/scoring.py, lines 25-56. Blank lines are omitted and long
+lines wrap for print; use the repository file to execute the code.
+Listing C.3 Competition scoring
+def calculate_competition(
+farmer_count: int,
+planned_area_ha: float,
+expected_supply: float,
+expected_demand: float,
+) -> CompetitionResult:
+"""Compute a competition level and a normalized competition score.
+Competition rises with the number of farmers already growing the crop and
+falls as the demand gap widens. No arbitrary fixed constants are used for
+the level thresholds beyond documented cut-offs.
+"""
+gap = demand_gap(expected_demand, expected_supply)
+# Competition score: start neutral (50), reduce as farmer count grows,
+# increase (more favourable) when demand exceeds supply.
+score = 50.0
+score -= min(40.0, farmer_count * 4.0)
+if expected_demand > 0:
+score += min(30.0, (gap / expected_demand) * 30.0)
+score = max(0.0, min(100.0, round(score, 1)))
+if farmer_count >= 30 or (expected_demand > 0 and gap / expected_demand < 0.1):
+level = "High"
+reason = "Many farmers already grow this crop and demand is nearly met."
+elif farmer_count >= 10 or (expected_demand > 0 and gap / expected_demand < 0.3):
+level = "Medium"
+reason = "Moderate number of growers; limited remaining demand gap."
+else:
+level = "Low"
+reason = "Few farmers grow this crop and unmet demand remains."
+return CompetitionResult(level=level, score=score, reason=reason)
+The index uses participating-farmer counts and a demand-gap ratio. Its cut-offs are design parameters that
+need calibration. This function does not use the planned-area argument.
+PAGE 80
+70
+Source: apps/Backend/python_backend/src/services/crop_plan_service.py, lines 35-91. Blank lines are
+omitted and long lines wrap for print; use the repository file to execute the code.
+Listing C.4 Planned supply aggregation
+def get_planned_supply(
+crop: str, season: str, year: int, location: str | None = None
+) -> dict[str, Any]:
+"""Aggregate planned supply for a crop/season/year from Firestore.
+Returns dict with farmerCount, plannedAreaHa and expectedProductionTonnes.
+Defaults to zero when Firestore is unavailable (no invented numbers).
+"""
+empty = {
+"farmerCount": 0,
+"plannedAreaHa": 0.0,
+"expectedProductionTonnes": 0.0,
+"source": "firestore",
+"status": "UNAVAILABLE",
+"timestamp": _now_iso(),
+}
+try:
+plans = firebase_service.get_collection_documents(CROP_PLANS_COLLECTION)
+except Exception as error: # noqa: BLE001
+log.warning("Could not read crop plans: %s", error)
+return empty
+matched = [
+plan
+for plan in plans
+if str(plan.get("cropId", "")).lower() == str(crop).lower()
+and plan.get("status", "active") == "active"
+and plan.get("season") == season
+and int(plan.get("year") or 0) == int(year)
+]
+if location:
+matched = [
+plan for plan in matched
+if str(plan.get("location", "")).lower() == str(location).lower()
+]
+if not matched:
+return {
+"farmerCount": 0,
+"plannedAreaHa": 0.0,
+"expectedProductionTonnes": 0.0,
+"source": "firestore",
+"status": "REAL",
+"timestamp": _now_iso(),
+}
+farmer_ids = {str(plan.get("farmerId", "")) for plan in matched}
+return {
+"farmerCount": len(farmer_ids),
+"plannedAreaHa": round(sum(float(plan.get("cultivatedArea") or 0) for plan in
+matched), 2),
+"expectedProductionTonnes": round(
+sum(float(plan.get("predictedProduction") or 0) for plan in matched), 2
+),
+"source": "firestore",
+"status": "REAL",
+"timestamp": _now_iso(),
+}
+Active crop plans contribute expected production, hectares and distinct farmer count. Missing data and an
+unavailable store have different statuses. The total does not represent all regional production.
+PAGE 81
+71
+Source: apps/frontend/lib/cultivation.ts, lines 110-115. Blank lines are omitted and long lines wrap for print;
+use the repository file to execute the code.
+Listing C.5 Preserve completed history when planting changes
+export function reschedulePlanting(plan: CultivationPlan, date: string):
+CultivationPlan {
+if (!validDate(date))
+throw new Error('Invalid planting date');
+const shift = daysBetween(plan.plantingDate, date);
+return { ...plan, plantingDate: date, harvestDate: addDays(date,
+plan.durationDays), activities: plan.activities.map(a => a.status === 'pending' ? {
+...a, dueDate: addDays(a.dueDate, shift) } : a) };
+}
+Only pending activities move. Completed records retain the user-entered history instead of being rewritten
+to match a new planting date.
+PAGE 82
+72
+Source:
+apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/CultivationSchedule.java,
+lines 39-48. Blank lines are omitted and long lines wrap for print; use the repository file to execute the code.
+Listing C.6 Sri Lankan reminder phase selection
+public static String reminderPhase(Map<String, Object> activity, ZonedDateTime now)
+{
+if (!"pending".equals(activity.get("status"))) return null;
+LocalDate due = LocalDate.parse(Objects.toString(activity.get("dueDate")));
+LocalDate today = now.withZoneSameInstant(ZONE).toLocalDate();
+LocalTime time = now.withZoneSameInstant(ZONE).toLocalTime();
+if (today.equals(due.minusDays(1)) && !time.isBefore(LocalTime.of(7,0))) return
+"upcoming";
+if (today.equals(due) &&
+!time.isBefore(LocalTime.parse(Objects.toString(activity.get("time"))))) return
+"due";
+if (today.isAfter(due) && !time.isBefore(LocalTime.of(7,0))) return "overdue";
+return null;
+}
+Asia/Colombo dates and the configured time determine whether a pending activity is upcoming, due or
+overdue. Creating or receiving a notification is tested separately from this pure date rule.
+PAGE 83
+73
+Source: apps/Backend/python_backend/src/services/harti_price_forecast.py, lines 81-98. Blank lines are
+omitted and long lines wrap for print; use the repository file to execute the code.
+Listing C.7 HARTI chronological validation and promotion gate
+dates = sorted(frame["date"].unique())
+split_date = dates[max(1, math.floor(len(dates) * 0.8)) - 1]
+train = frame[frame["date"] <= split_date]
+test = frame[frame["date"] > split_date]
+if test.empty:
+test = frame.tail(max(1, len(frame) // 5))
+train = frame.drop(test.index)
+features = ["crop", "day_index", "month", "weekday"]
+pipeline = Pipeline([
+("prep", ColumnTransformer([("crop", OneHotEncoder(handle_unknown="ignore"),
+["crop"])], remainder="passthrough")),
+("model", RandomForestRegressor(n_estimators=300, min_samples_leaf=2,
+random_state=42, n_jobs=-1)),
+])
+pipeline.fit(train[features], train["price"])
+mae = float(mean_absolute_error(test["price"], pipeline.predict(test[features])))
+previous = model_status()
+previous_mae = previous.get("validationMae")
+promoted = previous_mae is None or mae <= float(previous_mae) * 1.02
+The candidate uses a chronological block. Its MAE is compared with a stored previous MAE that may come
+from a different validation period. Testing both on the same untouched future block would make the
+comparison stronger.
+PAGE 84
+74
+APPENDIX D REPRODUCIBILITY AND EVIDENCE
+The commands below reproduce the checks described in Chapter 6. Install the project dependencies, then
+run each command from its listed directory. Pure scoring tests do not need external credentials; external-
+service tests may use controlled doubles. Do not include credential files or environment values in a thesis
+source bundle.
+Table D.1 Verification commands
+Directory Command Purpose
+Repository root npm run check:translations Sinhala component and
+option checks
+Repository root npm run check:cultivation Calendar and cultivation
+interaction checks
+Repository root npx tsc --noEmit -p apps/frontend/tsconfig.json Frontend type checking
+apps/Backend/python_b
+ackend .venv\Scripts\python.exe -m pytest -q Python suite
+apps/Backend/Spring_B
+ackend mvn -Dtest=CultivationScheduleTest test Pure server calendar rules
+The complete Python suite and targeted Spring Maven command were interrupted because they did not
+return a result within the verification session. They are not counted as current passes. A pre-existing Spring
+CultivationScheduleTest report dated 13 October 2026 records four tests with zero failures or errors, but
+does not replace a fresh run. The Python scoring subset completed with six tests passing. Historical model
+metrics are also separate from the 20 October 2026 verification run.
+D.1 Model evaluation protocol
+The stored evaluation script loads the saved feature lists and pipelines, reads the synthetic CSV and recreates
+the random 80/20 split with random_state 42. Price evaluation uses dataset production and dataset-derived
+relative supply, so the reported values describe separate baseline stages. Reproduction should record the
+dataset hash, all model artifact hashes, package versions and command output. Retraining changes the
+artifacts and should not be used just to reproduce an existing saved-model result.
+D.2 Proposed field evaluation
+After ethical approval and consent, collect planting context, actual management, harvest quantity and
+comparable sale-price records. Reserve future periods and districts before fitting models. Compare
+predictions with simple baselines, report per-crop and per-hectare errors, and evaluate revenue end to end.
+Record missing or changed plans so non-completion is not silently excluded from the analysis.
+A market-impact study should measure participation coverage and actual buyer requirements in the same
+market area and harvest interval as registered supply. Outcomes should be compared across multiple
+cultivation and trading cycles to assess whether the platform contributes to better coordination between
+supply and demand.
+PAGE 85
+75
+APPENDIX E FUNCTIONAL TEST-CASE SPECIFICATION
+E.1 Scope and evidence
+This appendix specifies functional checks for AgriLanka and records the evidence available for each. The
+additional run on 29 October 2026 used the existing scoring, cultivation and translation checks without live
+Firebase, HARTI, weather or LLM credentials. Component harnesses replace host and service dependencies;
+they do not establish live HTTP integration, database persistence or native push delivery.
+Pass means the named suite completed successfully in the additional run. Historical pass refers to a stored
+Spring report dated 26 October 2026, not a fresh execution. Not run identifies a specified scenario without a
+completed result in this appendix. Several scenarios share a test suite; the number of scenarios is not the
+number of independent automated tests.
+Table E.1 Supplementary verification record
+Evidence Command or source Result and date
+SCORE apps/Backend/python_backend: .venv\Scripts\python.exe -m
+pytest tests/test_scoring.py -q 6 passed in 0.07 seconds; 29 October 2026.
+CAL Repository root: node scripts/check-cultivation.cjs
+Exit 0; calendar, rollover, history, fertilizer
+timing, weather fallback and Sinhala
+assertions passed; 29 October 2026.
+UI Repository root: node scripts/check-cultivation-ui.cjs
+Exit 0; duplicate prevention, quantity records,
+postponement, harvest closure and six
+bilingual tabs passed; 29 October 2026.
+LANG Repository root: node scripts/check-form-translations.cjs
+Exit 0; 68 Sinhala component scenarios, 31
+canonical options, interpolation, errors and
+language switching passed; 29 October 2026.
+JAVA-
+SCHEDULE
+Stored TEST-
+com.smartcrop.backend.service.CultivationScheduleTest.xml
+4 tests, 0 failures, 0 errors; report dated 26
+October 2026. Not rerun for this appendix.
+JAVA-
+CANCEL
+Stored TEST-
+com.smartcrop.backend.controller.CultivationCancellationTest.
+xml
+4 tests, 0 failures, 0 errors; report dated 26
+October 2026. Mocked Firestore transactions;
+not rerun.
+SCORE uses the project Python environment. CAL, UI and LANG use the existing JavaScript harnesses.
+The two Java reports are under apps/Backend/Spring_Backend/target/surefire-reports. Model inference and
+figure generation are separate from these functional checks. No full Python-suite, fresh Maven-suite,
+penetration or physical-device notification pass is claimed here.
+PAGE 86
+76
+E.2 Scoring and numerical checks
+These pure-function cases support FR03 and the numerical calculations used by FR02. They validate
+implementation rules rather than demand measurement, forecast accuracy or agricultural outcomes.
+Table E.2 Scoring and numerical test cases
+Case / FR Preconditions and steps Expected result Recorded result and evidence Status
+E01 /
+FR03
+Call demand_gap with
+demand 50 and supply 30,
+then supply 60.
+Return +20 and -10
+respectively.
+SCORE:
+test_demand_gap_positive_and_negative
+passed.
+Pass
+E02 /
+FR03
+Evaluate competition for 2,
+15 and 40 participating
+farmers using the test
+demand/supply inputs.
+Return Low, Medium and
+High for the corresponding
+examples.
+SCORE: test_competition_levels passed. Pass
+E03 /
+FR03
+Evaluate competition scores
+for farmer counts from 0
+through 59.
+Every score remains within
+0–100.
+SCORE:
+test_competition_score_within_bounds
+passed.
+Pass
+E04 /
+FR02
+Calculate revenue for 12
+t/ha, 2 ha and Rs 180/kg
+without costs.
+Return 24,000 kg and Rs
+4,320,000 labelled Expected
+Gross Revenue.
+SCORE:
+test_revenue_without_cost_is_gross_reve
+nue passed.
+Pass
+E05 /
+FR02
+Calculate revenue using the
+test input with Rs 80/kg
+production cost.
+Use the Expected Profit label
+when cost is supplied.
+SCORE:
+test_revenue_with_cost_is_profit passed.
+This assertion checks the label.
+Pass
+E06 /
+FR03
+Evaluate the supplied factor
+vector and a perfect positive
+vector with zero risk.
+Score stays within bounds;
+perfect positives and zero risk
+return 95.
+SCORE:
+test_crop_score_normalized_to_100
+passed. The score is not a success
+probability.
+Pass
+PAGE 87
+77
+E.3 Cultivation and language checks
+CAL tests the cultivation library. UI exercises the actual cultivation screen logic using controlled React
+Native, persistence and prediction dependencies. Passing UI does not establish that a live Firestore write
+succeeded.
+Table E.3 Cultivation and language test cases
+Case / FR Preconditions and steps Expected result Recorded result and evidence Status
+E07 /
+FR05
+Check an invalid date, leap
+day, year rollover and a UTC
+instant crossing Sri Lankan
+midnight.
+Reject 2026-02-30; accept
+2028-02-29; roll 2026-12-31
+to 2027-01-01; preserve the
+local field date.
+CAL: all date assertions passed. Pass
+E08 /
+FR04
+Create a Tomato calendar for
+2026-10-20 with duration 98
+days; inspect activities.
+Harvest is 2027-01-26;
+activity IDs are unique;
+fertilizer offsets are -2, 21 and
+42; harvest is last.
+CAL: calendar and fertilizer assertions
+passed. This is schedule logic, not
+agronomic validation.
+Pass
+E09 /
+FR05
+Complete the first activity,
+then move planting from 20
+to 22 October.
+Completed due date remains;
+pending dates move two days;
+harvest becomes 2027-01-28.
+CAL: reschedulePlanting assertions
+passed. Pass
+E10 /
+FR06
+Use irrigation forecasts with
+12 mm rain, 4 mm rain, 35 C
+heat, stale data and no data.
+Return heavy-rain, rain, heat
+and unavailable guidance; a
+Sinhala fallback is present.
+CAL: weatherAdvice assertions passed.
+Forecast responses are controlled test
+inputs.
+Pass
+E11 /
+FR04
+Press Create crop plan,
+rerender and save again.
+Confirmation and
+persistence are mocked.
+Confirm once, retain CP-
+TEST and generate the
+activity calendar without
+duplicate confirmation.
+UI: confirmCalls remains 1 and the saved
+plan contains more than 30 activities. Pass
+E12 /
+FR05
+Complete the selected
+fertilizer activity with
+quantity 12 kg and a note;
+test postponement.
+Store completed status,
+quantity and note.
+Postponement retains the ID
+and changes its due date.
+UI: completion and Postpone one day
+assertions passed. Pass
+E13 /
+FR05
+Record 1,500 kg harvest at
+Rs 120/kg using the
+controlled Records tab.
+Store harvest quantity and
+disable reminders in the saved
+cultivation object.
+UI: quantity and remindersEnabled
+assertions passed. Live supply removal is
+not exercised.
+Pass
+E14 /
+FR09
+Render all six cultivation
+tabs in both languages; run
+the form-translation harness.
+Tabs render; tested
+labels/errors translate while
+canonical options remain
+unchanged.
+UI and LANG passed; 68 component
+scenarios and 31 option checks are
+recorded.
+Pass
+PAGE 88
+78
+E.4 Historical reminder and cancellation checks
+The following cases are supported by stored unit-test reports dated 26 October 2026. They were inspected
+on 29 October but not rerun. Firestore is mocked in cancellation tests; comparing a supplied farmerId with
+the stored ID is a consistency check and does not establish verified-token authorization.
+Table E.4 Historical Spring test cases
+Case / FR Preconditions and steps Expected result Recorded result and evidence Status
+E15 /
+FR07
+Evaluate pending, completed
+and skipped activities at
+advance, due and overdue
+times in Asia/Colombo.
+Pending tasks produce
+upcoming/due/overdue phases
+at the expected times;
+completed/skipped tasks do
+not notify.
+JAVA-SCHEDULE:
+dueTimeAndAdvanceNotice and
+completedAndSkippedNeverNotify are in
+the 4-test passing report.
+Historical
+pass
+E16 /
+FR06
+Validate duplicate activity
+IDs, invalid dates and
+controlled weather
+conditions.
+Reject invalid schedules;
+provide heavy-rain, irrigation
+and unavailable-weather
+messages, including Sinhala.
+JAVA-SCHEDULE:
+rejectsDuplicateIdsAndBadDates and
+weatherAdviceIncludesUnavailableAndSi
+nhala are recorded as passed.
+Historical
+pass
+E17 /
+FR05
+Cancel active plan-1 for
+farmer-1 in a mocked
+transaction; cancel it again.
+Set cancelled status and time,
+disable reminders, preserve
+activity history; repeated
+cancellation makes no update.
+JAVA-CANCEL:
+cancelsWithoutDeletingHistory and
+repeatedCancellationIsSafe are recorded
+as passed.
+Historical
+pass
+E18 /
+FR05
+Attempt cancellation for
+another farmer, a missing
+plan and a completed plan.
+Return 403, 404 and 409
+respectively; do not update
+rejected records.
+JAVA-CANCEL:
+rejectsOtherFarmerAndMissingPlan and
+completedPlansCannotBeCancelled are
+recorded as passed.
+Historical
+pass
+PAGE 89
+79
+E.5 Integration scenarios without completed results
+These specifications identify remaining evidence needs. They are not failed tests and must not be presented
+as completed passes. Execute them against an isolated deployment with test accounts and retain dated logs
+before updating their status.
+Table E.5 Unexecuted integration test specifications
+Case / FR Preconditions and steps Expected result Recorded result and evidence Status
+E19 /
+FR01
+Use test farmer, buyer and
+administrator accounts; send
+missing/invalid tokens and
+request another user's plan.
+Reject unauthorized requests
+and load only the permitted
+role/owner records.
+No authenticated end-to-end deployment
+execution recorded in this appendix. Not run
+E20 /
+FR02–03
+Submit valid and invalid
+farm inputs through the live
+client; repeat with a stopped
+model/data service.
+Return correctly labelled units
+and provenance; validate
+inputs and expose
+unavailable/fallback states.
+Saved-model diagnostics are in Appendix
+F; they do not execute this live integration
+scenario.
+Not run
+E21 /
+FR07
+On a physical device, grant
+notification permission;
+receive a due reminder with
+the app closed and open its
+link.
+Reach the correct
+plan/activity; completion,
+rescheduling and cancellation
+suppress obsolete reminders.
+Native permission, delivery, receipt and
+deep-link completion were not tested here. Not run
+E22 /
+FR08
+With separate test
+farmer/buyer accounts,
+publish a listing, review a
+requirement and progress a
+trade interaction.
+Persist correct counterpart
+and workflow state; prevent
+unauthorized changes.
+Payment settlement remains
+outside scope.
+No completed two-account trade
+integration result recorded in this
+appendix.
+Not run
+PAGE 90
+80
+APPENDIX F ADDITIONAL MACHINE LEARNING EVALUATION FIGURES
+F.1 Diagnostic scope and reproduction
+This appendix provides the diagnostic plots referred to in Section 6.2.4. It contains exploratory panels, a
+Pearson correlation heatmap, grouped feature importance, actual-versus-predicted plots, residuals and per-
+crop errors for AgriLanka's two baseline XGBoost models: production and price.
+The figures were generated on 29 October 2026 from the existing 20,000-row, 14-column synthetic CSV
+and saved model artifacts, without retraining. The dataset covers 18 crops, seven districts and 2016–2024
+scenarios, with no missing cells detected. EDA and correlations use the complete dataset; prediction and
+error plots recreate the 80/20 split with random_state 42, giving 4,000 test rows per stage.
+Price evaluation receives known dataset production and relative supply based on medians computed before
+splitting, matching the recorded baseline evaluation. It therefore excludes first-stage error propagation and
+retains the reference-statistic limitation. These figures assess synthetic fit, not future-year accuracy,
+observed farm outcomes, the optional HARTI blend, demand accuracy or end-to-end revenue.
+Table F.1 Reproduced separate-stage holdout metrics
+Stage Test rows R-squared MAE RMSE
+Production 4,000 0.9102 1,327.7 kg 2,331.6 kg
+Price 4,000 0.9691 Rs 6.15/kg Rs 8.52/kg
+Reproduction used Python 3.12.14, scikit-learn 1.9.0 and XGBoost 3.4.1. Inference used one worker thread;
+no stored model was changed. The loader emitted a serialized-model compatibility warning, but the
+reproduced aggregate metrics match the thesis values to the reported precision.
+Dataset SHA-256: a0a2cb8c66529dea0bfa2e1ac5a4e1668070a7fe8e7bb49f9e8aa8d32e2d2939
+Production model SHA-256: 8d654cafb99f6a00734705a904cd717e5b4a6897e40fdc66893c23dbbe4c771d
+Price model SHA-256: 40f6f886e71e6c4354c25e46ef919de88340a4c77b5a88f972811c46f7523d54
+PAGE 91
+81
+F.2 Synthetic dataset distributions
+The four panels show land area, rainfall, total production and price distributions across all 20,000 synthetic records. Production and area have long right tails, so aggregate kilogram
+errors should also be examined by crop and scale.
+Figure F.1 Synthetic dataset distributions
+PAGE 92
+82
+F.3 Crop and district coverage
+Counts describe the composition of the synthetic dataset, not real participation or regional supply. Their uneven coverage helps explain why aggregate metrics need crop-level
+interpretation.
+Figure F.2 Crop and district coverage
+PAGE 93
+83
+F.4 Pearson correlation heatmap
+The heatmap includes numeric inputs and derived outcomes, including yield, production and total revenue. Strong correlations can reflect the synthetic construction or arithmetic
+relationships. Outcomes shown here are not additional production-model inputs; correlation is not causation.
+Figure F.3 Pearson correlation heatmap
+PAGE 94
+84
+F.5 Grouped XGBoost feature importance
+Built-in normalized importances are summed across one-hot columns for each original input. Crop accounts for approximately 44.9% of production importance and 93.2% of price
+importance; relative supply accounts for approximately 1.7% of price importance. Section 7.4 explains the interpretation limits of these diagnostics.
+Figure F.4 Grouped XGBoost feature importance
+PAGE 95
+85
+F.6 Actual versus predicted values
+Each panel uses 4,000 held-out synthetic records and a diagonal agreement line. The price panel uses known dataset production, not production predictions. The plotted results
+reproduce the separate-stage metrics in Table F.1.
+Figure F.5 Actual versus predicted values
+PAGE 96
+86
+F.7 Residual diagnostics
+Residuals are actual minus predicted. Positive values indicate underprediction. The panels show residuals against predictions and their distributions for each target. Production
+residual spread increases at larger scales; apparent patterns should be checked using observed farm records before generalization.
+Figure F.6 Residual diagnostics
+PAGE 97
+87
+F.8 Mean absolute error by crop
+Per-crop MAE uses the same seeded test rows, with sample counts beside the bars. Production errors are total kilograms, so crop differences also reflect farm area and production
+scale. These values do not rank agronomic suitability or establish statistically significant model differences.
+Figure F.7 Mean absolute error by crop

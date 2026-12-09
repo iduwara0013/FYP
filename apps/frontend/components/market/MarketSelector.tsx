@@ -1,7 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import React from "react";
 import {
     ScrollView,
-    StyleSheet,
     Text,
     TouchableOpacity,
     View,
@@ -50,7 +50,7 @@ export function MarketSelector({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   wrap: {
     gap: spacing.sm,
   },

@@ -1,0 +1,189 @@
+{
+  "source": "C:\\Users\\ASUS\\Desktop\\Smart_Crop_Forecasting_Thesis_Updated.docx",
+  "source_sha256": "37bf9727ceada8f7cab7be5d31fb9b4c91d59bf7bddb7b5ea75e2dfaa348c697",
+  "output": "D:\\Final year\\FYP\\docs\\Smart_Crop_Forecasting_Thesis_With_Screenshots.docx",
+  "screenshots": [
+    {
+      "figure": "B.1",
+      "title": "Application splash screen",
+      "source": "D:\\Final year\\sytem screens\\photo_24_2026-10-26_11-24-32.jpg",
+      "sha256": "4f70fca05f14085a57269188efdb08b8e1ce36e0046d1ccb3834ebaddc6ccf78"
+    },
+    {
+      "figure": "B.2",
+      "title": "Login and language selection",
+      "source": "D:\\Final year\\sytem screens\\photo_11_2026-10-26_11-24-32.jpg",
+      "sha256": "9eb175e6db34ad69528e110d499678e9abd7a5a7870db876634cf8322984648f"
+    },
+    {
+      "figure": "B.3",
+      "title": "Farmer dashboard",
+      "source": "D:\\Final year\\sytem screens\\photo_23_2026-10-26_11-24-32.jpg",
+      "sha256": "03d62ada1c02814796ee4a7d9a292c9a9b921135570f3460f72bef1dae45fb48"
+    },
+    {
+      "figure": "B.4",
+      "title": "Farmer quick actions",
+      "source": "D:\\Final year\\sytem screens\\photo_22_2026-10-26_11-24-32.jpg",
+      "sha256": "88c1657ab0597badf71dbc2390a1435d9519b4928bd09f600e0c68108944c1d8"
+    },
+    {
+      "figure": "B.5",
+      "title": "Crop recommendations and AgriBot",
+      "source": "D:\\Final year\\sytem screens\\photo_21_2026-10-26_11-24-32.jpg",
+      "sha256": "dfe3dc4ecfe2c82c7e565cbc138de67b4fc75bf39627f90290c92801dbe390ab"
+    },
+    {
+      "figure": "B.6",
+      "title": "Carrot recommendation",
+      "source": "D:\\Final year\\sytem screens\\photo_20_2026-10-26_11-24-32.jpg",
+      "sha256": "76112695aad46d6458b0b4aca2966cb5c8379e0373cfa53ad8aa78d250935651"
+    },
+    {
+      "figure": "B.7",
+      "title": "Tomato recommendation",
+      "source": "D:\\Final year\\sytem screens\\photo_19_2026-10-26_11-24-32.jpg",
+      "sha256": "918a2cf8153aa9d7c4c4091bc2948c687d422ad0cd7e1cf06d8705bfc46ceaed"
+    },
+    {
+      "figure": "B.8",
+      "title": "Cultivation plan setup",
+      "source": "D:\\Final year\\sytem screens\\photo_18_2026-10-26_11-24-32.jpg",
+      "sha256": "48e33add05920b7c910e90625db29ecf2f90141675679ea6135ac98cde96ef5e"
+    },
+    {
+      "figure": "B.9",
+      "title": "Cultivation plan overview",
+      "source": "D:\\Final year\\sytem screens\\photo_10_2026-10-26_11-24-32.jpg",
+      "sha256": "e73f9dcfbbbecfac7dc617907905b66b4a8fb24b88638924dfbb41d708a81f8d"
+    },
+    {
+      "figure": "B.10",
+      "title": "Activities for today",
+      "source": "D:\\Final year\\sytem screens\\photo_8_2026-10-26_11-24-32.jpg",
+      "sha256": "b601b0287144c91708d0454e6170018cd431fe917f3b70774ed22a63d64106b9"
+    },
+    {
+      "figure": "B.11",
+      "title": "Cultivation activity timeline",
+      "source": "D:\\Final year\\sytem screens\\photo_9_2026-10-26_11-24-32.jpg",
+      "sha256": "36a060a91be8c79e1b9b5ee62362f3dcc7fa81ed143de3a44c138c09ffccf774"
+    },
+    {
+      "figure": "B.12",
+      "title": "Yield prediction form",
+      "source": "D:\\Final year\\sytem screens\\photo_12_2026-10-26_11-24-32.jpg",
+      "sha256": "1b559cbefd8ea98a726878201aca2a827535ec9aed42244bc1db68730d39cbf3"
+    },
+    {
+      "figure": "B.13",
+      "title": "Weather details",
+      "source": "D:\\Final year\\sytem screens\\photo_17_2026-10-26_11-24-32.jpg",
+      "sha256": "6a134287f227c0dde6fa9e4873d23f19769f85bfddfb3f83704e199086dabb75"
+    },
+    {
+      "figure": "B.14",
+      "title": "Farmer profile",
+      "source": "D:\\Final year\\sytem screens\\photo_16_2026-10-26_11-24-32.jpg",
+      "sha256": "a166fdeca32302fa25b8f54cf8ddc7a4d55620e0f8636df07a4bfa2e3f6fab02"
+    },
+    {
+      "figure": "B.15",
+      "title": "Notification centre",
+      "source": "D:\\Final year\\sytem screens\\photo_15_2026-10-26_11-24-32.jpg",
+      "sha256": "aa9a583ae2ade35fdc5a6dee6b458ffd0ce449b629cfa179570ed2f3df6b1ba0"
+    },
+    {
+      "figure": "B.16",
+      "title": "Account and appearance settings",
+      "source": "D:\\Final year\\sytem screens\\photo_14_2026-10-26_11-24-32.jpg",
+      "sha256": "30b62f3423a39fa1e8e00ee57ff7147db9454d2de77d938105250905ce8d6910"
+    },
+    {
+      "figure": "B.17",
+      "title": "Language and notification preferences",
+      "source": "D:\\Final year\\sytem screens\\photo_13_2026-10-26_11-24-32.jpg",
+      "sha256": "1882523a75e6f5dc8190c1683f265d5253d8f82fa14b72f59c6f506d87ef6059"
+    },
+    {
+      "figure": "B.18",
+      "title": "Farmer toolkit",
+      "source": "D:\\Final year\\sytem screens\\photo_7_2026-10-26_11-24-32.jpg",
+      "sha256": "697a74a35ef570e015a38fa815de91edce19c3359ee3ada6c5990575be63b810"
+    },
+    {
+      "figure": "B.19",
+      "title": "Farmer Trade Hub empty state",
+      "source": "D:\\Final year\\sytem screens\\photo_6_2026-10-26_11-24-32.jpg",
+      "sha256": "4b43dff43a9d6a913a258730e6e75572e35d69c41c6522a4c67bd7ca8d415160"
+    },
+    {
+      "figure": "B.20",
+      "title": "Agreed trade records",
+      "source": "D:\\Final year\\sytem screens\\photo_5_2026-10-26_11-24-32.jpg",
+      "sha256": "0202d5ec604b23caca237f5789a19e52194f974e0d1ff358c37765a1abb03cc5"
+    },
+    {
+      "figure": "B.21",
+      "title": "Buyer dashboard",
+      "source": "D:\\Final year\\sytem screens\\photo_4_2026-10-26_11-24-32.jpg",
+      "sha256": "5cc563f00cccbd3cf0b5b60cc40966d433dc84c37b4c4fbaed0531cdbb2ec9c2"
+    },
+    {
+      "figure": "B.22",
+      "title": "Buyer quick actions",
+      "source": "D:\\Final year\\sytem screens\\photo_3_2026-10-26_11-24-32.jpg",
+      "sha256": "32e4a8f41aa9c0c005c42f64f43b4798101b535c66ecb61182a765de139de2ef"
+    },
+    {
+      "figure": "B.23",
+      "title": "People directory",
+      "source": "D:\\Final year\\sytem screens\\photo_2_2026-10-26_11-24-32.jpg",
+      "sha256": "09f5603e5302b29cd97b6c7b07e4623a0f62ecd906834a98514ce1636b2dae78"
+    },
+    {
+      "figure": "B.24",
+      "title": "Buyer marketplace empty state",
+      "source": "D:\\Final year\\sytem screens\\photo_1_2026-10-26_11-24-32.jpg",
+      "sha256": "0e722e7c49521b4b570378420a67335a20b30987866d5e71d5f47b0d51044780"
+    },
+    {
+      "figure": "B.25",
+      "title": "Administration overview",
+      "source": "D:\\Final year\\sytem screens\\Screenshot 2026-10-26 104831.png",
+      "sha256": "29abcf7d009e21a0cf338cfa91acd6b30ec461f48e11f4c32a19a87a2a3f4c78"
+    },
+    {
+      "figure": "B.26",
+      "title": "Administration farmer records",
+      "source": "D:\\Final year\\sytem screens\\Screenshot 2026-10-26 104838.png",
+      "sha256": "a60d76bbf6026790ec3c47d3ba0ee5bc11fd42aa3891e41cba0725e3962a2a81"
+    },
+    {
+      "figure": "B.27",
+      "title": "Administration buyer records",
+      "source": "D:\\Final year\\sytem screens\\Screenshot 2026-10-26 104846.png",
+      "sha256": "80c4b9525373ce48b5f773998584256ac3b25ed14ce18a6a867e1770ec8fc554"
+    },
+    {
+      "figure": "B.28",
+      "title": "Administration crop plans",
+      "source": "D:\\Final year\\sytem screens\\Screenshot 2026-10-26 104851.png",
+      "sha256": "68bdf4d36aa54aa1ef40d0db245798ed9d78eef9d9d90d59ae27b5c767aa4fe7"
+    },
+    {
+      "figure": "B.29",
+      "title": "Administration prediction records",
+      "source": "D:\\Final year\\sytem screens\\Screenshot 2026-10-26 104857.png",
+      "sha256": "1708751444d19274f6cfc29d2d96e20752c1643a8140d090d4d21002d414bdb7"
+    },
+    {
+      "figure": "B.30",
+      "title": "Administration market prices",
+      "source": "D:\\Final year\\sytem screens\\Screenshot 2026-10-26 104904.png",
+      "sha256": "733d390fea0a1b967fcd9576610eb67503a6d97f5ed45132a7b158936ca7a45d"
+    }
+  ],
+  "source_images_preserved": true,
+  "source_code_preserved": true
+}

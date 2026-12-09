@@ -1,8 +1,9 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * MetricCard — Theme-aware statistic tile (label / value / optional hint).
  */
 import React from "react";
-import { StyleSheet, Text, View, ViewStyle } from "react-native";
+import { Text, View, ViewStyle } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
 import { AppColors } from "../../theme/theme";
 
@@ -74,7 +75,7 @@ export function MetricCard({ label, value, hint, tone = "default", icon, style }
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   card: { padding: 12, minWidth: 110 },
   topRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   label: { fontSize: 13, lineHeight: 18, fontWeight: "700" },

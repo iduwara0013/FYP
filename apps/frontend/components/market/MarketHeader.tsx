@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import { colors, radius, shadow, spacing } from "./theme";
 
@@ -81,7 +82,7 @@ export function MarketHeader({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   topRow: {
     flexDirection: "row",
     alignItems: "flex-start",

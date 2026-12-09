@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 import type { PropsWithChildren, ReactElement } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, {
@@ -62,7 +63,7 @@ export default function ParallaxScrollView({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   container: {
     flex: 1,
   },

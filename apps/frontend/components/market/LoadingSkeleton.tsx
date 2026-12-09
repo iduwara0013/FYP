@@ -1,5 +1,6 @@
+import { premiumStyles } from "@/theme/premium";
 import React, { useEffect, useRef } from "react";
-import { Animated, StyleSheet, View } from "react-native";
+import { Animated, View } from "react-native";
 
 import { radius, spacing } from "./theme";
 
@@ -47,7 +48,7 @@ export function LoadingSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   wrap: {
     gap: spacing.md,
     marginTop: spacing.lg,

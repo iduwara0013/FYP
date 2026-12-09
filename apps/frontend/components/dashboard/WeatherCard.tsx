@@ -1,8 +1,8 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
 import {
     ActivityIndicator,
-    StyleSheet,
     Text,
     TouchableOpacity,
     View,
@@ -174,7 +174,7 @@ function Metric({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   card: {
     borderRadius: dashboardRadius.xl,
     padding: dashboardSpacing.xl,

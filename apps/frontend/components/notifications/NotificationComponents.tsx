@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * Notification UI components
  *
@@ -12,7 +13,6 @@ import React, { useEffect, useRef } from "react";
 import {
     Animated,
     Easing,
-    StyleSheet,
     Text,
     TouchableOpacity,
     View,
@@ -312,7 +312,7 @@ export function NotificationEmptyState() {
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   badge: {
     backgroundColor: notificationColors.danger,
     alignItems: "center",

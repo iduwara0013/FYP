@@ -201,3 +201,121 @@ def test_ai_chat_general_question_uses_llm_answer(monkeypatch):
     assert body["type"] == "general_question"
     assert body["message"] == "OOP stands for Object-Oriented Programming."
     assert body["recommendations"] == []
+
+
+def test_ai_recommendations_accepts_camelcase_schema(monkeypatch):
+    monkeypatch.setattr(service, "generate_explanation", lambda *args, **kwargs: "Clear explanation")
+    monkeypatch.setattr(
+        service,
+        "build_recommendations",
+        lambda **kwargs: {
+            "scored": [
+                {
+                    "cropId": "red-pumpkin",
+                    "cropName": "Red pumpkin",
+                    "score": 84.0,
+                    "predictedYield": 12.0,
+                    "marketPrice": 170.0,
+                    "expectedDemand": 40.0,
+                    "expectedSupply": 10.0,
+                    "farmerCount": 3,
+                    "demandGap": 30.0,
+                    "expectedGrossRevenue": 2040000.0,
+                    "competitionLevel": "Low",
+                    "riskLevel": "Low",
+                    "reason": "Good gap.",
+                    "dataStatus": "REAL",
+                    "factors": {
+                        "yieldScore": 60.0,
+                        "priceScore": 56.7,
+                        "demandScore": 33.3,
+                        "supplyGapScore": 87.5,
+                        "competitionScore": 70.0,
+                        "weatherScore": 85.0,
+                        "revenueScore": 100.0,
+                        "riskScore": 0.0,
+                    },
+                }
+            ],
+            "data_sources": [{"source": "firestore", "timestamp": "", "status": "REAL", "url": ""}],
+            "warnings": [],
+        },
+    )
+
+    response = client.post(
+        "/api/ai/recommendations",
+        json={
+            "farmerId": "farmer-1",
+            "region": "Kandy",
+            "district": "Kandy",
+            "landAreaHa": 1.5,
+            "hasIrrigation": False,
+            "season": "Yala",
+            "year": 2026,
+            "language": "en",
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["farmerId"] == "farmer-1"
+    assert body["topRecommendations"][0]["cropName"] == "Red pumpkin"
+
+
+def test_ai_what_if_uses_real_farmer_count_and_normalized_crop_id(monkeypatch):
+    monkeypatch.setattr(
+        service,
+        "build_recommendations",
+        lambda **kwargs: {
+            "scored": [
+                {
+                    "cropId": "red-pumpkin",
+                    "cropName": "Red pumpkin",
+                    "score": 78.0,
+                    "predictedYield": 12.0,
+                    "marketPrice": 170.0,
+                    "expectedDemand": 40.0,
+                    "expectedSupply": 25.0,
+                    "farmerCount": 12,
+                    "demandGap": 15.0,
+                    "expectedGrossRevenue": 2040000.0,
+                    "competitionLevel": "Medium",
+                    "riskLevel": "Low",
+                    "reason": "Moderate competition.",
+                    "dataStatus": "REAL",
+                    "factors": {
+                        "yieldScore": 60.0,
+                        "priceScore": 56.7,
+                        "demandScore": 33.3,
+                        "supplyGapScore": 68.8,
+                        "competitionScore": 45.0,
+                        "weatherScore": 85.0,
+                        "revenueScore": 100.0,
+                        "riskScore": 0.0,
+                    },
+                }
+            ],
+            "data_sources": [],
+            "warnings": [],
+        },
+    )
+
+    response = client.post(
+        "/api/ai/what-if",
+        json={
+            "cropId": "Red pumpkin",
+            "cultivatedArea": 1.0,
+            "season": "Yala",
+            "year": 2026,
+            "location": "Kandy",
+            "district": "Kandy",
+            "hasIrrigation": True,
+            "language": "en",
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["cropName"] == "Red pumpkin"
+    assert body["before"]["competition"] == "Medium"
+    assert body["after"]["supply"] == 37.0
+    assert body["expectedProductionTonnes"] == 12.0
+    assert body["expectedGrossRevenue"] > 0

@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-29",
+  "timezone": "Asia/Colombo",
+  "runs": [
+    {"command": "node scripts/check-cultivation.cjs", "exit_code": 0, "output": "Passed cultivation calendar, date rollover, completion preservation, fertilizer timing, weather fallback and Sinhala checks."},
+    {"command": "node scripts/check-cultivation-ui.cjs", "exit_code": 0, "output": "Passed plan creation without duplicate confirmation, fertilizer completion records, postponement, harvest closure and all six tabs in English and Sinhala."},
+    {"command": "node scripts/check-form-translations.cjs", "exit_code": 0, "output": "Passed 68 Sinhala component scenarios, 31 canonical option checks, language switching, interpolation and error localization."},
+    {"command": ".venv/Scripts/python.exe -m pytest tests/test_scoring.py -q", "cwd": "apps/Backend/python_backend", "exit_code": 0, "output": "6 passed in 0.07s"}
+  ],
+  "historical_reports": [
+    {"name": "CultivationScheduleTest", "date": "2026-10-26", "tests": 4, "failures": 0, "errors": 0, "rerun": false},
+    {"name": "CultivationCancellationTest", "date": "2026-10-26", "tests": 4, "failures": 0, "errors": 0, "rerun": false}
+  ]
+}

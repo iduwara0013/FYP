@@ -1,3 +1,4 @@
+import { premiumStyles } from "@/theme/premium";
 import { useFormI18n } from "@/i18n/useFormI18n";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React, { useEffect, useRef, useState } from "react";
@@ -221,7 +222,7 @@ function DropdownSheet({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   chipRow: {
     flexDirection: "row",
     gap: predictionSpacing.sm,

@@ -1,9 +1,10 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * ScoreIndicator — Clean numeric score with progress bar and semantic color.
  *  80-100 green · 60-79 leaf/yellow-green · 40-59 amber · 0-39 red
  */
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
 import { AppColors } from "../../theme/theme";
 
@@ -61,7 +62,7 @@ export function ScoreIndicator({ score, label, size = "md" }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   wrap: { alignItems: "center", width: 120 },
   score: { fontWeight: "900" },
   slash: { fontSize: 13, fontWeight: "700" },

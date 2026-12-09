@@ -1,0 +1,10 @@
+{
+  "apps/Backend/python_backend/scripts/train_models.py": "6d7e5b2fa80c9e867935353d3984cb0204d26865fb3b3115993dca84194c6303",
+  "apps/Backend/python_backend/src/services/prediction_service.py": "5caac2baea5a7f98b52424e7a8c3389988c3bde3f27ba6e96b53ad0c91ff7d7c",
+  "apps/Backend/python_backend/src/agent/scoring.py": "bd53068887b97b1c23e87e3279ba5ab16bce1dfa2b64b4a850959ea7d148cef6",
+  "apps/Backend/python_backend/src/services/crop_plan_service.py": "5724c04671c2f6925f95adff9e795d1c21f025a596c654a8d80a6a8d26379a48",
+  "apps/Backend/python_backend/src/services/harti_price_forecast.py": "ff7c82cec3a08a038b2838ebe2f5c18c618668cd625f74f7400951c4bb0d89e6",
+  "apps/frontend/lib/cultivation.ts": "60bacf42dc2d459cc760e8af368eeb7cee3d14d31a25c3c71eb3ea3e048c371b",
+  "apps/Backend/Spring_Backend/src/main/java/com/smartcrop/backend/service/CultivationSchedule.java": "9ed2291c275e3ecd208dcaeaa86dc6666785950a294d2dd29268c688ad45826c",
+  ".thesis_work/model_metrics.json": "0a2c453d3b841ea133da5fd5a367fcd1455a83a89258dceed0900c79d8798a58"
+}

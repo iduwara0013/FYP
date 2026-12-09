@@ -1,3 +1,4 @@
+import { premiumShadow } from "@/theme/premium";
 import { AppColors, darkColors, lightColors } from "../../theme/theme";
 
 export function getNotificationColors(isDark: boolean): AppColors {
@@ -81,19 +82,4 @@ export const notificationRadius = {
   pill: 999,
 } as const;
 
-export const notificationShadow = {
-  card: {
-    shadowColor: "#193642",
-    shadowOpacity: 0.06,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 3,
-  },
-  soft: {
-    shadowColor: "#193642",
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 2,
-  },
-} as const;
+export const notificationShadow = { card: premiumShadow(true), soft: premiumShadow() };

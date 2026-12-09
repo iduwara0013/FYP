@@ -3,8 +3,21 @@ from __future__ import annotations
 
 from typing import Any
 
+from src.agent.recommendation_engine import (
+    _match_live_price,
+    _weather_suitability,
+)
 from src.agent.state import AgentState
-from src.agent.tools import CROP_CATALOG, get_weather, get_market_prices, predict_crop_yield, predict_crop_price, estimate_demand, get_crop_plans
+from src.agent.tools import (
+    CROP_CATALOG,
+    get_crop_plans,
+    get_market_prices,
+    get_weather,
+    predict_crop_price,
+    predict_crop_yield,
+)
+from src.services import demand_service
+from src.services.crop_plan_service import normalize_crop_key
 
 
 def collect_context_node(state: AgentState) -> dict[str, Any]:
@@ -52,14 +65,27 @@ def score_crops_node(state: AgentState) -> dict[str, Any]:
     market_prices = state.get("market_data") or {}
     crop_plans = state.get("farmer_selections") or []
 
-    # Calculate expected supply per crop from existing plans
+    # Calculate expected supply per crop from existing active plans
     supply_by_crop: dict[str, float] = {}
-    farmer_count_by_crop: dict[str, int] = {}
-    for plan in crop_plans:
-        crop_name = plan.get("cropName") or plan.get("crop")
-        production = float(plan.get("expectedProductionTonnes", 0))
-        supply_by_crop[crop_name] = supply_by_crop.get(crop_name, 0) + production
-        farmer_count_by_crop[crop_name] = farmer_count_by_crop.get(crop_name, 0) + 1
+    farmers_by_crop: dict[str, set[str]] = {}
+    for idx, plan in enumerate(crop_plans):
+        if plan.get("status", "active") != "active":
+            continue
+        plan_year = plan.get("year")
+        if plan_year is not None and int(plan_year) != int(year):
+            continue
+        raw_crop = plan.get("cropName") or plan.get("cropId") or plan.get("crop")
+        crop_key = normalize_crop_key(raw_crop)
+        if not crop_key:
+            continue
+        production = float(
+            plan.get("predictedProduction")
+            if plan.get("predictedProduction") is not None
+            else plan.get("expectedProductionTonnes", 0)
+        )
+        supply_by_crop[crop_key] = supply_by_crop.get(crop_key, 0.0) + production
+        farmer_id = str(plan.get("farmerId") or f"plan-{idx}")
+        farmers_by_crop.setdefault(crop_key, set()).add(farmer_id)
 
     scored: list[dict[str, Any]] = []
 
@@ -82,25 +108,36 @@ def score_crops_node(state: AgentState) -> dict[str, Any]:
         })
         predicted_yield = float(yield_result.get("predictedYieldTPerHa", catalog.get("baseYieldTPerHa", 10.0)))
 
-        # Price
+        # Price (ML model with HARTI live market override)
         price_result = predict_crop_price.invoke({
             "crop": crop_name,
             "region": region,
+            "district": district,
+            "irrigation": irrigation,
             "season": season,
             "year": year,
         })
         price = float(price_result.get("marketPriceRsPerKg", catalog.get("typicalPriceRsPerKg", 150.0)))
+        live_price = _match_live_price(market_prices, crop_name)
+        if live_price is not None:
+            price = live_price
 
-        # Demand
-        demand_result = estimate_demand.invoke({"crop": crop_name, "season": season})
-        demand = float(demand_result.get("estimatedDemandTonnes", 20.0))
+        # Demand (3-tier data-driven demand model)
+        demand_result = demand_service.estimate_demand(crop_name, season)
+        demand = float(demand_result.get("expectedDemandTonnes", 20.0))
 
-        # Supply
-        supply = supply_by_crop.get(crop_name, 0.0)
-        farmer_count = farmer_count_by_crop.get(crop_name, 0)
+        # Supply (matched by normalized crop key)
+        crop_key = normalize_crop_key(crop_name)
+        supply = round(supply_by_crop.get(crop_key, 0.0), 2)
+        farmer_count = len(farmers_by_crop.get(crop_key, set()))
 
-        # Weather suitability
-        weather_suitability = catalog.get("weatherSuitability", {}).get(season, 50.0)
+        # Weather suitability (seasonal base adjusted with live weather when available)
+        weather_suitability = _weather_suitability(
+            crop_name,
+            season,
+            weather=weather or None,
+            has_irrigation=farmer_input.get("has_irrigation", True),
+        )
 
         # Demand gap
         demand_gap = demand - supply

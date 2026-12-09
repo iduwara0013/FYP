@@ -1,8 +1,9 @@
+import { premiumStyles } from "@/theme/premium";
 /**
  * SectionHeader — Reusable section title row with optional action label.
  */
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
 
 type Props = {
@@ -28,7 +29,7 @@ export function SectionHeader({ title, actionLabel, onAction }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   row: {
     flexDirection: "row",
     alignItems: "center",

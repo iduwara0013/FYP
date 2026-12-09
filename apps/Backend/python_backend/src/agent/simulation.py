@@ -82,7 +82,11 @@ class SimulationResult:
     message: str
 
 
-def run_what_if(snapshot: CropSnapshot, cultivated_area: float) -> SimulationResult:
+def run_what_if(
+    snapshot: CropSnapshot,
+    cultivated_area: float,
+    language: str = "en",
+) -> SimulationResult:
     """Simulate adding the farmer's own production to the planned supply."""
     own_production = snapshot.predicted_yield * cultivated_area
     before_supply = snapshot.expected_supply
@@ -117,17 +121,38 @@ def run_what_if(snapshot: CropSnapshot, cultivated_area: float) -> SimulationRes
         snapshot.market_price,
     )
 
+    is_sinhala = str(language).strip().lower() == "si"
     if own_production > 0 and after_gap < before_gap:
-        message = (
-            f"Your planned production of {own_production:.1f} t would reduce the "
-            f"estimated demand gap from {before_gap:+.1f} t to {after_gap:+.1f} t. "
-            "Estimated gross revenue: %s %.1f."
-        ) % (revenue.currency, revenue.expected_gross_revenue)
+        if is_sinhala:
+            if after_gap < 0:
+                message = (
+                    f"ඔබගේ සැලසුම් කළ ටොන් {own_production:.1f} නිෂ්පාදනයත් සමඟ ඉල්ලුම් පරතරය "
+                    f"ටොන් {before_gap:+.1f} සිට {after_gap:+.1f} දක්වා වෙනස් වේ (අතිරික්ත සැපයුම් අවදානමක් ඇත). "
+                    f"ඇස්තමේන්තු කළ දළ ආදායම: රු. {revenue.expected_gross_revenue:,.0f}."
+                )
+            else:
+                message = (
+                    f"ඔබගේ සැලසුම් කළ ටොන් {own_production:.1f} නිෂ්පාදනය මඟින් ඉල්ලුම් පරතරය "
+                    f"ටොන් {before_gap:+.1f} සිට {after_gap:+.1f} දක්වා අඩු වේ. "
+                    f"ඇස්තමේන්තු කළ දළ ආදායම: රු. {revenue.expected_gross_revenue:,.0f}."
+                )
+        else:
+            message = (
+                f"Your planned production of {own_production:.1f} t would reduce the "
+                f"estimated demand gap from {before_gap:+.1f} t to {after_gap:+.1f} t. "
+                "Estimated gross revenue: %s %.1f."
+            ) % (revenue.currency, revenue.expected_gross_revenue)
     else:
-        message = (
-            "Your planned production would not reduce the demand gap further; "
-            "oversupply risk may increase."
-        )
+        if is_sinhala:
+            message = (
+                "ඔබගේ සැලසුම් කළ නිෂ්පාදනයෙන් ඉල්ලුම් පරතරය තවදුරටත් අඩු නොවේ; "
+                "අතිරික්ත සැපයුම් අවදානම වැඩි විය හැකිය."
+            )
+        else:
+            message = (
+                "Your planned production would not reduce the demand gap further; "
+                "oversupply risk may increase."
+            )
 
     return SimulationResult(
         crop_id=snapshot.crop_id,

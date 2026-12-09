@@ -1,7 +1,9 @@
+import { premiumStyles } from "@/theme/premium";
 import { useFormI18n } from "@/i18n/useFormI18n";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { useTheme } from '@/context/ThemeContext';
 
 import { ProfileData } from "../screens/profile-types";
 import {
@@ -35,6 +37,7 @@ export function FarmSummaryCard({
   farmerExperience,
 }: FarmSummaryCardProps) {
   const { tx } = useFormI18n();
+  const {colors}=useTheme().theme;
 
   if (!profile) return null;
 
@@ -67,22 +70,17 @@ export function FarmSummaryCard({
   ];
 
   return (
-    <View style={styles.card}>
+    <View style={[styles.card,{backgroundColor:colors.surface,borderColor:colors.border,borderWidth:1}]}>
       <View style={styles.header}>
         <MaterialCommunityIcons
           name="account-group-outline"
           size={18}
           color={predictionColors.primary}
         />
-        <Text style={styles.title}>{tx("Farm Summary")}</Text>
+        <Text style={[styles.title,{color:colors.text}]}>{tx("Farm Summary")}</Text>
       </View>
       <View style={styles.grid}>
-        {items.slice(0, 2).map((item) => (
-          <SummaryTile key={item.label} item={item} />
-        ))}
-      </View>
-      <View style={styles.grid}>
-        {items.slice(2).map((item) => (
+        {items.map((item) => (
           <SummaryTile key={item.label} item={item} />
         ))}
       </View>
@@ -91,20 +89,21 @@ export function FarmSummaryCard({
 }
 
 function SummaryTile({ item }: { item: SummaryItem }) {
+  const {colors}=useTheme().theme;
   return (
-    <View style={styles.tile}>
-      <View style={styles.iconWrap}>
+    <View style={[styles.tile,{backgroundColor:colors.backgroundAlt}]}>
+      <View style={[styles.iconWrap,{backgroundColor:colors.primarySoft}]}>
         <MaterialCommunityIcons
           name={item.icon}
           size={16}
-          color={predictionColors.primary}
+          color={colors.primary}
         />
       </View>
       <View style={styles.tileTextWrap}>
-        <Text style={styles.tileLabel}>
+        <Text style={[styles.tileLabel,{color:colors.textMuted}]}>
           {item.label}
         </Text>
-        <Text style={styles.tileValue} numberOfLines={1}>
+        <Text style={[styles.tileValue,{color:colors.text}]}>
           {item.value}
         </Text>
       </View>
@@ -112,7 +111,7 @@ function SummaryTile({ item }: { item: SummaryItem }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   card: {
     backgroundColor: predictionColors.card,
     borderRadius: predictionRadius.lg,
@@ -132,11 +131,14 @@ const styles = StyleSheet.create({
   },
   grid: {
     flexDirection: "row",
+    flexWrap:'wrap',
     gap: predictionSpacing.md,
     marginBottom: predictionSpacing.md,
   },
   tile: {
-    flex: 1,
+    flexBasis:'47%',
+    flexGrow:1,
+    minWidth:136,
     flexDirection: "row",
     alignItems: "center",
     gap: predictionSpacing.sm,

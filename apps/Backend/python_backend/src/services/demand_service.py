@@ -63,10 +63,99 @@ def _catalog_fallback(crop: str, season: str) -> dict[str, Any]:
     }
 
 
+def _normalize_crop(value: Any) -> str:
+    text = str(value or "").strip().lower().replace("-", " ").replace("_", " ")
+    return " ".join(text.split())
+
+
+def get_buyer_demand_tonnes(crop: str) -> float:
+    """Aggregate active buyer demand (tonnes) from Firestore buyer collections.
+
+    Reads `purchase_requests`, `buyer_orders`, and `buyers` (preferred_crop +
+    required_quantity in kg). Soft-fails to 0.0 if Firestore is unavailable.
+    """
+    target = _normalize_crop(crop)
+    if not target:
+        return 0.0
+
+    try:
+        from src.services import firebase_service
+    except Exception:  # noqa: BLE001
+        return 0.0
+
+    total_kg = 0.0
+
+    for collection in ("purchase_requests", "buyer_orders"):
+        try:
+            docs = firebase_service.get_collection_documents(collection)
+        except Exception:  # noqa: BLE001
+            continue
+        for doc in docs:
+            status = str(doc.get("status", "active")).strip().lower()
+            if status in ("cancelled", "closed", "completed", "rejected"):
+                continue
+            doc_crop = _normalize_crop(
+                doc.get("cropName") or doc.get("cropId") or doc.get("crop")
+            )
+            if doc_crop != target:
+                continue
+            qty_tonnes = doc.get("quantityTonnes") or doc.get("requiredTonnes")
+            if qty_tonnes is not None:
+                try:
+                    total_kg += max(0.0, float(qty_tonnes)) * 1000.0
+                    continue
+                except (TypeError, ValueError):
+                    pass
+            qty_kg = (
+                doc.get("required_quantity")
+                or doc.get("requiredQuantity")
+                or doc.get("quantityKg")
+                or doc.get("quantity")
+            )
+            if qty_kg is not None:
+                try:
+                    total_kg += max(0.0, float(qty_kg))
+                except (TypeError, ValueError):
+                    pass
+
+    try:
+        buyers = firebase_service.get_collection_documents("buyers")
+    except Exception:  # noqa: BLE001
+        buyers = []
+
+    for buyer in buyers:
+        pref_raw = str(buyer.get("preferred_crop") or buyer.get("preferredCrop") or "")
+        pref_crops = [_normalize_crop(part) for part in pref_raw.split(",") if part.strip()]
+        if target not in pref_crops:
+            continue
+        qty_kg = buyer.get("required_quantity") or buyer.get("requiredQuantity")
+        if qty_kg is not None:
+            try:
+                per_crop_kg = max(0.0, float(qty_kg)) / max(1, len(pref_crops))
+                total_kg += per_crop_kg
+            except (TypeError, ValueError):
+                pass
+
+    return round(total_kg / 1000.0, 2)
+
+
+def _apply_buyer_demand(result: dict[str, Any], crop: str) -> dict[str, Any]:
+    buyer_tonnes = get_buyer_demand_tonnes(crop)
+    result["buyerDemandTonnes"] = buyer_tonnes
+    if buyer_tonnes > 0:
+        result["expectedDemandTonnes"] = round(
+            float(result["expectedDemandTonnes"]) + buyer_tonnes, 1
+        )
+        result["source"] = f"{result['source']} + live buyer requirements"
+        result["status"] = "REAL"
+        result["isEstimated"] = False
+    return result
+
+
 def estimate_demand(crop: str, season: str = "Yala") -> dict[str, Any]:
     """Real, data-driven expected demand (tonnes) for a crop+season.
 
-    Fallback chain:
+    Fallback chain (augmented with live Firestore buyer demand when available):
       1. Local historical dataset baseline        (REAL)
       2. FAOSTAT country production cross-check   (REAL)
       3. Catalog estimate                         (ESTIMATED)
@@ -74,15 +163,18 @@ def estimate_demand(crop: str, season: str = "Yala") -> dict[str, Any]:
     baseline = _load_baseline()
     key = (str(crop).strip().lower(), str(season).strip().lower())
     if baseline is not None and key in baseline:
-        return {
-            "crop": crop,
-            "season": season,
-            "expectedDemandTonnes": round(baseline[key], 1),
-            "source": "historical-production (sri_lanka_vegetable_dataset)",
-            "url": "apps/Backend/python_backend/sri_lanka_vegetable_dataset.csv",
-            "isEstimated": False,
-            "status": "REAL",
-        }
+        return _apply_buyer_demand(
+            {
+                "crop": crop,
+                "season": season,
+                "expectedDemandTonnes": round(baseline[key], 1),
+                "source": "historical-production (sri_lanka_vegetable_dataset)",
+                "url": "apps/Backend/python_backend/sri_lanka_vegetable_dataset.csv",
+                "isEstimated": False,
+                "status": "REAL",
+            },
+            crop,
+        )
 
     # Secondary REAL source: FAOSTAT country production cross-check.
     from src.services.data_providers import faostat_provider
@@ -92,14 +184,17 @@ def estimate_demand(crop: str, season: str = "Yala") -> dict[str, Any]:
     except Exception:  # noqa: BLE001
         fao = None
     if fao is not None and fao > 0:
-        return {
-            "crop": crop,
-            "season": season,
-            "expectedDemandTonnes": round(fao, 1),
-            "source": "FAOSTAT",
-            "url": faostat_provider.source_url(),
-            "isEstimated": False,
-            "status": "REAL",
-        }
+        return _apply_buyer_demand(
+            {
+                "crop": crop,
+                "season": season,
+                "expectedDemandTonnes": round(fao, 1),
+                "source": "FAOSTAT",
+                "url": faostat_provider.source_url(),
+                "isEstimated": False,
+                "status": "REAL",
+            },
+            crop,
+        )
 
-    return _catalog_fallback(crop, season)
+    return _apply_buyer_demand(_catalog_fallback(crop, season), crop)

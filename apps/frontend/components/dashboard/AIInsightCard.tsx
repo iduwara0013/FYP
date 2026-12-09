@@ -1,6 +1,7 @@
+import { premiumStyles } from "@/theme/premium";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { useTheme } from "@/context/ThemeContext";
 
 import type { ProfileData } from "../screens/profile-types";
@@ -66,7 +67,7 @@ export function AIInsightCard({ profile, onLearnMore }: AIInsightCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = premiumStyles({
   card: {
     backgroundColor: dashboardColors.card,
     borderRadius: dashboardRadius.lg,

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Animated, Easing } from "react-native";
+import { Animated, Easing, View } from "react-native";
+import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
 
 import { AgenticRecommendationScreen } from "@/components/screens/AgenticRecommendationScreen";
 import { BuyerHomeScreen } from "@/components/screens/BuyerHomeScreen";
@@ -28,7 +29,9 @@ import { useNotifications } from "@/hooks/useNotifications";
 import { I18nProvider } from "@/i18n";
 import { getProfileByEmail } from "@/lib/spring-api";
 import { buildCropPlan } from "@/lib/cropPlanBuilder";
-import { CropPlanScreen } from "@/components/screens/CropPlanScreen";
+import { SmartCultivationPlanScreen } from "@/components/screens/SmartCultivationPlanScreen";
+import { savedPlanDraft, restorePlanReminders, cancelFarmerPlanReminders } from '@/lib/cultivationService';
+import { getCropPlansForFarmer, type SavedCropPlan } from '@/lib/spring-api';
 import { GrowingPlansScreen } from "@/components/screens/GrowingPlansScreen";
 import { TradeHubScreen } from "@/components/screens/TradeHubScreen";
 import { TradeDealScreen } from "@/components/screens/TradeDealScreen";
@@ -66,6 +69,22 @@ function AppContent() {
   );
     const [profileData, setProfileData] = useState<ProfileData | null>(null);
   const [cropPlan, setCropPlan] = useState<CropPlanDraft | null>(null);
+  const [planActivity, setPlanActivity] = useState<string | undefined>();
+  const [planBack, setPlanBack] = useState<Screen>('home');
+  const openSavedPlan = useCallback((plan: SavedCropPlan, activity?: string) => {
+    setCropPlan(savedPlanDraft(plan)); setPlanActivity(activity); setPlanBack('growing-plans'); setCurrentScreen('crop-plan');
+  }, []);
+  const openPlanLink = useCallback((link: string) => {
+    if (!profileData?.id || !link.startsWith('smartcrop://crop-plan/')) return false;
+    const [planPart, query] = link.slice('smartcrop://crop-plan/'.length).split('?');
+    void getCropPlansForFarmer(profileData.id).then(plans => {
+      const selected = plans.find(plan => plan.id === decodeURIComponent(planPart));
+      if(selected && selected.status !== 'cancelled') openSavedPlan(selected, new URLSearchParams(query).get('activity') ?? undefined);
+      else setCurrentScreen('growing-plans');
+    }).catch(() => setCurrentScreen('growing-plans'));
+    return true;
+  }, [profileData?.id, openSavedPlan]);
+  useEffect(() => { if(profileData?.role === 'farmer' && profileData.id) void restorePlanReminders(profileData.id).catch(() => {}); }, [profileData?.id, profileData?.role]);
   const [tradeConversation, setTradeConversation] = useState<TradeConversation | null>(null);
   const screenOpacity = useRef(new Animated.Value(1)).current;
   const screenOffset = useRef(new Animated.Value(0)).current;
@@ -84,6 +103,7 @@ function AppContent() {
   const { unreadCount } = useNotifications({
     profile: profileData,
     onDeepLink: (deepLink) => {
+      if(openPlanLink(deepLink)) return;
       if (deepLink === "smartcrop://weather") setCurrentScreen("weather");
       else if (deepLink === "smartcrop://market-prices")
         setCurrentScreen("market-prices");
@@ -115,6 +135,7 @@ function AppContent() {
   };
 
     const handleLogout = () => {
+    if(profileData?.id) void cancelFarmerPlanReminders(profileData.id).catch(() => {});
     setProfileData(null);
     setUserRole(null);
     setSignupDetails(null);
@@ -122,7 +143,7 @@ function AppContent() {
   };
 
   const handleViewPlan = useCallback(
-    (option: CropOption) => {
+    (option: CropOption, context?: { season: 'Yala'|'Maha'; year:number; landArea:number; district:string; hasIrrigation:boolean }) => {
       const month = new Date().getMonth() + 1;
       const season: "Yala" | "Maha" = [10, 11, 12, 1, 2, 3].includes(month)
         ? "Maha"
@@ -137,15 +158,16 @@ function AppContent() {
           ? profileData?.hasIrrigation ?? true
           : true;
       setCropPlan(
-        buildCropPlan(option, profileData, season, year, landArea, hasIrrigation),
+        {...buildCropPlan(option, profileData, context?.season ?? season, context?.year ?? year, context?.landArea ?? landArea, context?.hasIrrigation ?? hasIrrigation), location: context?.district ?? profileData?.region ?? 'Kandy'},
       );
+      setPlanActivity(undefined); setPlanBack('agentic-recommendation');
       setCurrentScreen("crop-plan");
     },
     [profileData],
   );
 
   return (
-    <Animated.View style={{ flex: 1, backgroundColor: theme.colors.background, opacity: screenOpacity, transform: [{ translateY: screenOffset }] }}>
+    <Animated.View style={{ flex: 1, width: '100%', maxWidth: 1280, alignSelf: 'center', backgroundColor: theme.colors.background, opacity: screenOpacity, transform: [{ translateY: screenOffset }] }}>
       {currentScreen === "loading" && (
         <LoadingScreen onLoadComplete={() => setCurrentScreen("login")} />
       )}
@@ -221,6 +243,7 @@ function AppContent() {
           />
         ) : (
           <HomeScreen
+            onOpenCropPlan={openSavedPlan}
             profile={profileData}
             onMarketPrices={() => setCurrentScreen("market-prices")}
             onWeatherUpdate={() => setCurrentScreen("weather")}
@@ -264,19 +287,21 @@ function AppContent() {
       )}
 
       {currentScreen === "crop-plan" && cropPlan && (
-        <CropPlanScreen
+        <SmartCultivationPlanScreen
+          key={`${cropPlan.id}:${planActivity ?? ''}`}
           profile={profileData}
           plan={cropPlan}
-          alreadySaved
+          initialActivityId={planActivity}
           onBack={() => {
             setCropPlan(null);
-            setCurrentScreen("home");
+            setCurrentScreen(planBack);
           }}
         />
       )}
 
       {currentScreen === "growing-plans" && (
         <GrowingPlansScreen
+          onOpenPlan={openSavedPlan}
           profile={profileData}
           onBack={() => setCurrentScreen("home")}
         />
@@ -328,6 +353,7 @@ function AppContent() {
           profile={profileData}
           onBackToHome={() => setCurrentScreen("home")}
           onDeepLink={(deepLink) => {
+            if(openPlanLink(deepLink)) return;
             if (deepLink === "smartcrop://weather") setCurrentScreen("weather");
             else if (deepLink === "smartcrop://market-prices")
               setCurrentScreen("market-prices");
@@ -343,12 +369,19 @@ function AppContent() {
   );
 }
 
+function AppSurface() {
+  const {theme}=useTheme();
+  return <View style={{flex:1,backgroundColor:theme.colors.background,overflow:'hidden'}}><AppContent/></View>;
+}
+
 export default function EntryScreen() {
   return (
-    <I18nProvider>
-      <ThemeProvider>
-        <AppContent />
-      </ThemeProvider>
-    </I18nProvider>
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+      <I18nProvider>
+        <ThemeProvider>
+          <AppSurface />
+        </ThemeProvider>
+      </I18nProvider>
+    </SafeAreaProvider>
   );
 }
